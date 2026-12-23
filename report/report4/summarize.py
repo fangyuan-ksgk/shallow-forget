@@ -142,7 +142,13 @@ def analysis():
      z=get(path);assert np.array_equal(z['base_a'],correct)
      assert all(np.array_equal(np.sort(batch.ravel()),np.arange(64)) for batch in z['schedule'])
      assert np.array_equal(z['peak_idx'],y)
-     for passes,label in itertools.product([1,4],['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
+     selection=D/f'{tag}_own_{step}_ranked.npz'
+     ranks=[]
+     if selection.exists():
+      r=get(selection)
+      for k in r.keys() & z.keys():assert np.array_equal(r[k],z[k])
+      z.update(r);ranks=['rank1','rank2','rank3','rank4']
+     for passes,label in itertools.product([1,4],ranks+['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
       if label!='full':
        slot=z[label+'_idx']
        if label.startswith('rand'):assert (slot!=y).all()

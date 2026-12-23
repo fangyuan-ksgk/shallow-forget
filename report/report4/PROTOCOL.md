@@ -32,3 +32,9 @@ Fit a simple ranking rule to Report 3 alone. Use within-highlight ranks of the o
 ## Additional position controls
 
 In the first pilot block with weak initial learning, simply choosing slot 1 appeared useful. Before starting joint repair, add an always-first arm, a within-block permutation of first-error positions, the initial-model sampling hazard, and the frozen A-only repair ranker. Include the post-A greedy error as a separate pre-B baseline in the single-item analysis. These are exploratory. Record how often the error rule and the KL peak choose the same slot. When comparing them exclude both targeted positions and score ties between selectors as zero difference.
+
+## Ordered replication and budget priorities
+
+For the primary 160M / 32-update extension, repeat the original four-rank joint comparison with the seven localization metrics replicated here (1, 2, 3A, 3B, 11, 12, 16). Hold out a whole draw across all four sources. Rank by the absolute standardized key versus non-key difference using only the seven other draws, with its sign fixing the selection direction. Freeze before starting these four arms. The ranking is restricted to the replicated subset and includes two one-step forecasts. This leaves the full CNN/DailyMail table and its original ranking in Report 3 unchanged. Show each random draw, its approximate three-draw Student interval and the separate block-level uncertainty.
+
+If capacity permits, extend the lower-dose test to the additional-A cohort. Use the cyclic order CNN/DailyMail → XSum → DialogSum → arXiv → CNN/DailyMail for the single cross-domain independent repair replication. Coverage takes priority over adding further conditions. Only complete eight-draw cohorts count as replications.

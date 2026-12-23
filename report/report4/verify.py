@@ -18,7 +18,7 @@ def verify():
  assert len(man)==7168 and man.tokens_sha256.nunique()==7168 and not man.duplicated(['corpus','source_id']).any()
  summary=pd.read_csv(root/'ordered.csv',keep_default_na=False)
  coverage=pd.read_csv(root/'coverage.csv')
- ledger=[];verification=[];deviations=[];replay=[]
+ ledger=[];verification=[];deviations=[];replay=[];same_shape=[]
  for model,label in [('p160','160M'),('p70','70M'),('m160','160M + A')]:
   stored=[]
   for c in domains:
@@ -76,6 +76,7 @@ def verify():
      assert q['ok'].shape==(64,16,16) and q['ok'].dtype==np.bool_
      assert tuple(q['checked'])==(0,7,15)
      assert q['steps'].min()>=1 and q['steps'].max()<=16
+     for d in q.get('baseline_checks',[]):same_shape.append([f]+list(d))
      for d in q.get('differences',[]):deviations.append([f]+list(d))
     for dose in (8,32,80):
      name=tag+f'_own_{dose}_joint'
@@ -121,6 +122,7 @@ def verify():
    assert len(x)==1 and abs(x.estimate.iloc[0]-g.value.mean())<1e-9
  for fn,df in [('ledger',pd.DataFrame(ledger)),('kl_audit',pd.DataFrame(verification)),('differences',pd.DataFrame(deviations,columns=['file','item','slot','mode','index','margin','changed_correctness']))]:
   df.to_csv(root/(fn+'.csv'),index=False)
+ pd.DataFrame(same_shape,columns=['file','item','slot','margin','single_exact','batch_exact']).to_csv(root/'baseline_checks.csv',index=False)
  print('Archive',hashlib.sha256(archive.read_bytes()).hexdigest(),len(files),'arrays containers')
  print('Verified',len(ledger),'A runs and',len(verification)*64,'KL labels;',len(summary),'score rows;',len(deviations),'numerical differences')
 if __name__=='__main__':verify()

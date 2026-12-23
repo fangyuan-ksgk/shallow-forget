@@ -111,10 +111,14 @@ def analysis():
      if not dest.exists():continue
      z=get(dest)
      base=z['base'];after=z['ok'] if method=='solo' else z['clamp']
-     assert np.array_equal(base.all(1),correct.all(1)) and after.shape==(64,16,16)
+     assert after.shape==(64,16,16)
+     if not np.array_equal(base.all(1),correct.all(1)):
+      changed=np.where(base.all(1)!=correct.all(1))[0]
+      assert method=='solo' and set(changed)<=set(z['baseline_checks'][:,0].astype(int))
+     assert (method=='solo' or np.array_equal(base,correct))
      assert base.dtype==after.dtype==np.bool_
      positions={k:v.argmax(1) for k,v in sc.items()}
-     positions.update(peak=y,error=err,post=b['nll'+str(step)].argmax(1))
+     positions.update(peak=y,error=err,error_shape=(~base).argmax(1),post=b['nll'+str(step)].argmax(1))
      paired_peak=paired(after,base,y)
      vs_first=paired(after,base,y,err)['gap']
      same=y==err
@@ -136,7 +140,7 @@ def analysis():
           **{k:safe(v[mask]) for k,v in metric.items()},vs_peak=safe(head2head[mask]),
           exact_gain=safe((metric['exact'].astype(float)-base.all(1))[mask]),predict_peak=safe((slot==y)[mask])))
      checks.append(dict(**cond,method=method,interventions=after.shape[0]*after.shape[1],
-          decoder_correctness_mismatches=(base!=correct).sum(),paired_gap=paired_peak['gap'].mean()))
+          decoder_correctness_mismatches=(base!=correct).sum(),exact_mismatches=(base.all(1)!=correct.all(1)).sum(),paired_gap=paired_peak['gap'].mean()))
     path=D/f'{tag}_{branch}_{step}_joint.npz'
     if path.exists():
      z=get(path);assert np.array_equal(z['base_a'],correct)

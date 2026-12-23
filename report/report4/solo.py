@@ -11,7 +11,9 @@ def sweep(m,size,c,s,branch,dose):
  tag=name(size,c,s);z=cohort(c,s,'A');y=z[:,-16:]
  key=f'{tag}_{branch}_{dose}_solo'
  target=out/(key+'.npz');partial=cache/(key+'.npz')
- if target.exists():return
+ if target.exists():
+  with np.load(target) as old:
+   if 'baseline_checks' in old or not old['decoder_changes'].any():return
  tic=time.monotonic()
  start=match_model(m,tag,branch,dose,z)
  params=list(m.parameters());orig=[p.detach().clone() for p in params]
@@ -59,7 +61,20 @@ def sweep(m,size,c,s,branch,dose):
    save(partial,preds=np.stack(preds),steps=steps,bases=np.stack(bases))
    print(key,i+1,round(time.monotonic()-tic,1),'seconds',flush=True)
  truth=arr(y);answer=np.stack(preds);basepred=np.stack(bases)
- check((basepred==truth).all(1),(arr(start)==truth).all(1),0)
+ # The baseline for independent repair must use the same tensor dimensions as its update.
+ mismatches=np.flatnonzero(np.any(basepred!=arr(start),axis=1));baselines=[]
+ with torch.no_grad():
+  torch._foreach_copy_(params,orig)
+  for i in mismatches:
+   r=t(basepred[i:i+1]).clone().zero_()
+   k0=int(np.flatnonzero(basepred[i]!=arr(start)[i])[0])
+   for k in range(16):
+    logit=logits(m,torch.cat([z[i:i+1,:-16],r],1))[0,k]
+    r[0,k]=logit.argmax()
+    if k==k0:margin=float(logit.max()-logit[start[i,k]])
+   check(r[0],basepred[i],0)
+   baselines.append([i,k0,margin,float((basepred[i]==truth[i]).all()),float((arr(start)[i]==truth[i]).all())])
+   print(key,'same-shape sequential baseline verified',baselines[-1],flush=True)
  assert answer.shape==(64,16,16)
  # Cross-check a first, middle and last position using independent torch AdamW.
  # Save only correctness masks for publication.
@@ -97,7 +112,7 @@ def sweep(m,size,c,s,branch,dose):
     diagnostics.append([i,j,mode,k,margin,int(((resolved[0]==truth[i])!=(answer[i,j]==truth[i])).sum())])
     print(key,'reference mismatch',diagnostics[-1],flush=True)
   check(resolved[0],answer[i,j],0)
- save(target,ok=answer==truth[:,None,:],base=basepred==truth,steps=steps,decoder_changes=(arr(start)!=basepred),checked=[0,7,15],differences=np.asarray(diagnostics,float).reshape(-1,6))
+ save(target,ok=answer==truth[:,None,:],base=basepred==truth,steps=steps,decoder_changes=(arr(start)!=basepred),checked=[0,7,15],baseline_checks=np.asarray(baselines,float).reshape(-1,5),differences=np.asarray(diagnostics,float).reshape(-1,6))
  print(key,'verified',flush=True)
 def runblock(size,dose,mode,seedlist):
  m=model(size)

@@ -2,7 +2,7 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report2/Shallow-Forget-Report-2.pdf) · [Data and scripts](report/report1/REPRODUCE.md)**
+**[Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report3/Shallow-Forget-Report-3.pdf) · [Data and scripts](report/report1/REPRODUCE.md)**
 
 ## Start a review
 
@@ -11,6 +11,14 @@ Give a GPT agent this message. It can return feedback in the chat without write 
 > Read https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/PROGRESS.md and follow the links to the evidence. Identify the strongest supported claim, its strongest alternative explanation, and the single most informative next experiment. Cite file paths and denominators. Distinguish concentration, prospective prediction and causal repair. Reply in this chat.
 
 For written feedback on GitHub, use the [research review form](https://github.com/fangyuan-ksgk/shallow-forget/issues/new?template=research-review.yml).
+
+## Report 3 · CNN/DailyMail in the revised annotation order
+
+[22-row table](report/report3/) · [Repair experiment](report/report3/repair.csv) · [PDF](report/report3/Shallow-Forget-Report-3.pdf) · [Checks](report/report3/CHECKS.md)
+
+The six Pythia-160M runs cover 384 old highlights and 6,144 token positions. We define a key by the largest forward KL on the same correct prefix. Ideas 3A and 11 see the first B step. A-only scores cannot anticipate changes in B. Exact localization and repair are evaluated separately.
+
+One joint pass changed exact recall on old training highlights by +0.26 percentage points with the measured key, +0.26 with random non-keys and +1.04 with full supervision. Full supervision uses 16 times as many target tokens. See [held-out seed selections](report/report3/data/selection.json) for the four score-based repair arms.
 
 ## Report 2 · Hold A fixed and change B
 

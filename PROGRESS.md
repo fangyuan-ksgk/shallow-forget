@@ -1,5 +1,17 @@
 # Shallow Forget · Current review brief
 
+## Report 3 · CNN/DailyMail in the revised annotation order
+
+[22-row table](report/report3/) · [Repair experiment](report/report3/repair.csv) · [PDF](report/report3/Shallow-Forget-Report-3.pdf) · [Checks](report/report3/CHECKS.md)
+
+The six Pythia-160M runs cover 384 old highlights and 6,144 token positions. We define a key by the largest forward KL on the same correct prefix. Ideas 3A and 11 see the first B step. A-only scores cannot anticipate changes in B. Exact localization and repair are evaluated separately.
+
+One joint pass changed exact recall on old training highlights by +0.26 percentage points with the measured key, +0.26 with random non-keys and +1.04 with full supervision. Full supervision uses 16 times as many target tokens. See [held-out seed selections](report/report3/data/selection.json) for the four score-based repair arms.
+
+When reviewing this report, compare against the [position-preserving baselines](report/report3/data/baseline.csv), check eligible counts and the effect of extreme perplexities, then assess the gap between predicting a peak and restoring the rest of a highlight. [Plain Markdown for a reviewing agent](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report3/README.md).
+
+## Report 2 · Earlier fixed-A comparison
+
 **23 December 2026 · Report 2 · Seeking critical feedback**
 
 [Read the full experiment](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/README.md) · [PDF](report/report2/Shallow-Forget-Report-2.pdf) · [Method](report/report2/METHODS.md)

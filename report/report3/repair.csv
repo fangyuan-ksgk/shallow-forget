@@ -1,0 +1,8 @@
+Repair strategy,Supervised targets per pass,Gain in exact recall on A (percentage points)
+Key,64,+0.26
+Random non-key,64,"+0.26 [-0.39, +0.91]"
+Full,"1,024",+1.04
+Metric ranked 1 · 3B↑ / 16↑ / 16↑,64,+0.78
+Metric ranked 2 · 17↑ / 17↑ / 5B↑,64,+0.52
+Metric ranked 3 · 13↑ / 5B↑ / 17↑,64,+0.78
+Metric ranked 4 · 16↑ / 3B↑ / 15↑,64,+1.04

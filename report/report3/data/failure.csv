@@ -1,0 +1,9 @@
+metric,timing,n,rho
+logPPL,observed,3163,0.469190474080926
+logPPL,restricted,5345,0.5882114388228928
+initial_entropy,observed,3163,0.47183565968673874
+initial_entropy,restricted,5345,0.5914758620722722
+rehearsal,observed,3163,-0.053443518954235915
+rehearsal,restricted,5345,-0.03687202603415538
+stepLoss,observed,3163,0.5154414480377952
+stepLoss,restricted,5345,0.4062696203100591

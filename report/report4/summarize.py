@@ -1,5 +1,6 @@
 """Recompute all tables from complete blocks, with counts and paired controls."""
 from evidence import *
+from frozen import predict
 import hashlib,json,itertools,os
 from sources import local
 D=home/'data'; tables=home/'tables';tables.mkdir(exist_ok=True)
@@ -32,6 +33,7 @@ def features(a,b):
     'entropy_jump':b['entropy1']-a['H'],'one_KL':b['kl1']}
  if 'icl_nll' in b:
   s['hazard_B']=firstloss(b['icl_nll']);s['hazard_swap']=firstloss(b['permuted_nll'])
+ s.update(predict(s))
  return s
 def detail(a,b,truth,step):
  y=b['kl'+str(step)].argmax(1);correct=b['pred'+str(step)]==truth
@@ -64,16 +66,18 @@ def compare(y0,y1,x0,x1):
              when_moved=safe((m-crossed)[moved]))
 def analysis():
  data=check_manifest();loc=[];moves=[];ret=[];repair=[];joint=[];checks=[];stat=[];bias=[]
- for size,s,c in itertools.product([160,70],seeds,corpora):
-  tag=f'p{size}_{c}_{s}';initial=D/f'{tag}_initial.npz'
+ for size,s,c in itertools.product([160,70,1160],seeds,corpora):
+  tag=f'p{size}_{c}_{s}' if size!=1160 else f'm160_{c}_{s}';initial=D/f'{tag}_initial.npz'
   if not initial.exists():continue
   a=get(initial);truth=data[f'{c}{s}_A'][:,64:];d=dict(model=size,seed=s,corpus=c)
   assert len(a['old'])==64
+  if 'changed' not in a:continue
   keys={};scores={}
   for branch in ['own','repeat']+[z for z in corpora if z!=c]:
    p=D/f'{tag}_{branch}.npz'
    if not p.exists():continue
    b=get(p)
+   if 'changed32' not in b:continue
    for k,x in b.items():
     assert np.all(np.isfinite(x)) and len(x)==(32 if k in ['v8','v32','v80'] else 64),(p,k)
    sc=features(a,b);scores[branch]=sc
@@ -140,11 +144,11 @@ def analysis():
        row['other15']=np.mean((z[f'{label}{passes}_a'].astype(float)-correct)[np.arange(16)!=slot[:,None]])
        row['paired14']=(np.where((np.arange(16)!=slot[:,None])&(np.arange(16)!=y[:,None]),z[f'{label}{passes}_a'].astype(float)-z[f'peak{passes}_a'],0).sum(1)/14).mean()
       joint.append(row)
-   stat.append(dict(**d,branch=branch,processed=64,slots=1024))
+   stat.append(dict(**d,branch=branch,processed=64,slots=1024,realigned=int(sum(b['changed'+str(dose)].sum() for dose in (8,32,80)))))
   if 'own' in scores:
    for other in [k for k in scores if k!='own']:
     for step in (8,32,80):
-     for label in scores['own'].keys() & scores[other].keys():
+     for label in sorted(scores['own'].keys() & scores[other].keys()):
       moves.append(dict(**d,other=other,dose=step,rule=label,**compare(keys['own',step],keys[other,step],scores['own'][label],scores[other][label])))
  for name,x in dict(localization=loc,specificity=moves,retention=ret,repair=repair,joint=joint,checks=checks,blocks=stat,position=bias).items():
   if x:write(x,name)

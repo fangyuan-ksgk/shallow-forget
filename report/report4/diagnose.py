@@ -32,7 +32,7 @@ def run(m,size,c,s):
   check(d,ref[f'kl{step}'],1e-4)
   check(d.argmax(1),ref[f'kl{step}'].argmax(1),0)
   calc[f'kl{step}']=d
-  basepred,_=aligned(m,a,t(ref['ok32']).bool())
+  basepred,_=aligned(m,a,t(ref[f'ok{step}']).bool())
   check(basepred,ref[f'pred{step}'],0)
   if step!=32:continue
   output=[]

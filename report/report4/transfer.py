@@ -26,7 +26,8 @@ def model(size):
 def cohort(c,s,k):
  with np.load(local/'sets.npz') as f:data=t(f[f'{c}{s}_{k}'])
  return torch.cat([data[:,:64],t(tokenizer.encode('\nSummary:')).expand(len(data),-1),data[:,64:]],1)
-def name(size,c,s):return f'p{size}_{c}_{s}'
+mastered=os.environ.get('MASTERY')=='1'
+def name(size,c,s):return ('m' if mastered else 'p')+f'{size}_{c}_{s}'
 def bank(c):return [('own',c,'B1'),('repeat',c,'B2')]+[(b,b,'B1') for b in corpora if b!=c]
 def hidden(m,seq):return m.gpt_neox(seq[:,:-1],use_cache=False).last_hidden_state[:,-16:]
 def logits(m,seq):return m.get_output_embeddings()(hidden(m,seq)).float()
@@ -121,7 +122,22 @@ def getA(size,c,s):
  torch.manual_seed(s)
  m=model(size)
  if not path.exists() or not (cache/(tag+'.pt')).exists():
-  train(m,a,s,160,3e-5)
+  if not mastered:train(m,a,s,160,3e-5)
+  else:
+   assert size==160
+   load(m,f'p{size}_{c}_{s}')
+   history=[]
+   class Reached(Exception):pass
+   def criterion(j):
+    if j%16:return
+    n=int(details(m,a)['ok'].all(1).sum())
+    history.append((j,n))
+    if n>=58:raise Reached
+   try:
+    criterion(0)
+    train(m,a,s+900,400,1e-5,criterion)
+   except Reached:pass
+   save(out/f'{tag}_history.npz',history=history)
   state(m,tag)
   aa,prior,h=a_scores(m,a)
   save(path,**aa)

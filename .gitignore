@@ -11,7 +11,7 @@ __pycache__/
 *.pem
 *.key
 *.zip
-study/train-*/
-study/replay-*/
-study/experiments/news/pool.json
-study/experiments/news/pythia/
+report/report1/train-*/
+report/report1/replay-*/
+report/report1/experiments/news/pool.json
+report/report1/experiments/news/pythia/

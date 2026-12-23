@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 root = Path(__file__).resolve().parents[1]
-with (root / 'study/experiments/divergence.csv').open() as f:
+with (root / 'report/report1/experiments/divergence.csv').open() as f:
     rows = list(csv.DictReader(f))
 pic = Image.new('RGB', (1550, 562), '#102B39')
 draw = ImageDraw.Draw(pic)
@@ -31,4 +31,4 @@ for i,(key,title) in enumerate([('depth','Different suffix'),('shift','Shift by 
         label(x,top+38,str(h),31,'#102B39' if h>=11 else 'white',True,'mm')
     label(1438,top+38,f'{total/192:.1%}',30,'#F6CB7B',True,'mm')
 label(44,527,'The single-edit condition rehearses the other seven words. All three conditions use aligned synthetic answers.',22,'#B1D6D4')
-pic.save(root/'reports/2026-12-23/conflict.png')
+pic.save(root/'report/report1/conflict.png')

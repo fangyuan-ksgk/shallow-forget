@@ -1,8 +1,12 @@
 # Shallow Forget · December experiment report
 
+[Illustrated PDF](Shallow-Forget-Idea-by-Idea.pdf) · [Full notebook](IDEAS.md) · [Reproduction](REPRODUCE.md) · [Scripts and data](experiments/)
+
+![Conflict results](conflict.png)
+
 **23 December 2026 · First public snapshot · Seeking critical feedback**
 
-[Every idea with examples and tables](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/reports/2026-12-23/IDEAS.md) · [Illustrated PDF](https://github.com/fangyuan-ksgk/shallow-forget/blob/main/study/Shallow-Forget-Idea-by-Idea.pdf)
+[Every idea with examples and tables](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/IDEAS.md) · [Illustrated PDF](https://github.com/fangyuan-ksgk/shallow-forget/blob/main/report/report1/Shallow-Forget-Idea-by-Idea.pdf)
 
 ## Question
 
@@ -20,10 +24,10 @@ A is the old training set and B the new one. At each old answer position we supp
 
 ## Evidence for reviewers
 
-- [Cue outcomes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/paths.csv) and [intervention rows](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/divergence.csv). Pair by seed and row. The field pos is known conflict and pred is B surprise.
-- [News items](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/items.csv) and [localization](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/localization.csv). Weight the exact subset by n. Articles can recur across seeds.
-- [Repair measurements](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/combined.csv). Filter group=a, part=held, metric=token and compare paired runs. Check new-task retention separately.
-- [Source of the aggregate numbers](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/audit.py) and [original research notes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/ANNOTATIONS.md).
+- [Cue outcomes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/experiments/paths.csv) and [intervention rows](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/experiments/divergence.csv). Pair by seed and row. The field pos is known conflict and pred is B surprise.
+- [News items](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/experiments/news/items.csv) and [localization](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/experiments/news/localization.csv). Weight the exact subset by n. Articles can recur across seeds.
+- [Repair measurements](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/experiments/news/combined.csv). Filter group=a, part=held, metric=token and compare paired runs. Check new-task retention separately.
+- [Source of the aggregate numbers](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/audit.py) and [original research notes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/ANNOTATIONS.md).
 
 ## Requested feedback
 

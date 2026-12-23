@@ -1,6 +1,6 @@
 # Shallow Forget · 22 questions in annotation order
 
-[Progress and review questions](README.md) · [Original notes](../../study/ANNOTATIONS.md) · [Illustrated report](../../study/Shallow-Forget-Idea-by-Idea.pdf) · [Data and code](../../study/experiments/)
+[Progress and review questions](README.md) · [Original notes](ANNOTATIONS.md) · [Illustrated report](Shallow-Forget-Idea-by-Idea.pdf) · [Data and code](experiments/)
 
 These are the 18 numbered ideas, two extra uses of numbers 3 and 5, and two opening proposals. Every section gives the page in the PDF. The test of a geometric trie is partial. We retain the negative results.
 
@@ -39,7 +39,7 @@ The example is a hit. Across the toy data, new-token surprise was better at loca
 
 **Open question.** Old-target surprise requires the original answer. It tests a different prediction from scoring the incoming examples alone.
 
-Evidence in `study/experiments/` · prior_results.csv / news/localization.csv / study.py
+Evidence in `experiments/` · prior_results.csv / news/localization.csv / study.py
 
 ## OPENING PROPOSAL · Two routes to the same memory (p. 6)
 
@@ -52,13 +52,13 @@ Compare X and Y recall after B shares one X identifier token or neither. With ov
 | Overlapping | 46.4% | 50.5% | 4.17 points |
 | Unrelated | 50.0% | 51.6% | 1.56 points |
 
-The additional 2.60 points are small. Cue dependence is compatible with two separately stored answers. [Paired results](../../study/experiments/paths.csv)
+The additional 2.60 points are small. Cue dependence is compatible with two separately stored answers. [Paired results](experiments/paths.csv)
 
 ## OPENING PROPOSAL · How concentrated is memory loss? (p. 7)
 
 Your next proposal asks how much loss falls on a few positions and whether repairing those positions gives more retention per supervised token.
 
-Mean largest-token shares were 62.8% after synthetic B and 50.7% after a separate FineWeb continuation on GPT-2. The two training budgets differ. On Pythia news the share was 32.6% overall and 43.8% among initially memorized items. Flat profiles give 12.5% for eight slots or 6.25% for sixteen. Any unequal profile exceeds its flat reference by construction. Equal-label peak repair recovered 68/96 held-out old toy answers versus 66/96 with full replay. [Repair records](../../study/experiments/repair.csv)
+Mean largest-token shares were 62.8% after synthetic B and 50.7% after a separate FineWeb continuation on GPT-2. The two training budgets differ. On Pythia news the share was 32.6% overall and 43.8% among initially memorized items. Flat profiles give 12.5% for eight slots or 6.25% for sixteen. Any unequal profile exceeds its flat reference by construction. Equal-label peak repair recovered 68/96 held-out old toy answers versus 66/96 with full replay. [Repair records](experiments/repair.csv)
 
 ## IDEA 02 · Do similar states predict similar words? (p. 8)
 
@@ -84,7 +84,7 @@ Hidden similarity gave little information about output similarity. Logits are th
 
 **Open question.** This tests a particular final-layer cosine. Prefix pairs reuse the same examples, so the pair count overstates independent evidence.
 
-Evidence in `study/experiments/` · early.py / geometry41–43.npz / 512 old prefixes × 512 new prefixes per seed
+Evidence in `experiments/` · early.py / geometry41–43.npz / 512 old prefixes × 512 new prefixes per seed
 
 ## IDEA 03A · Hard at first, then learned quickly (p. 9)
 
@@ -110,7 +110,7 @@ The joint score changed with the starting model. After A was mastered, one more 
 
 **Open question.** A simulated update on B requires the new labels and a training step. It is an early test, separate from a frozen-model forecast.
 
-Evidence in `study/experiments/` · prompt.py / early.py / signals.py / probes.csv and temporal.csv
+Evidence in `experiments/` · prompt.py / early.py / signals.py / probes.csv and temporal.csv
 
 ## IDEA 03B · Does a stray word give the key away? (p. 10)
 
@@ -136,7 +136,7 @@ The large sensitivity appears after training on B. A perturbation can help diagn
 
 **Open question.** Adding text also shifts positions. The test combines sensitivity to the added content with sensitivity to where the prompt starts.
 
-Evidence in `study/experiments/` · prompt.py / pre_space, post_space, pre_words, post_words
+Evidence in `experiments/` · prompt.py / pre_space, post_space, pre_words, post_words
 
 ## IDEA 04 · Where does uncertainty rise or fall? (p. 11)
 
@@ -162,7 +162,7 @@ A rise and a fall encode different directions. Selecting the largest fall to the
 
 **Open question.** The reverse-direction check is exploratory. Entropy after B behaved differently on news. Page 19 tests your specific low-entropy prediction.
 
-Evidence in `study/experiments/` · signals.py / temporal.csv / news/probes.csv • percentages are localization hit rates
+Evidence in `experiments/` · signals.py / temporal.csv / news/probes.csv • percentages are localization hit rates
 
 ## IDEA 05A · Which word is forgotten first? (p. 12)
 
@@ -188,7 +188,7 @@ The first B update gave a stronger timing signal than initial perplexity among w
 
 **Open question.** Step 65 is a censoring convention. A single first miss cannot distinguish brief errors from permanent loss.
 
-Evidence in `study/experiments/` · study.py / after*.npz[first] / temporal.csv • PPL = perplexity
+Evidence in `experiments/` · study.py / after*.npz[first] / temporal.csv • PPL = perplexity
 
 ## IDEA 05B · Does the spike survive a different cue? (p. 13)
 
@@ -214,7 +214,7 @@ Removing the identifiers gave little advance separation. After B, missing identi
 
 **Open question.** The substitute was another learned cue. Partial semantic similarity and raw-logit changes remain untested. The score uses normalized log probabilities.
 
-Evidence in `study/experiments/` · prompt.py / pre_rough, pre_blank, post_rough, post_blank
+Evidence in `experiments/` · prompt.py / pre_rough, pre_blank, post_rough, post_blank
 
 ## IDEA 06 · Is the key the start of an easier block? (p. 14)
 
@@ -240,7 +240,7 @@ The after-B contrast is striking, but it directly includes the damaged word. Cou
 
 **Open question.** The eligible subset uses the eventual peak. The 97.6% result cannot be interpreted as advance prediction or as performance on all eight slots.
 
-Evidence in `study/experiments/` · prompt.py and analyze.py / 122 eligible answers / unweighted average of three seed scores
+Evidence in `experiments/` · prompt.py and analyze.py / 122 eligible answers / unweighted average of three seed scores
 
 ## IDEA 07 · Does removing the key hurt more? (p. 15)
 
@@ -265,7 +265,7 @@ The future peak mattered, but so did other words. The mean local cost was 2.765 
 
 **Open question.** A question mark can disrupt any continuation. This intervention tests local dependence and does not isolate a unique retrieval function.
 
-Evidence in `study/experiments/` · prompt.py / pre_flip / analyze.py / average costs in nats per successor
+Evidence in `experiments/` · prompt.py / pre_flip / analyze.py / average costs in nats per successor
 
 ## IDEA 08 · After B, does that dependency change? (p. 16)
 
@@ -290,7 +290,7 @@ Across seeds the peak’s excess cost grew from 0.021 to 0.148 nats. After B, lo
 
 **Open question.** The model has already learned B when this signal is measured. These differences do not identify the mechanism behind the increase.
 
-Evidence in `study/experiments/` · prompt.py / post_flip / same 122 answers as #7
+Evidence in `experiments/` · prompt.py / post_flip / same 122 answers as #7
 
 ## IDEA 09 · Can the answer ignore a changed query? (p. 17)
 
@@ -315,7 +315,7 @@ Mean absolute movement was much smaller for the query than for the key. Some sen
 
 **Open question.** These pooled magnitudes use all 122 eligible cases. The signed seed averages on adjacent pages answer a different question about net harm.
 
-Evidence in `study/experiments/` · Additional calculation from prompt*.npz / absolute movement in nats / example shows all slots
+Evidence in `experiments/` · Additional calculation from prompt*.npz / absolute movement in nats / example shows all slots
 
 ## IDEA 10 · Is the key special, or simply closer? (p. 18)
 
@@ -340,7 +340,7 @@ Moving the perturbation just one word earlier reduced harm substantially. The la
 
 **Open question.** Distance differs even in the predecessor comparison. The result supports locality more clearly than a special causal role for the peak.
 
-Evidence in `study/experiments/` · ¹ Cue comparison uses slots 1–5. Chart compares local and distant edits. Source: prompt*.npz
+Evidence in `experiments/` · ¹ Cue comparison uses slots 1–5. Chart compares local and distant edits. Source: prompt*.npz
 
 ## IDEA 11 · Could the key be unusually predictable? (p. 19)
 
@@ -366,7 +366,7 @@ The proposed direction was reversed in this task. Before B, mean entropy at the 
 
 **Open question.** Most old toy predictions were extremely confident. The entropy floor makes small before-training differences difficult to interpret.
 
-Evidence in `study/experiments/` · Additional low-entropy test from prior*.npz and after*.npz / same scores as #4, with reversed sign
+Evidence in `experiments/` · Additional low-entropy test from prior*.npz and after*.npz / same scores as #4, with reversed sign
 
 ## IDEA 12 · Do keys sit in crowded neighborhoods? (p. 20)
 
@@ -390,7 +390,7 @@ Lower density did a little better. The least-crowded rule gained 2.8 points over
 
 **Open question.** The direction check is exploratory. Density here concerns old X prefixes only. It does not measure how many competing B prefixes fall nearby.
 
-Evidence in `study/experiments/` · internals.py / crowd / cosine over the state immediately preceding the predicted token
+Evidence in `experiments/` · internals.py / crowd / cosine over the state immediately preceding the predicted token
 
 ## IDEA 13 · What if the model’s inputs are disturbed? (p. 21)
 
@@ -416,7 +416,7 @@ The size of the effect depended on timing and perturbation. Embedding noise expo
 
 **Open question.** The noise touched the whole prefix, and substitution changed only one token. Their magnitudes and locations were not matched.
 
-Evidence in `study/experiments/` · prompt.py / noise and replace arrays / noise is resampled four times with the same initial seed
+Evidence in `experiments/` · prompt.py / noise and replace arrays / noise is resampled four times with the same initial seed
 
 ## IDEA 14 · Do keys fall at geometric branches? (p. 22)
 
@@ -441,7 +441,7 @@ Hit rates ran from 10.7% to 13.1%. This implementation gave little separation ac
 
 **Open question.** This is a partial test. Clustering states approximates a single branch point. It never enforces the parent–child structure of your proposed geometric trie.
 
-Evidence in `study/experiments/` · internals.py / branch{layer}_{cut} • labels 64 and 128 denote maximum cluster counts
+Evidence in `experiments/` · internals.py / branch{layer}_{cut} • labels 64 and 128 denote maximum cluster counts
 
 ## IDEA 15 · Do different words compete for units? (p. 23)
 
@@ -467,7 +467,7 @@ The last-layer contrast gained 9.7 points over shuffle on GPT-2 and 3.8 on news.
 
 **Open question.** Overlap can reflect shared words or frequency. The experiment did not manipulate individual units to establish their role in forgetting.
 
-Evidence in `study/experiments/` · internals.py / analyze.py / news/validate.py • pre-B states and known B labels
+Evidence in `experiments/` · internals.py / analyze.py / news/validate.py • pre-B states and known B labels
 
 ## IDEA 16 · Can examples preview weight updates? (p. 24)
 
@@ -493,7 +493,7 @@ News rank correlation reached 0.62. Swapped demonstrations also reached 0.62 and
 
 **Open question.** This probes prompt sensitivity. The swapped control makes it difficult to attribute the news correlation to learning the correct B associations.
 
-Evidence in `study/experiments/` · internals.py / news/validate.py • attention change uses total variation, averaged over heads and layers
+Evidence in `experiments/` · internals.py / news/validate.py • attention change uses total variation, averaged over heads and layers
 
 ## IDEA 17 · Can one attention head hold the key? (p. 25)
 
@@ -518,7 +518,7 @@ On GPT-2 the peak’s mean maximum drop was 14.5 points versus 9.2 elsewhere. On
 
 **Open question.** The most influential head may differ for every token. A probability change under ablation does not show that training on B altered that head.
 
-Evidence in `study/experiments/` · internals.py and news/validate.py • 12 layers × 12 heads / GPT-2 and Pythia-160M
+Evidence in `experiments/` · internals.py and news/validate.py • 12 layers × 12 heads / GPT-2 and Pythia-160M
 
 ## IDEA 18 · Does a different tokenization reveal it? (p. 26)
 
@@ -542,4 +542,4 @@ The response to the split was large for nearly every token. Mean absolute change
 
 **Open question.** Only one alternative split per token was tested on pretrained GPT-2 after A. Natural tokenizer variation and alternative splits on news remain untested.
 
-Evidence in `study/experiments/` · internals.py / alt() • sum of log probabilities across two pieces, compared with canonical token
+Evidence in `experiments/` · internals.py / alt() • sum of log probabilities across two pieces, compared with canonical token

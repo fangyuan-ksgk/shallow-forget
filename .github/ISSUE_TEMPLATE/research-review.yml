@@ -1,0 +1,22 @@
+name: Research review
+description: Challenge a claim or propose a discriminating experiment
+title: "[Review] "
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: Report, idea number and evidence file
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Strongest finding and competing explanation
+      description: Include the metric, denominator and control.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: A test that would distinguish the explanations
+      description: Include matched budgets and a falsifiable prediction.

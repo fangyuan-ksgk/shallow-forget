@@ -3,12 +3,12 @@ from pathlib import Path
 import pymupdf
 
 root = Path(__file__).resolve().parents[1]
-pdf = pymupdf.open(root / 'study/Shallow-Forget-Idea-by-Idea.pdf')
-out = root / 'reports/2026-12-23/IDEAS.md'
+pdf = pymupdf.open(root / 'report/report1/Shallow-Forget-Idea-by-Idea.pdf')
+out = root / 'report/report1/IDEAS.md'
 assert len(pdf) == 30
 parts = ["""# Shallow Forget · 22 questions in annotation order
 
-[Progress and review questions](README.md) · [Original notes](../../study/ANNOTATIONS.md) · [Illustrated report](../../study/Shallow-Forget-Idea-by-Idea.pdf) · [Data and code](../../study/experiments/)
+[Progress and review questions](README.md) · [Original notes](ANNOTATIONS.md) · [Illustrated report](Shallow-Forget-Idea-by-Idea.pdf) · [Data and code](experiments/)
 
 These are the 18 numbered ideas, two extra uses of numbers 3 and 5, and two opening proposals. Every section gives the page in the PDF. The test of a geometric trie is partial. We retain the negative results.
 
@@ -43,10 +43,10 @@ for n in range(5, 27):
 | Overlapping | 46.4% | 50.5% | 4.17 points |
 | Unrelated | 50.0% | 51.6% | 1.56 points |
 
-The additional 2.60 points are small. Cue dependence is compatible with two separately stored answers. [Paired results](../../study/experiments/paths.csv)""")
+The additional 2.60 points are small. Cue dependence is compatible with two separately stored answers. [Paired results](experiments/paths.csv)""")
         continue
     if n == 7:
-        parts.append("""Mean largest-token shares were 62.8% after synthetic B and 50.7% after a separate FineWeb continuation on GPT-2. The two training budgets differ. On Pythia news the share was 32.6% overall and 43.8% among initially memorized items. Flat profiles give 12.5% for eight slots or 6.25% for sixteen. Any unequal profile exceeds its flat reference by construction. Equal-label peak repair recovered 68/96 held-out old toy answers versus 66/96 with full replay. [Repair records](../../study/experiments/repair.csv)""")
+        parts.append("""Mean largest-token shares were 62.8% after synthetic B and 50.7% after a separate FineWeb continuation on GPT-2. The two training budgets differ. On Pythia news the share was 32.6% overall and 43.8% among initially memorized items. Flat profiles give 12.5% for eight slots or 6.25% for sixteen. Any unequal profile exceeds its flat reference by construction. Equal-label peak repair recovered 68/96 held-out old toy answers versus 66/96 with full replay. [Repair records](experiments/repair.csv)""")
         continue
     parts.extend(['**Test.** '+extract(180,252), '**Example.** '+extract(289,340)])
     example=[s.splitlines() for y,s in blocks if 342<=y<=410]
@@ -55,5 +55,5 @@ The additional 2.60 points are small. Cue dependence is compatible with two sepa
     data=[s.splitlines() for y,s in blocks if 480<y<620]
     assert 3<=len(data)<=5
     parts.extend([table(example), table(data), extract(625,705),
-                  '**Open question.** '+extract(738,785), 'Evidence in `study/experiments/` · '+extract(786,800)])
+                  '**Open question.** '+extract(738,785), 'Evidence in `experiments/` · '+extract(786,800)])
 out.write_text('\n\n'.join(parts)+'\n')

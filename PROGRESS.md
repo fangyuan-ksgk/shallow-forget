@@ -1,6 +1,20 @@
 # Shallow Forget · Current review brief
 
-**23 December 2026 · First public snapshot · Seeking critical feedback**
+**23 December 2026 · Report 2 · Seeking critical feedback**
+
+[Read the full experiment](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/README.md) · [PDF](report/report2/Shallow-Forget-Report-2.pdf) · [Method](report/report2/METHODS.md)
+
+## Correction and latest evidence
+
+The old news baseline used A surprise. The original geometry test measured hidden/logit correlation. Neither showed that the incoming dataset predicts where an old highlight changes. We now restore each of six fixed Pythia-160M A checkpoints before learning each different B, keeping the old articles unchanged.
+
+- Idea 1 links each A position to its closest B prefix, then scores the incoming continuation with the frozen model. Correctly pairing B helped by 2.83 percentage points over other B outcomes for the same A. Accuracy was 12.65%, with mean absolute error 5.40 tokens.
+- Idea 2 takes the row of the unrestricted 16×16 cosine maximum. It reached 28.92% hits with error 5.84 tokens, but always choosing slot 1 reached 30.40%. The rule selected slot 1 for 90.79% of comparisons.
+- Across 16-article groups the gains were only 0.33 and 0.07 points, respectively. Eight updates taught a single article better than a group. Results are exploratory and observations reuse the same six checkpoints.
+
+Please review [matched controls](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/matched.csv) and [variation by checkpoint](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/by_checkpoint.csv). Does either predictor capture an interaction specific to the old and new articles? Propose a clean control for prompt-position effects.
+
+## Report 1 · Earlier evidence
 
 [Detailed report](https://github.com/fangyuan-ksgk/shallow-forget/blob/main/report/report1/README.md) · [Every idea with examples and tables](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report1/IDEAS.md) · [Illustrated PDF](https://github.com/fangyuan-ksgk/shallow-forget/blob/main/report/report1/Shallow-Forget-Idea-by-Idea.pdf)
 

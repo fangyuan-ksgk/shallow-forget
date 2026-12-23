@@ -2,7 +2,7 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Illustrated PDF](report/report1/Shallow-Forget-Idea-by-Idea.pdf) · [Data and scripts](report/report1/REPRODUCE.md)**
+**[Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report2/Shallow-Forget-Report-2.pdf) · [Data and scripts](report/report1/REPRODUCE.md)**
 
 ## Start a review
 
@@ -12,7 +12,13 @@ Give a GPT agent this message. It can return feedback in the chat without write 
 
 For written feedback on GitHub, use the [research review form](https://github.com/fangyuan-ksgk/shallow-forget/issues/new?template=research-review.yml).
 
-## What happened when we moved the conflict?
+## Report 2 · Hold A fixed and change B
+
+[The new experiment](report/report2/) corrects two gaps in Report 1. Old-answer surprise is a baseline. It cannot respond to a change in incoming data. We now test incoming surprise linked to each old prefix and the unrestricted closest pair of prefixes.
+
+Across 6,144 single-article comparisons, the true peak moved in 74.65% of B swaps. Closest-prefix matching chose slot 1 in 90.79% of predictions. Linked surprise gained 2.83 percentage points from using the right B. Its gain shrank to 0.33 points for groups of 16.
+
+## Report 1 · What happened when we moved the conflict?
 
 ![Correct predictions out of 24 per position. Suffix 79.7%, shifted 78.6%, single edit 93.2%.](report/report1/conflict.png)
 

@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-23 | Fixed A, varying B on news | [Report 2](report2/README.md) | [PDF](report2/Shallow-Forget-Report-2.pdf) |
 | 2026-12-23 | GPT-2 two-path intervention and Pythia-160M news | [First public report](report1/README.md) | [Annotated ideas](report1/IDEAS.md) |
 
 [Current review brief](../PROGRESS.md)

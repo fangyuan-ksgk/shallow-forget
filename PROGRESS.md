@@ -8,9 +8,7 @@
 
 The old news baseline used A surprise. The original geometry test measured hidden/logit correlation. Neither showed that the incoming dataset predicts where an old highlight changes. We now restore each of six fixed Pythia-160M A checkpoints before learning each different B, keeping the old articles unchanged.
 
-- Idea 1 links each A position to its closest B prefix, then scores the incoming continuation with the frozen model. Correctly pairing B helped by 2.83 percentage points over other B outcomes for the same A. Accuracy was 12.65%, with mean absolute error 5.40 tokens.
-- Idea 2 takes the row of the unrestricted 16×16 cosine maximum. It reached 28.92% hits with error 5.84 tokens, but always choosing slot 1 reached 30.40%. The rule selected slot 1 for 90.79% of comparisons.
-- Across 16-article groups the gains were only 0.33 and 0.07 points, respectively. Eight updates taught a single article better than a group. Results are exploratory and observations reuse the same six checkpoints.
+The [tables by idea](report/report2/) give exact hit rates and mean scores at true keys and other positions. In 6,144 single-article comparisons, linked surprise hit 12.65% with mean scores of 12.473 and 11.387 nats. Closest-prefix cosine hit 28.92% with means of 0.81697 and 0.76814. Both fall below the 30.40% first-position baseline. Repeated comparisons share six checkpoints.
 
 Please review [matched controls](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/matched.csv) and [variation by checkpoint](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/report/report2/by_checkpoint.csv). Does either predictor capture an interaction specific to the old and new articles? Propose a clean control for prompt-position effects.
 

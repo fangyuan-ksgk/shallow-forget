@@ -16,7 +16,7 @@ For written feedback on GitHub, use the [research review form](https://github.co
 
 [The new experiment](report/report2/) corrects two gaps in Report 1. Old-answer surprise is a baseline. It cannot respond to a change in incoming data. We now test incoming surprise linked to each old prefix and the unrestricted closest pair of prefixes.
 
-Across 6,144 single-article comparisons, the true peak moved in 74.65% of B swaps. Closest-prefix matching chose slot 1 in 90.79% of predictions. Linked surprise gained 2.83 percentage points from using the right B. Its gain shrank to 0.33 points for groups of 16.
+[Results by idea](report/report2/) show the exact hit rate and each score’s mean at the key and at other tokens. Across 6,144 single-article comparisons, linked surprise hit 12.65% and closest-prefix cosine hit 28.92%. Always choosing the first position hit 30.40%.
 
 ## Report 1 · What happened when we moved the conflict?
 

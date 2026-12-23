@@ -1,6 +1,73 @@
-# Report 2 · Does the peak move with B?
+# Report 2 · Which scores identify the loss key?
 
-[Illustrated report](Shallow-Forget-Report-2.pdf) · [Design](protocol.md) · [Methods and data dictionary](METHODS.md) · [All results](matched.csv) · [Per-checkpoint results](by_checkpoint.csv)
+[Illustrated PDF](Shallow-Forget-Report-2.pdf) · [Score definitions](METHODS.md) · [Recompute the tables](scores.py) · [Original annotations](../report1/ANNOTATIONS.md)
+
+**Predictability** is the exact top-1 hit rate. The key is the A position with the largest full-vocabulary KL after training on B. **Key token value** and **non-key token value** are the mean of each idea’s score at the true key and across all other eligible positions, including missed predictions. Compare the two means within a row because the units differ. Each row uses one specified variant. All means pool observations.
+
+<!-- scores -->
+### Pythia · One B article · [CSV](ideas_pair.csv)
+
+| Idea | Predictability | Key token value | Non-key token value |
+|---|---:|---:|---:|
+| 01  Linked B surprise (nats) | 12.65% | 12.473 | 11.387 |
+| 02  Closest B prefix (cosine) | 28.92% | 0.81697 | 0.76814 |
+
+6,144 pairs, eight B steps. Idea 01 assigns each A prefix the surprise of the true continuation at its nearest B prefix. Idea 02 assigns its maximum cosine over B prefixes. The two rules hit 777 and 1,777 peaks respectively. Mean absolute errors were 5.40 and 5.84 tokens. Always predicting position 1 hit 30.40%.
+
+### Pythia · Groups of 16 B articles · [CSV](ideas_set.csv)
+
+| Idea | Predictability | Key token value | Non-key token value |
+|---|---:|---:|---:|
+| 01  Linked B surprise (nats) | 9.24% | 11.59 | 9.8863 |
+| 02  Closest B prefix (cosine) | 13.54% | 0.83554 | 0.81285 |
+
+1,536 comparisons, eight steps per group. Each A position has 256 candidate B prefixes. Mean absolute errors were 5.60 and 6.78 tokens respectively. The same checkpoints and some B articles recur across comparisons.
+
+### GPT-2 · Synthetic facts · [CSV](ideas_toy.csv)
+
+| Idea | Predictability | Key token value | Non-key token value |
+|---|---:|---:|---:|
+| 01  Paired B surprise (nats) | 14.58% | 12.585 | 11.727 |
+| 02  Closest B prefix (cosine) | 14.06% | 0.95977 | 0.96151 |
+| 03A  First A update (rank product) | 10.42% | 23.807 | 25.472 |
+| 03B  Extra prompt word (\|ΔNLL\|) | 12.50% | 0.0023708 | 0.0037009 |
+| 04  High entropy (nats) | 14.58% | 0.0019526 | 0.0015007 |
+| 05A  First error step ↓ † | 32.12% | 39.984 | 57.08 |
+| 05B  Other cue (NLL) | 11.98% | 2.3775 | 2.6921 |
+| 06  NLL minus next three * | 25.41% | 0.00013503 | 1.0911e-05 |
+| 07  Substitution cost (ΔNLL) * | 18.03% | 2.7703 | 2.7392 |
+| 08  Post-B cost (ΔNLL) * † | 25.41% | 3.4001 | 3.2422 |
+| 09  Cue effect (\|ΔNLL\|) ↓ * | 18.03% | 0.10015 | 0.15178 |
+| 10  Local minus cue effect * | 18.85% | 2.6701 | 2.5874 |
+| 11  Low entropy (nats) ↓ | 2.60% | 0.0019526 | 0.0015007 |
+| 12  Density (mean cosine) | 8.33% | 0.94898 | 0.9512 |
+| 13  Input noise (\|ΔNLL\|) | 13.02% | 4.2322e-05 | 4.0077e-05 |
+| 14  Branches (token count) | 11.39% | 63.214 | 66.118 |
+| 15  Unit overlap contrast | 23.18% | 0.15819 | 0.13447 |
+| 16  In-context KL (nats) | 13.54% | 1.6733 | 1.5034 |
+| 17  Head ablation (prob. drop) | 20.31% | 0.14541 | 0.092096 |
+| 18  Token split (\|ΔNLL\|) | 9.90% | 39.972 | 39.986 |
+
+192 answers, eight positions each. Rows marked * require three successors. They use 122 answers with a true peak in positions 1–5 and compare five candidates. † uses observations during or after B. ↓ picks the lowest value. All other rows pick the highest. NLL is negative log probability in nats. The two unnumbered questions about alternative cues and concentration have no proposed per-token predictor. [Their original results](../report1/IDEAS.md) are reported separately.
+
+### Pythia · Original full B dataset · [CSV](ideas_news.csv)
+
+| Idea | Predictability | Key token value | Non-key token value |
+|---|---:|---:|---:|
+| 01  Linked B surprise (nats) | 9.11% | 11.694 | 9.726 |
+| 02  Closest B prefix (cosine) | 12.50% | 0.86162 | 0.83075 |
+| 04  High entropy (nats) | 24.74% | 0.873 | 0.37261 |
+| 11  Low entropy (nats) | 0.78% | 0.873 | 0.37261 |
+| 15  Unit overlap contrast | 15.49% | 0.26698 | 0.20036 |
+| 16  In-context KL (nats) | 20.83% | 2.2151 | 0.89476 |
+| 17  Head ablation (prob. drop) | 6.25% | 0.33199 | 0.32923 |
+
+384 highlights, 16 positions, 80 B steps with joint training. Ideas 01 and 02 are new analyses of archived values using all 64 incoming articles. The other rows reuse the available probes. Ideas 04 and 11 rank the same entropy in opposite directions. Unlisted ideas lack a matching score in this analysis.
+<!-- end scores -->
+
+## How to interpret the tables
+
+For the news experiment with one article per B update, both scores are higher at keys on average. Neither rule beats always guessing the first token on exact hits. Group means and within-answer top-1 accuracy answer different questions.
 
 **Correction to Report 1.** The 27.3% news result measured the surprise of old A targets. That score is constant when B changes. The representation experiment compared hidden and logit cosines on synthetic data. Neither result tested the corresponding proposal below on news.
 
@@ -13,7 +80,6 @@ Reconstructed six Pythia-160M checkpoints on CNN/DailyMail using three seeds and
 - **Single article.** Train on each of 16 B articles separately for eight steps. Evaluate every A highlight against each B. That gives 6,144 A–B comparisons.
 - **Group.** Train separately on four disjoint sets of 16 B articles per checkpoint, eight steps each. Each prediction searches the entire incoming group. That gives 1,536 comparisons. The group and single runs share source articles.
 - **Truth.** The largest full-vocabulary KL from the pre-B model to the updated model over 16 old tokens, using the same correct prefix at every position. A prompt has 64 article tokens and the summary marker. A slot denotes the next token to predict.
-- **Control.** Keep A, the checkpoint and the predicted position fixed. Compare against each other B outcome in that checkpoint. The difference in exact hits is the gain from using the right B in percentage points. An A-only rule scores zero gain by construction.
 
 ## 1 · Surprise computed on B
 
@@ -35,24 +101,11 @@ For a single pair, compare all 256 cells of the 16×16 prefix matrix, including 
 
 The A-only baseline always predicts word 3. In the third comparison the winning pair has matching next tokens and was retained. The most similar pair can be wrong even when its cosine is higher.
 
-## Eight-step results
+## Additional checks
 
-| B | Prediction | Exact | Other B | Gain, pp | Mean error in tokens | Within one |
-|---|---|---:|---:|---:|---:|---:|
-| Single | 1 · Nearest B then surprise | 12.65% | 9.81% | +2.83 | 5.40 | 23.16% |
-| Single | 1 · Surprise then nearest A | 11.38% | 10.11% | +1.26 | 6.07 | 19.78% |
-| Single | 2 · Closest pair | 28.92% | 27.75% | +1.17 | 5.84 | 32.24% |
-| Single | A surprise | 24.38% | 24.38% | 0 | 5.08 | 31.01% |
-| Single | Always first | 30.40% | 30.40% | 0 | 5.89 | 33.15% |
-| Group | 1 · Nearest B then surprise | 9.24% | 8.92% | +0.33 | 5.60 | 18.75% |
-| Group | 1 · Surprise then nearest A | 5.79% | 6.66% | −0.87 | 5.78 | 17.06% |
-| Group | 2 · Closest pair | 13.54% | 13.48% | +0.07 | 6.78 | 18.42% |
-| Group | A surprise | 27.86% | 27.86% | 0 | 4.54 | 34.44% |
-| Group | Always first | 15.43% | 15.43% | 0 | 6.89 | 19.21% |
+The matching rule selected A position 1 in 5,578/6,144 cases. Of the 6,144 selected pairs, 490 were off diagonal and 115 had the same continuation token. The linked surprise score tied for highest at multiple A positions in 56.6% of cases. The news analysis of Ideas 01 and 02 always takes the earliest maximum. Other rows divide credit equally among tied predictions.
 
-**Is the rule following B?** Across distinct single-article updates, the actual peak changed 74.65% of the time. Linked surprise changed its prediction 89.10% of the time. The closest pair changed only 12.02%. It selected slot 1 in 5,578/6,144 cases. Of the 6,144 selected pairs, 490 were off diagonal and 115 had the same continuation token. Matched B reduced mean error by 0.25 tokens for linked surprise and 0.12 for cosine. In the group experiment, linked surprise increased mean error by 0.16.
-
-**Is the result specific to A?** As an exploratory check, subtract the gain obtained when also using the wrong old article within the checkpoint. The single-article gains fall to +1.28 points for linked surprise and +0.86 for cosine. Linked surprise tied across A slots in 56.6% of single-article cases. Splitting credit instead of selecting the earliest tied slot gives +1.97 points before the wrong-A adjustment. [Sensitivity results](controls.csv)
+[One 16×16 example](MATRIX.md) · [Hits and token distances for all 6,144 pairs](idea2_pairs.csv) · [Additional controls](matched.csv) · [Design](protocol.md)
 
 **Limits.** The six models and repeated comparisons are dependent. Neither measure is a reliable locator of a moving peak. Holding the update count fixed does not match learning strength. After eight steps, B token accuracy was 94.3% singly and 56.9% in groups. B training used highlight loss alone, differing from Report 1. The data do not rule out all possible ways to link incoming surprise to old contexts.
 

@@ -2,6 +2,18 @@
 
 [Results](README.md) · [Design decisions](protocol.md) · [Original news setup](../report1/experiments/news/news.py)
 
+## Reading the three result columns
+
+Each row has one score per eligible token. On each answer, locate the position of maximum forward KL over the full answer. Predictability is the average credit for picking that position. For Ideas 01–02 on news we use the first maximum, as in the saved predictions. Elsewhere a tie among k positions gives 1/k credit when the peak is among them. We average the raw score at the actual peak and separately over all other eligible positions regardless of success. For the 6,144 single-article comparisons this gives 6,144 key scores and 92,160 non-key scores. A low-score rule changes the direction of ranking, leaving the raw values intact.
+
+The [reanalysis](scores.py) uses archived arrays, with one variant per numbered annotation in [the original order](../report1/ANNOTATIONS.md). The four CSVs use the idea as the row label and three numeric fields. Predictability in the CSV is a fraction. The synthetic and original news runs use Report 1 arrays. The single and grouped news runs use Report 2. These are descriptive comparisons. No new model training was performed for the tables.
+
+- **01–02.** For news, score each A position by the surprise at the closest B prefix, or the cosine at that prefix. Use all candidate B tokens in the specified update. In the toy run 01 uses the same slot of the paired B answer as in Report 1. The new toy 02 analysis searches all 512 incoming slots per seed, since the entire B dataset was learned. The original full-news reanalysis searches 1,024 B slots per checkpoint with the reconstructed frozen model.
+- **03A–05B.** Rank product of base perplexity and its drop after one A update, mean absolute NLL change under four added words, pre-B entropy, earliest error during B (65 when never wrong), and NLL under a different cue. The 05A row is a retrospective localization diagnostic derived from the error times. It does not measure correlation with forgetting order.
+- **06–10.** Score the first five positions with three successors. Include only answers whose full KL peak is in that range. Results pool 122 cases, unlike Report 1’s unweighted average over seeds. The scores are current NLL minus mean subsequent NLL, mean subsequent NLL increase after replacing this token before or after B, mean absolute subsequent NLL change after replacing both cue IDs, and pre-B local cost minus that absolute cue effect. The last two use magnitude to avoid cancellation. Only 08 requires the updated model to score the tokens. The eligibility filter itself uses the outcome.
+- **11–14.** Minimum pre-B entropy, maximum mean cosine to eight other nearest A states, mean absolute NLL change under embedding noise, and the count of distinct continuations at layer 12 with up to 128 clusters. Clustering is a proxy for a geometric branch.
+- **15–18.** Last-layer top-64 unit Jaccard contrast (best different-token overlap minus best same-token overlap), KL after adding two B demonstrations, largest correct-token probability drop over single-head ablations, and absolute NLL change after a token split. The [annotated experiments](../report1/IDEAS.md) describe variants, controls and intervention details.
+
 ## Design
 
 Pythia-160M, CNN/DailyMail 3.0.0. Article and highlight tokens come from the same pool and splits as Report 1. Each of seeds 41–43 is run in both orders. Forward trains A on sport and politics, then uses health and crime as B. Reverse exchanges the roles. Labels are heuristic. We reused 64 old training examples per checkpoint so this measures disruption of learned highlights. The alternate orders share articles. No new validation articles enter these comparisons.
@@ -29,6 +41,8 @@ python analyze.py
 python controls.py
 python verify.py
 python example.py
+python tables.py
+python scores.py
 python report.py
 ```
 

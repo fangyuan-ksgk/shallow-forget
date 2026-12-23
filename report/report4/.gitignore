@@ -1,0 +1,4 @@
+# Unredacted intermediate outputs stay on the training machine.
+data/*.npz
+tables/*.csv
+tables/*.csv.gz

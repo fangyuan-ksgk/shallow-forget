@@ -15,6 +15,10 @@ def trial(m,size,c,s,dose):
  idx={'peak':k,'error':first,'post':t(ref[f'nll{dose}'].argmax(1)),
       'old':t(init['old'].argmax(1)),'cloud':t(init['cloud'].argmax(1)),'icl':t(ref['icl'].argmax(1)),
       'hazard':hazard(torch.tensor(ref['icl_nll'])).argmax(1).to(D),'position':k[t(np.random.default_rng(s+1331).permutation(64))],'full':None}
+ from frozen import predict
+ frozen=predict(dict(old=init['old'],entropy=init['H'],cloud=init['cloud'],crowd=init['crowd'],link=ref['link'],cos=ref['cos'],icl=ref['icl']))
+ idx.update(first_slot=torch.zeros_like(first),hazard_A=hazard(torch.tensor(init['old'])).argmax(1).to(D),
+            error_position=first[t(np.random.default_rng(s+1331).permutation(64))],aonly_gain=t(frozen['aonly_gain'].argmax(1)))
  for no in range(3):
   r=t(np.random.default_rng(781*no+s).integers(15,size=64));idx[f'rand{no}']=r+(r>=k)
  schedules=np.random.default_rng(s+300)

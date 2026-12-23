@@ -2,20 +2,28 @@
 from evidence import *
 from frozen import predict
 import hashlib,json,itertools,os
-from sources import local
+import zipfile,sys
+from io import BytesIO
+local=Path(os.getenv('NIGHT_DIR',home.parents[2]/'night')).resolve()
 D=home/'data'; tables=home/'tables';tables.mkdir(exist_ok=True)
+archive='--archive' in sys.argv or (not (local/'sets.npz').exists() and (D/'measurements.zip').exists())
+if archive:D=zipfile.Path(D/'measurements.zip')
 corpora=['cnn','xsum','dialog','arxiv']
 seeds=range(101,109)
 def get(path):
- with np.load(path,allow_pickle=False) as f:return dict(f)
+ with np.load(BytesIO(path.read_bytes()) if isinstance(path,zipfile.Path) else path,allow_pickle=False) as f:return dict(f)
 def firstloss(n):
  n=n.astype(float)
  return -np.expm1(-n)*np.exp(n-n.cumsum(1))
 def check_manifest():
- m=pd.read_csv(D/'manifest.csv',dtype={'source_id':str})
+ m=pd.read_csv(home/'data'/'manifest.csv',dtype={'source_id':str})
  assert len(m)==7168 and m.tokens_sha256.is_unique
  assert not m.duplicated(['corpus','source_id']).any()
  assert not m.duplicated(['corpus','seed','split','item']).any()
+ for (c,s,k),g in m.groupby(['corpus','seed','split']):
+  assert set(g.item)==set(range(32 if k=='V' else 64))
+ assert len(m.groupby(['corpus','seed','split']))==128
+ if archive:return {f'{c}{s}_A':np.ones((64,80),bool) for c,s in itertools.product(corpora,seeds)}
  sets=get(local/'sets.npz');x=set();y=set()
  for (c,s,k),g in m.groupby(['corpus','seed','split']):
   data=sets[f'{c}{s}_{k}']
@@ -26,8 +34,8 @@ def check_manifest():
  assert len(x)==len(y)==len(m)
  return sets
 def features(a,b):
- s={'old':a['old'],'first_slot':np.broadcast_to(-np.arange(16),(64,16)),'entropy':a['H'],
-    'cloud':a['cloud'],'multi':a['multi'],'hazard_A':firstloss(a['old']),'crowd':a['crowd'],
+ s={'old':a['old'],'old_error':np.eye(16)[(~a['ok']).argmax(1)],'first_slot':np.broadcast_to(-np.arange(16),(64,16)),'entropy':a['H'],
+    'cloud':a['cloud'],'multi':a['multi'],'hazard_A':firstloss(a['old']),'crowd':a['crowd'],'sparse':-a['crowd'],
     'cos':b['cos'],'link':b['link'],'icl':b['icl'],'shuffled':b['permuted'],'subtract':b['delta'],'avg':b['avg'],
     'ppl_jump':np.exp(b['nll1'].astype(float))-np.exp(a['old'].astype(float)),
     'entropy_jump':b['entropy1']-a['H'],'one_KL':b['kl1']}
@@ -87,7 +95,10 @@ def analysis():
     keys[(branch,step)]=y
     K=b[f'kl{step}']
     ret.append(dict(**cond,initial=pre.sum(),retained=(pre&~lost).sum(),lost=fail.sum(),exact=(~lost).sum(),token=correct.mean(),
-      Btoken=b[f'B{step}'].mean(),first_hit=safe((err==y)[lost]),first_lost=safe((err==y)[fail]),
+      Btoken=b[f'B{step}'].mean(),teacher0=a['ok'].mean(),teacher=b[f'ok{step}'].mean(),
+      free0=(a['pred']==truth).mean(),Bfree=b[f'bpred{step}'].mean() if archive and branch=='own' else
+       ((b[f'bpred{step}']==data[f'{c}{s}_B1'][:,64:]).mean() if branch=='own' else np.nan),
+      original_NLL=a['old'].mean(),end_NLL=b[f'nll{step}'].mean(),first_hit=safe((err==y)[lost]),first_lost=safe((err==y)[fail]),
       KL_share=(K.max(1)/K.sum(1)).mean(),first=(y==0).mean(),peak_before=safe((y<err)[lost]),
       peak_after=safe((y>err)[lost]),n=64))
     for k,x in sc.items():
@@ -131,7 +142,7 @@ def analysis():
      z=get(path);assert np.array_equal(z['base_a'],correct)
      assert all(np.array_equal(np.sort(batch.ravel()),np.arange(64)) for batch in z['schedule'])
      assert np.array_equal(z['peak_idx'],y)
-     for passes,label in itertools.product([1,4],['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2']):
+     for passes,label in itertools.product([1,4],['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
       if label!='full':
        slot=z[label+'_idx']
        if label.startswith('rand'):assert (slot!=y).all()
@@ -142,7 +153,7 @@ def analysis():
        row[group+'_token']=(after.astype(float)-before).mean()
       if label!='full':
        row['other15']=np.mean((z[f'{label}{passes}_a'].astype(float)-correct)[np.arange(16)!=slot[:,None]])
-       row['paired14']=(np.where((np.arange(16)!=slot[:,None])&(np.arange(16)!=y[:,None]),z[f'{label}{passes}_a'].astype(float)-z[f'peak{passes}_a'],0).sum(1)/14).mean()
+       row['paired_others']=(np.where((np.arange(16)!=slot[:,None])&(np.arange(16)!=y[:,None]),z[f'{label}{passes}_a'].astype(float)-z[f'peak{passes}_a'],0).sum(1)/(14+(slot==y))).mean()
       joint.append(row)
    stat.append(dict(**d,branch=branch,processed=64,slots=1024,realigned=int(sum(b['changed'+str(dose)].sum() for dose in (8,32,80)))))
   if 'own' in scores:

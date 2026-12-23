@@ -4,6 +4,8 @@ Where does a language model lose an old answer when it learns something new? Can
 
 **[Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report3/Shallow-Forget-Report-3.pdf) · [Data and scripts](report/report1/REPRODUCE.md)**
 
+[Report 4 · Overnight transfer experiments in progress](report/report4/)
+
 ## Start a review
 
 Give a GPT agent this message. It can return feedback in the chat without write access.

@@ -1,5 +1,9 @@
 # Shallow Forget · Current review brief
 
+## Report 4 · Overnight transfer experiments in progress
+
+[Question, locked protocol and sample manifest](report/report4/). The latest completed study is Report 3.
+
 ## Report 3 · CNN/DailyMail in the revised annotation order
 
 [22-row table](report/report3/) · [Repair experiment](report/report3/repair.csv) · [PDF](report/report3/Shallow-Forget-Report-3.pdf) · [Checks](report/report3/CHECKS.md)

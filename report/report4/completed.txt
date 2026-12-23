@@ -190,3 +190,11 @@ transfer_repair.py 160 8 own 105
 transfer_repair.py 160 8 own 106
 transfer_repair.py 160 8 own 107
 transfer_repair.py 160 8 own 108
+solo.py 160 8 own 101
+solo.py 160 8 own 102
+solo.py 160 8 own 103
+solo.py 160 8 own 104
+solo.py 160 8 own 105
+solo.py 160 8 own 106
+solo.py 160 8 own 107
+solo.py 160 8 own 108

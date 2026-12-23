@@ -962,10 +962,69 @@ def dose_page():
     )
 
 
+def profile():
+    page(
+        "遗忘是否集中在少数位置？",
+        "13   /   按 KL 排名复核",
+        "这次把学 B 后仍全对的答案也放回样本。只在 A 后已经全对的摘要中，按每条摘要的 KL 从高到低排列 16 个位置，检查给出正确前缀时，有多少预测从对变错。",
+    )
+    x = subset(read("concentration"), dose=32)
+    section(180, "训练 B 后的新增错误率  ·  按每条摘要内 KL 大小排名")
+    for tick in range(0, 101, 25):
+        y = 409 - tick * 1.87
+        text(75, y + 3, f"{tick}%", 9, slate, False, "r")
+        line(87, y, 596, y, "#D5DFE4", 0.7)
+    for code, c in [(model, blue), (small, orange), (extra, green)]:
+        curve = subset(x, model=code).sort_values("rank")
+        last = None
+        for j, v in enumerate(curve.error_rate):
+            xx = 97 + 32 * j
+            yy = 409 - v * 187
+            if last:
+                line(*last, xx, yy, c, 1.8)
+            dot(xx, yy, c, 3.2)
+            last = (xx, yy)
+    for j in range(16):
+        text(97 + 32 * j, 430, j + 1, 9, slate, False, "m")
+    key(102, 461, blue, "固定 160M，488 条")
+    key(283, 461, orange, "70M，532 条")
+    key(440, 461, green, "延长 A，1,855 条")
+    section(504, "KL 第一位与第二位的新增错误率差  ·  百分点")
+    rows = []
+    for m, n in [(model, "固定 160M"), (small, "70M"), (extra, "延长 A")]:
+        a = one(x, model=m, rank=1)
+        b = one(x, model=m, rank=2)
+        rows.append(
+            [
+                n,
+                pct(a.error_rate),
+                pct(b.error_rate),
+                pp(b.peak_gap),
+                f"[{100*b.lo:.2f}, {100*b.hi:.2f}]",
+            ]
+        )
+    table(
+        522,
+        ["组别", "第一位", "第二位", "配对差", "95% 区间"],
+        rows,
+        [139, 95, 95, 94, 141],
+        29,
+        11,
+        (0,),
+    )
+    note(
+        662,
+        "错误集中在前几位，第二位也经常答错",
+        "固定 160M 组中，峰值处有 452/488 条从对变错，第二位有 403 条。按 A 后最高 NLL 选位置则有 250 条。KL 和错误率都依赖 B 后的输出，这个关系只能用于回顾性诊断。",
+        103,
+    )
+    para(789, "本页的分母包括仍全对的答案，故与第 5 页仅看确实遗忘样本的比例不同。", sz=10.8)
+
+
 def next_page():
     page(
         "下一轮先检验什么？",
-        "13   /   可证伪的方向",
+        "14   /   可证伪的方向",
         "目前支持的结论是，KL 峰值富集了错误，修复它有时能恢复其他位置。要判断是否存在稳定的记忆入口，还要把位置、原始难度和学习强度分开。",
     )
     for i, (title, s1, s2) in enumerate(
@@ -1014,7 +1073,7 @@ def next_page():
 def original_page():
     page(
         "原始 CNN/DailyMail 实验的 22 行",
-        "14   /   上轮对照",
+        "15   /   上轮对照",
         "此页沿用 Report 3 的类别增量实验。160M，三个种子，两个任务顺序，共 384 条，B 训练 80 步。仅供对照，与本轮不同样本、不同训练目标的结果分开。",
     )
     old = read("previous", keep_default_na=False)
@@ -1053,6 +1112,7 @@ if __name__ == "__main__":
         general,
         tradeoffs,
         dose_page,
+        profile,
         next_page,
         original_page,
     ):

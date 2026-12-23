@@ -1,4 +1,44 @@
 model,domain,idea,top1,key,nonkey
+70M,all,"MUST — Idea 1, B surprise",8.01%,10.35007524,8.586667776
+70M,all,"MUST — Idea 2, Prefix similarity",8.94%,0.8846810851,0.8799908198
+70M,all,"MUST — Idea 3A, Perplexity rise · one B step",12.60%,-967688.3234,-286.3411814
+70M,all,"MUST — Idea 3B, Prompt sensitivity · A only",18.21%,0.3218501229,0.1214258791
+70M,all,"MUST — Idea 11, Entropy rise · one B step",15.67%,0.1652466805,0.06775256964
+70M,all,"MUST — Idea 12, Representation crowding · A only",High 9.62% / low 7.47%,0.8795105834,0.8761212584
+70M,all,"MUST — Idea 16, In-context KL",16.99%,2.041976681,0.9124063123
+70M,all,"MUST — Idea 20, Independent repair gain",N/A,0.03030598958,0.004064670139
+70M,cnn,"MUST — Idea 1, B surprise",6.84%,11.22775197,10.01581585
+70M,cnn,"MUST — Idea 2, Prefix similarity",11.91%,0.8751497045,0.8595422432
+70M,cnn,"MUST — Idea 3A, Perplexity rise · one B step",13.48%,-244.6940363,-47.31089474
+70M,cnn,"MUST — Idea 3B, Prompt sensitivity · A only",20.12%,0.3244817127,0.1133304127
+70M,cnn,"MUST — Idea 11, Entropy rise · one B step",18.36%,0.1572228426,0.0434927207
+70M,cnn,"MUST — Idea 12, Representation crowding · A only",High 12.30% / low 5.86%,0.8747118637,0.8606001362
+70M,cnn,"MUST — Idea 16, In-context KL",14.26%,2.133308843,1.046412751
+70M,cnn,"MUST — Idea 20, Independent repair gain",N/A,0.04505208333,0.007743055556
+70M,xsum,"MUST — Idea 1, B surprise",7.42%,11.1223222,10.24853277
+70M,xsum,"MUST — Idea 2, Prefix similarity",13.28%,0.856114991,0.840436928
+70M,xsum,"MUST — Idea 3A, Perplexity rise · one B step",15.62%,-13.75872722,0.7698578751
+70M,xsum,"MUST — Idea 3B, Prompt sensitivity · A only",23.05%,0.2865431812,0.07373404596
+70M,xsum,"MUST — Idea 11, Entropy rise · one B step",17.19%,0.095455523,0.02721891261
+70M,xsum,"MUST — Idea 12, Representation crowding · A only",High 15.04% / low 4.49%,0.8469711691,0.8325542361
+70M,xsum,"MUST — Idea 16, In-context KL",19.53%,2.071631968,0.8354458511
+70M,xsum,"MUST — Idea 20, Independent repair gain",N/A,0.06380208333,0.004427083333
+70M,dialog,"MUST — Idea 1, B surprise",10.55%,7.855209827,4.877860427
+70M,dialog,"MUST — Idea 2, Prefix similarity",7.42%,0.9384773821,0.9443708733
+70M,dialog,"MUST — Idea 3A, Perplexity rise · one B step",14.26%,-9089.591973,-1034.363942
+70M,dialog,"MUST — Idea 3B, Prompt sensitivity · A only",18.16%,0.3018074688,0.1110518915
+70M,dialog,"MUST — Idea 11, Entropy rise · one B step",9.77%,0.1114351056,0.09120218968
+70M,dialog,"MUST — Idea 12, Representation crowding · A only",High 7.42% / low 11.13%,0.9290419817,0.938099511
+70M,dialog,"MUST — Idea 16, In-context KL",19.34%,1.132050477,0.4646227881
+70M,dialog,"MUST — Idea 20, Independent repair gain",N/A,0.008072916667,0.001979166667
+70M,arxiv,"MUST — Idea 1, B surprise",7.23%,11.19501698,9.204462051
+70M,arxiv,"MUST — Idea 2, Prefix similarity",3.12%,0.8689822629,0.8756132349
+70M,arxiv,"MUST — Idea 3A, Perplexity rise · one B step",7.03%,-3861405.249,-64.45974689
+70M,arxiv,"MUST — Idea 3B, Prompt sensitivity · A only",11.52%,0.374568129,0.1875871662
+70M,arxiv,"MUST — Idea 11, Entropy rise · one B step",17.38%,0.296873251,0.1090964556
+70M,arxiv,"MUST — Idea 12, Representation crowding · A only",High 3.71% / low 8.40%,0.8673173189,0.8732311502
+70M,arxiv,"MUST — Idea 16, In-context KL",14.84%,2.830915436,1.303143859
+70M,arxiv,"MUST — Idea 20, Independent repair gain",N/A,0.004296875,0.002109375
 160M,all,"MUST — Idea 1, B surprise",8.20%,10.58264606,8.835781619
 160M,all,"MUST — Idea 2, Prefix similarity",7.96%,0.8688194901,0.8647303935
 160M,all,"MUST — Idea 3A, Perplexity rise · one B step",15.72%,291059.4782,-5307462.102
@@ -39,3 +79,43 @@ model,domain,idea,top1,key,nonkey
 160M,arxiv,"MUST — Idea 12, Representation crowding · A only",High 5.27% / low 7.81%,0.849691622,0.8508624882
 160M,arxiv,"MUST — Idea 16, In-context KL",16.80%,2.643191904,1.248363219
 160M,arxiv,"MUST — Idea 20, Independent repair gain",N/A,0.018359375,0.003993055556
+160M + A,all,"MUST — Idea 1, B surprise",8.45%,11.34223735,9.603211045
+160M + A,all,"MUST — Idea 2, Prefix similarity",13.43%,0.7988471463,0.7748834807
+160M + A,all,"MUST — Idea 3A, Perplexity rise · one B step",12.16%,42260.90217,837079634.6
+160M + A,all,"MUST — Idea 3B, Prompt sensitivity · A only",14.65%,0.1214158153,0.04060432334
+160M + A,all,"MUST — Idea 11, Entropy rise · one B step",13.13%,0.07443740394,0.04529656029
+160M + A,all,"MUST — Idea 12, Representation crowding · A only",High 12.35% / low 3.91%,0.7919362746,0.7746697068
+160M + A,all,"MUST — Idea 16, In-context KL",17.87%,2.161335845,0.882372261
+160M + A,all,"MUST — Idea 20, Independent repair gain",N/A,0.0990234375,0.0003081597222
+160M + A,cnn,"MUST — Idea 1, B surprise",7.42%,12.87955987,11.24908102
+160M + A,cnn,"MUST — Idea 2, Prefix similarity",14.45%,0.7840434536,0.7486198172
+160M + A,cnn,"MUST — Idea 3A, Perplexity rise · one B step",13.28%,11.25395003,0.9346466542
+160M + A,cnn,"MUST — Idea 3B, Prompt sensitivity · A only",17.38%,0.1646400532,0.05156586715
+160M + A,cnn,"MUST — Idea 11, Entropy rise · one B step",13.67%,0.07331020618,0.033355147
+160M + A,cnn,"MUST — Idea 12, Representation crowding · A only",High 12.70% / low 2.54%,0.7887874469,0.763541624
+160M + A,cnn,"MUST — Idea 16, In-context KL",18.95%,1.944524795,0.7739163153
+160M + A,cnn,"MUST — Idea 20, Independent repair gain",N/A,0.1111979167,0.001380208333
+160M + A,xsum,"MUST — Idea 1, B surprise",6.84%,11.30318391,10.5614903
+160M + A,xsum,"MUST — Idea 2, Prefix similarity",20.90%,0.8146870136,0.7838641405
+160M + A,xsum,"MUST — Idea 3A, Perplexity rise · one B step",14.26%,72.82633425,0.1473842005
+160M + A,xsum,"MUST — Idea 3B, Prompt sensitivity · A only",17.58%,0.09398371773,0.02547593392
+160M + A,xsum,"MUST — Idea 11, Entropy rise · one B step",16.02%,0.1188613945,0.05404202762
+160M + A,xsum,"MUST — Idea 12, Representation crowding · A only",High 18.75% / low 3.52%,0.8106533736,0.7880428359
+160M + A,xsum,"MUST — Idea 16, In-context KL",19.34%,1.878048763,0.8056949824
+160M + A,xsum,"MUST — Idea 20, Independent repair gain",N/A,0.137109375,0.004123263889
+160M + A,dialog,"MUST — Idea 1, B surprise",11.72%,9.136040092,5.936075926
+160M + A,dialog,"MUST — Idea 2, Prefix similarity",7.03%,0.8216069639,0.8135734871
+160M + A,dialog,"MUST — Idea 3A, Perplexity rise · one B step",11.13%,168910.5476,3348318523
+160M + A,dialog,"MUST — Idea 3B, Prompt sensitivity · A only",11.33%,0.1055578201,0.04093563469
+160M + A,dialog,"MUST — Idea 11, Entropy rise · one B step",11.52%,0.04032293148,0.04893326131
+160M + A,dialog,"MUST — Idea 12, Representation crowding · A only",High 8.01% / low 4.88%,0.8074288592,0.8025265113
+160M + A,dialog,"MUST — Idea 16, In-context KL",16.80%,2.656127945,1.026696742
+160M + A,dialog,"MUST — Idea 20, Independent repair gain",N/A,0.1018229167,-0.006059027778
+160M + A,arxiv,"MUST — Idea 1, B surprise",7.81%,12.05016553,10.66619694
+160M + A,arxiv,"MUST — Idea 2, Prefix similarity",11.33%,0.7750511542,0.7534764782
+160M + A,arxiv,"MUST — Idea 3A, Perplexity rise · one B step",9.96%,48.98081625,14.44945016
+160M + A,arxiv,"MUST — Idea 3B, Prompt sensitivity · A only",12.30%,0.1214816701,0.04443985759
+160M + A,arxiv,"MUST — Idea 11, Entropy rise · one B step",11.33%,0.06525508361,0.04485580523
+160M + A,arxiv,"MUST — Idea 12, Representation crowding · A only",High 9.96% / low 4.69%,0.7608754188,0.7445678562
+160M + A,arxiv,"MUST — Idea 16, In-context KL",16.41%,2.166641876,0.9231810048
+160M + A,arxiv,"MUST — Idea 20, Independent repair gain",N/A,0.04596354167,0.001788194444

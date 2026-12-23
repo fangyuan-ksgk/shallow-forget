@@ -16,3 +16,9 @@ Only 488 examples were exactly reproduced after A. Of these, 475 failed after B.
 [Ordered eight-row extension](ordered.csv) · [Effects and intervals](effects.csv) · [Independent checks](verify.py) · [Numerical diagnostics](differences.csv). One arXiv check gave different generated tokens with a full matrix versus a single-row vocabulary projection during training. All correctness bits agreed. Re-evaluating with matched projection shape and library AdamW recovered every saved token.
 
 The multi-item training results, stronger initial learning, second model size and cross-domain comparisons are pending. Numerical archives and the illustrated report follow after the overnight runs.
+
+## Matched-budget check · 05:03 Singapore
+
+All three same-source cohorts completed. At 32 incoming updates, then four joint passes, refreshing the highest target NLL before each pass raised exact A recall by 7.37 points on 160M, 18.80 on the same model with extra A training and 5.18 on 70M. The corresponding advantages over replaying whole summaries at equal supervised-position and update counts were +5.19, +12.58 and +3.79 points. Each of these refreshes reads the entire correct sequence for scoring. This is exploratory evidence about targeting the training loss, with no demonstrated reduction in reference access or compute.
+
+[Joint results by dataset](replay.csv) · [Paired uncertainty](paired_replay.csv) · [All score rows by source](ordered.csv) · [Methods](METHODS.md). Cross-domain joint repair and dose checks are underway. The final archive will include those additional conditions.

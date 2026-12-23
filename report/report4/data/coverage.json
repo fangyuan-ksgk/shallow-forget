@@ -1,0 +1,46 @@
+[
+  {
+    "corpus": "cnn",
+    "scanned": 6000,
+    "prior_or_duplicate_id": 512,
+    "short": 7,
+    "duplicate_prompt": 502,
+    "duplicate_target": 20,
+    "eligible": 4959,
+    "assigned": 1792,
+    "eligible_unassigned": 3167
+  },
+  {
+    "corpus": "xsum",
+    "scanned": 6000,
+    "prior_or_duplicate_id": 0,
+    "short": 248,
+    "duplicate_prompt": 0,
+    "duplicate_target": 2,
+    "eligible": 5750,
+    "assigned": 1792,
+    "eligible_unassigned": 3958
+  },
+  {
+    "corpus": "dialog",
+    "scanned": 6000,
+    "prior_or_duplicate_id": 0,
+    "short": 306,
+    "duplicate_prompt": 267,
+    "duplicate_target": 26,
+    "eligible": 5401,
+    "assigned": 1792,
+    "eligible_unassigned": 3609
+  },
+  {
+    "corpus": "arxiv",
+    "scanned": 6000,
+    "prior_or_duplicate_id": 0,
+    "short": 16,
+    "duplicate_prompt": 0,
+    "duplicate_target": 2,
+    "eligible": 5982,
+    "assigned": 1792,
+    "eligible_unassigned": 4190
+  }
+]

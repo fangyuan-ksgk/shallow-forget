@@ -5,12 +5,12 @@ lr=3e-6
 def hazard(n):
  n=n.double()
  return (-torch.expm1(-n))*torch.exp(n-n.cumsum(1))
-def trial(m,size,c,s,dose,ranked=False):
- tag=name(size,c,s);stage=f'{tag}_own_{dose}';dest=out/(stage+'_joint.npz')
+def trial(m,size,c,s,dose,ranked=False,branch='own',basic=False):
+ tag=name(size,c,s);stage=f'{tag}_{branch}_{dose}';dest=out/(stage+'_joint.npz')
  if ranked:dest=out/(stage+'_ranked.npz')
  if dest.exists():return
- a=cohort(c,s,'A');b=cohort(c,s,'B1');v=cohort(c,s,'V');y=a[:,-16:]
- init=np.load(out/f'{tag}_initial.npz');ref=np.load(out/f'{tag}_own.npz')
+ a=cohort(c,s,'A');b=cohort(c if branch=='own' else branch,s,'B1');v=cohort(c,s,'V');y=a[:,-16:]
+ init=np.load(out/f'{tag}_initial.npz');ref=np.load(out/f'{tag}_{branch}.npz')
  k=t(ref[f'kl{dose}'].argmax(1))
  first=(t(ref[f'pred{dose}'])!=y).long().argmax(1)
  idx={'peak':k,'error':first,'post':t(ref[f'nll{dose}'].argmax(1)),
@@ -25,6 +25,7 @@ def trial(m,size,c,s,dose,ranked=False):
  if ranked:
   from rank import selected
   idx={label:t(ids) for label,ids in selected(init,ref,s).items()}
+ if basic:idx={key:idx[key] for key in ('peak','post','error','full','rand0','rand1','rand2')}
  schedules=np.random.default_rng(s+300)
  batches=np.stack([schedules.permutation(64).reshape(4,16) for _ in range(4)])
  data={'schedule':batches,'ys':y,'by':b[:,-16:],'vy':v[:,-16:]}
@@ -34,7 +35,8 @@ def trial(m,size,c,s,dose,ranked=False):
   if label in ('peak','rank1'):
    check(details(m,a)['nll'],ref[f'nll{dose}'],0)
    for tag1,z,original in [('a',a,'pred'),('b',b,'bpred'),('v',v,'v')]:
-    pred=greedy(m,z) if tag1!='a' else aligned(m,z,t(ref[f'ok{dose}']).bool())[0];check(pred,ref[original+str(dose)],0)
+    pred=greedy(m,z) if tag1!='a' else aligned(m,z,t(ref[f'ok{dose}']).bool())[0]
+    if tag1=='a' or branch=='own':check(pred,ref[original+str(dose)],0)
     data['base_'+tag1]=arr(pred==z[:,-16:])
   opt=torch.optim.AdamW(m.parameters(),lr=lr,weight_decay=0,fused=True)
   for p,schedule in enumerate(batches,1):

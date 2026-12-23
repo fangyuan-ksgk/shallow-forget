@@ -1,12 +1,12 @@
 """Match target counts by supervising a single complete sequence per original batch."""
 from joint4 import *
 
-def match(m,c,s):
- tag=name(160,c,s)
- stage=tag+'_own_32'
+def match(m,c,s,size=160,dose=32,branch="own"):
+ tag=name(size,c,s)
+ stage=f'{tag}_{branch}_{dose}'
  dest=out/(stage+'_equal.npz')
  if dest.exists():return
- a=cohort(c,s,'A');b=cohort(c,s,'B1');v=cohort(c,s,'V')
+ a=cohort(c,s,'A');b=cohort(c if branch=='own' else branch,s,'B1');v=cohort(c,s,'V')
  y=a[:,-16:]
  raw=np.load(out/(stage+'_joint.npz'))
  schedule=raw['schedule']
@@ -60,7 +60,6 @@ def match(m,c,s):
  print(stage,'equal-label and adaptive verified',time.strftime('%T'),flush=True)
 
 if __name__=='__main__':
- assert int(sys.argv[1])==160
- m=model(160)
+ size=int(sys.argv[1]);m=model(size)
  for s in list(map(int,sys.argv[2:])) or seeds:
-  for c in corpora:match(m,c,s);gc.collect()
+  for c in corpora:match(m,c,s,size);gc.collect()

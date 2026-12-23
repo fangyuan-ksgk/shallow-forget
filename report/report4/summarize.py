@@ -137,18 +137,18 @@ def analysis():
           exact_gain=safe((metric['exact'].astype(float)-base.all(1))[mask]),predict_peak=safe((slot==y)[mask])))
      checks.append(dict(**cond,method=method,interventions=after.shape[0]*after.shape[1],
           decoder_correctness_mismatches=(base!=correct).sum(),paired_gap=paired_peak['gap'].mean()))
-    path=D/f'{tag}_own_{step}_joint.npz'
-    if branch=='own' and path.exists():
+    path=D/f'{tag}_{branch}_{step}_joint.npz'
+    if path.exists():
      z=get(path);assert np.array_equal(z['base_a'],correct)
      assert all(np.array_equal(np.sort(batch.ravel()),np.arange(64)) for batch in z['schedule'])
      assert np.array_equal(z['peak_idx'],y)
-     selection=D/f'{tag}_own_{step}_ranked.npz'
+     selection=D/f'{tag}_{branch}_{step}_ranked.npz'
      ranks=[]
      if selection.exists():
       r=get(selection)
       for k in r.keys() & z.keys():assert np.array_equal(r[k],z[k])
       z.update(r);ranks=['rank1','rank2','rank3','rank4']
-     extra=D/f'{tag}_own_{step}_equal.npz'
+     extra=D/f'{tag}_{branch}_{step}_equal.npz'
      other=[]
      if extra.exists():
       r=get(extra)
@@ -160,6 +160,9 @@ def analysis():
       z.update(r)
       other=['equal0','equal1','equal2','adaptive_peak','adaptive_post','adaptive_error','diverse']
      for passes,label in itertools.product([1,4],ranks+other+['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
+      if f'{label}{passes}_a' not in z:
+       assert label in ['old','cloud','icl','hazard','position','first_slot','hazard_A','error_position','aonly_gain'] and (branch!='own' or step!=32)
+       continue
       if label!='full' and label not in other:
        slot=z[label+'_idx']
        if label.startswith('rand'):assert (slot!=y).all()

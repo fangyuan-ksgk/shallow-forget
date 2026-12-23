@@ -1,8 +1,12 @@
 # Shallow Forget · Current review brief
 
-## Report 4 · Overnight transfer experiments in progress
+## Report 4 · Four-source replication and targeted repair
 
-[Question, locked protocol and sample manifest](report/report4/). The latest completed study is Report 3.
+[Chinese PDF](report/report4/Shallow-Forget-Report-4.pdf) · [Results in annotation order](report/report4/ordered.csv) · [Joint replay by domain](report/report4/replay.csv) · [Paired estimates](report/report4/paired_replay.csv) · [Reproduction](report/report4/METHODS.md) · [Audit](report/report4/CHECKS.md)
+
+On 2,048 old summaries from CNN/DailyMail, XSum, DialogSum and arXiv, independently updating the largest KL position beat a uniform non-peak by 2.91 percentage points on 14 other tokens. Choosing the first wrong token instead of the peak improved that measure by another 8.29 points. Both require post-training data. Predicting the change of peak when replacing B is still difficult.
+
+With the same supervised-position count and number of updates, refreshing the highest current target NLL each pass raised exact A recall by 7.37 points against 2.18 for replaying fewer full summaries. Of 475 previously exact summaries that were lost, it recovered 79, compared with 78 for the refreshed first-error rule. The larger net improvement partly reflects newly learned answers. The refreshed strategy reads the whole reference. Under domain change its B token accuracy decreased by 2.29 points. See [the trade-off experiment](report/report4/tradeoff.csv).
 
 ## Report 3 · CNN/DailyMail in the revised annotation order
 

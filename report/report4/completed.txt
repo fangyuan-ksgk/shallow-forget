@@ -1,0 +1,192 @@
+transfer.py 160 own,repeat 101
+transfer.py 160 own,repeat 102
+transfer.py 160 own,repeat 103
+transfer.py 160 own,repeat 104
+transfer.py 160 own,repeat 105
+transfer.py 160 own,repeat 106
+transfer.py 160 own,repeat 107
+transfer.py 160 own,repeat 108
+diagnose.py 160 101
+diagnose.py 160 102
+diagnose.py 160 103
+diagnose.py 160 104
+diagnose.py 160 105
+diagnose.py 160 106
+diagnose.py 160 107
+diagnose.py 160 108
+solo.py 160 32 own 101
+solo.py 160 32 own 102
+solo.py 160 32 own 103
+solo.py 160 32 own 104
+solo.py 160 32 own 105
+solo.py 160 32 own 106
+solo.py 160 32 own 107
+solo.py 160 32 own 108
+joint4.py 160 32 101
+joint4.py 160 32 102
+joint4.py 160 32 103
+joint4.py 160 32 104
+joint4.py 160 32 105
+joint4.py 160 32 106
+joint4.py 160 32 107
+joint4.py 160 32 108
+mastery.py transfer.py 160 own,repeat 101
+mastery.py transfer.py 160 own,repeat 102
+mastery.py transfer.py 160 own,repeat 103
+mastery.py transfer.py 160 own,repeat 104
+mastery.py transfer.py 160 own,repeat 105
+mastery.py transfer.py 160 own,repeat 106
+mastery.py transfer.py 160 own,repeat 107
+mastery.py transfer.py 160 own,repeat 108
+mastery.py diagnose.py 160 101
+mastery.py diagnose.py 160 102
+mastery.py diagnose.py 160 103
+mastery.py diagnose.py 160 104
+mastery.py diagnose.py 160 105
+mastery.py diagnose.py 160 106
+mastery.py diagnose.py 160 107
+mastery.py diagnose.py 160 108
+rank_joint.py 160 101
+rank_joint.py 160 102
+rank_joint.py 160 103
+rank_joint.py 160 104
+rank_joint.py 160 105
+rank_joint.py 160 106
+rank_joint.py 160 107
+rank_joint.py 160 108
+budget.py 160 101
+budget.py 160 102
+budget.py 160 103
+budget.py 160 104
+budget.py 160 105
+budget.py 160 106
+budget.py 160 107
+budget.py 160 108
+transfer.py 70 own,repeat 101
+transfer.py 70 own,repeat 102
+transfer.py 70 own,repeat 103
+transfer.py 70 own,repeat 104
+transfer.py 70 own,repeat 105
+transfer.py 70 own,repeat 106
+transfer.py 70 own,repeat 107
+transfer.py 70 own,repeat 108
+diagnose.py 70 101
+diagnose.py 70 102
+diagnose.py 70 103
+diagnose.py 70 104
+diagnose.py 70 105
+diagnose.py 70 106
+diagnose.py 70 107
+diagnose.py 70 108
+mastery.py solo.py 160 32 own 101
+mastery.py solo.py 160 32 own 102
+mastery.py solo.py 160 32 own 103
+mastery.py solo.py 160 32 own 104
+mastery.py solo.py 160 32 own 105
+mastery.py solo.py 160 32 own 106
+mastery.py solo.py 160 32 own 107
+mastery.py solo.py 160 32 own 108
+transfer.py 160 cnn,xsum,dialog,arxiv 101
+transfer.py 160 cnn,xsum,dialog,arxiv 102
+transfer.py 160 cnn,xsum,dialog,arxiv 103
+transfer.py 160 cnn,xsum,dialog,arxiv 104
+transfer.py 160 cnn,xsum,dialog,arxiv 105
+transfer.py 160 cnn,xsum,dialog,arxiv 106
+transfer.py 160 cnn,xsum,dialog,arxiv 107
+transfer.py 160 cnn,xsum,dialog,arxiv 108
+mastery.py joint4.py 160 32 101
+mastery.py joint4.py 160 32 102
+mastery.py joint4.py 160 32 103
+mastery.py joint4.py 160 32 104
+mastery.py joint4.py 160 32 105
+mastery.py joint4.py 160 32 106
+mastery.py joint4.py 160 32 107
+mastery.py joint4.py 160 32 108
+mastery.py budget.py 160 101
+mastery.py budget.py 160 102
+mastery.py budget.py 160 103
+mastery.py budget.py 160 104
+mastery.py budget.py 160 105
+mastery.py budget.py 160 106
+mastery.py budget.py 160 107
+mastery.py budget.py 160 108
+solo.py 70 32 own 101
+solo.py 70 32 own 102
+solo.py 70 32 own 103
+solo.py 70 32 own 104
+solo.py 70 32 own 105
+solo.py 70 32 own 106
+solo.py 70 32 own 107
+solo.py 70 32 own 108
+joint4.py 70 32 101
+joint4.py 70 32 102
+joint4.py 70 32 103
+joint4.py 70 32 104
+joint4.py 70 32 105
+joint4.py 70 32 106
+joint4.py 70 32 107
+joint4.py 70 32 108
+budget.py 70 101
+budget.py 70 102
+budget.py 70 103
+budget.py 70 104
+budget.py 70 105
+budget.py 70 106
+budget.py 70 107
+budget.py 70 108
+transfer_repair.py 160 32 cross 101
+transfer_repair.py 160 32 cross 102
+transfer_repair.py 160 32 cross 103
+transfer_repair.py 160 32 cross 104
+transfer_repair.py 160 32 cross 105
+transfer_repair.py 160 32 cross 106
+transfer_repair.py 160 32 cross 107
+transfer_repair.py 160 32 cross 108
+solo.py 160 80 own 101
+solo.py 160 80 own 102
+solo.py 160 80 own 103
+solo.py 160 80 own 104
+solo.py 160 80 own 105
+solo.py 160 80 own 106
+solo.py 160 80 own 107
+solo.py 160 80 own 108
+solo.py 160 32 cross 101
+solo.py 160 32 cross 102
+solo.py 160 32 cross 103
+solo.py 160 32 cross 104
+solo.py 160 32 cross 105
+solo.py 160 32 cross 106
+solo.py 160 32 cross 107
+solo.py 160 32 cross 108
+balance.py 160 101
+balance.py 160 102
+balance.py 160 103
+balance.py 160 104
+balance.py 160 105
+balance.py 160 106
+balance.py 160 107
+balance.py 160 108
+transfer.py 70 cnn,xsum,dialog,arxiv 101
+transfer.py 70 cnn,xsum,dialog,arxiv 102
+transfer.py 70 cnn,xsum,dialog,arxiv 103
+transfer.py 70 cnn,xsum,dialog,arxiv 104
+transfer.py 70 cnn,xsum,dialog,arxiv 105
+transfer.py 70 cnn,xsum,dialog,arxiv 106
+transfer.py 70 cnn,xsum,dialog,arxiv 107
+transfer.py 70 cnn,xsum,dialog,arxiv 108
+transfer_repair.py 160 80 own 101
+transfer_repair.py 160 80 own 102
+transfer_repair.py 160 80 own 103
+transfer_repair.py 160 80 own 104
+transfer_repair.py 160 80 own 105
+transfer_repair.py 160 80 own 106
+transfer_repair.py 160 80 own 107
+transfer_repair.py 160 80 own 108
+transfer_repair.py 160 8 own 101
+transfer_repair.py 160 8 own 102
+transfer_repair.py 160 8 own 103
+transfer_repair.py 160 8 own 104
+transfer_repair.py 160 8 own 105
+transfer_repair.py 160 8 own 106
+transfer_repair.py 160 8 own 107
+transfer_repair.py 160 8 own 108

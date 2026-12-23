@@ -1,24 +1,90 @@
-# Report 4 · Does a loss key transfer across datasets?
+# Shallow Forget 04 · 遗忘发生在哪里，修哪里最有效？
 
-**Overnight run in progress, Singapore time, 23–24 December 2026.** [Locked protocol](PROTOCOL.md) · [Discovery data](data/discovery.csv) · [Sampling checks](data/coverage.json) · [Report 3](../report3/)
+[中文图解 PDF](Shallow-Forget-Report-4.pdf) · [按批注排列的结果](ordered.csv) · [各数据集联合修复](replay.csv) · [配对比较与区间](paired_replay.csv) · [复现方法](METHODS.md) · [验证记录](CHECKS.md) · [实验方案与追加项](PROTOCOL.md)
 
-An earlier result motivates this test. On the 384 old items in Report 3, independently supervising the first incorrect greedy token instead of the maximum-KL token improved accuracy by 9.99 percentage points on the same 14 other tokens. When a sequence was already correct, the error rule defaulted to slot 1. When both methods chose the same token, the difference was zero. This is an exploratory comparison after B. It cannot predict a key before B.
+**训练后能找到有用的修复点。训练前仍很难预测具体哪一批新数据会让峰值移到哪里。** 在旧答案上独立更新，修 KL 峰值比随机非峰值多恢复 2.91 个百分点，修首错又比修峰值多恢复 8.29 个百分点。实际把 64 条放在一个模型里修时，逐轮重选有帮助。若只算原本答对、后来忘掉、修复后又答对的旧答案，主实验中重选最高 NLL 和重选首错恢复了 **79 条和 78 条**。
 
-We tested this result on disjoint CNN/DailyMail articles, XSum, DialogSum and arXiv. Pythia-160M is the primary model and Pythia-70M is the size replication. The primary experiment uses eight disjoint data draws and 32 B updates. Every article contributes all 16 single-token interventions.
+## 实验设置
 
+每个模型使用同一批 2,048 条 A。每个来源、每个种子先学 64 条旧摘要 A，再从同一份权重分别学习不同的 64 条新摘要 B。旧输入为 64 个词元加摘要标记，要求贪心生成 16 个目标词元。主实验为 Pythia-160M，A 训练 160 步，B 训练 32 步。另测 8 和 80 步、Pythia-70M、延长 A 训练，以及更换 B 的领域。每种来源有八组互不重叠的样本。
 
-## First complete replication · 01:16 Singapore
+- 来源为 [CNN/DailyMail](https://huggingface.co/datasets/abisee/cnn_dailymail)、[XSum](https://huggingface.co/datasets/EdinburghNLP/xsum)、[DialogSum](https://huggingface.co/datasets/knkarthick/dialogsum) 和 [arXiv](https://huggingface.co/datasets/ccdv/arxiv-summarization)。[样本清单](data/manifest.csv) 共 7,168 条，含 A、两套互斥的 B 和未训练的 V。[筛选记录](data/coverage.json) 给出每类排除数量。
+- 这里测试顺序摘要微调，取消了上一轮的主题分类头。原始类别增量 CNN/DailyMail 的 [22 行完整表](../report3/) 和 [原始表格副本](previous.csv) 单独保留。本轮扩大了其中七个定位指标和第 20 项修复测试。各模型重复使用相同抽样。
+- 对相同正确前缀，计算 A 后分布到 B 后分布的全词表正向 KL。16 个位置中变化最大的位置叫作峰值或 key。首错是 B 后第一次贪心生成错误。最高 NLL 是 B 后给定正确前缀时，正确词元概率最低的位置。后两者也需要 B 训练后的信息。
+- 具体例子见 PDF 第 2 页。CNN/DailyMail 种子 102 的 A 样本 8，第 1 位仍答对但 KL 最大，第 14 位才开始出错。单独修峰值恢复整条，修首错只多答对一个词元。这条反例说明平均排名不能用于保证单个样本的结果。
 
-Across the 2,048 old examples the 32,768 independent repairs are verified. On the same 14 untrained positions the KL peak beats uniform non-key selection by **2.91 percentage points** (eight-block bootstrap interval 1.79 to 4.04). Choosing the first post-B mistake beats the KL peak by **8.29 points** (6.86 to 9.73). The latter difference is positive on every draw. Simply choosing slot 1 accounts for much of the apparent benefit. The first mistake still beats that control by 4.96 points (3.92 to 5.93). All of these are separate resets to post-B, one example at a time.
+## 训练前能预测到什么程度？
 
-Only 488 examples were exactly reproduced after A. Of these, 475 failed after B. For those 475, the KL peak was wrong under a correct prefix on 452 and was the first mistake on 155. The first-mistake repair beat the peak by 9.61 points on these lost examples alone. A post-B repair rule cannot serve as a forecast before B.
+在固定 160M、同来源 B1、32 步条件下，所有指标均覆盖 2,048 个峰值和 30,720 个非峰值。Top-1 在摘要内部选择一个位置，均匀随机为 6.25%。第 3A 和第 11 项已经看过 B 的第一步。第 20 项按其余 15 个词元的正确率变化打分。每行使用原始单位。
 
-[Ordered eight-row extension](ordered.csv) · [Effects and intervals](effects.csv) · [Independent checks](verify.py) · [Numerical diagnostics](differences.csv). One arXiv check gave different generated tokens with a full matrix versus a single-row vocabulary projection during training. All correctness bits agreed. Re-evaluating with matched projection shape and library AdamW recovered every saved token.
+| 想法与指标 | 1. 可预测性 Top-1 | 2. Key 均值 | 3. 非 Key 均值 |
+| --- | ---: | ---: | ---: |
+| MUST — Idea 1, B surprise | 8.20% | 10.583 | 8.8358 |
+| MUST — Idea 2, Prefix similarity | 7.96% | 0.86882 | 0.86473 |
+| MUST — Idea 3A, Perplexity rise · one B step | 15.72% | 291059 | −5307462 |
+| MUST — Idea 3B, Prompt sensitivity · A only | 19.82% | 0.44224 | 0.15469 |
+| MUST — Idea 11, Entropy rise · one B step | 14.36% | 0.20668 | 0.13771 |
+| MUST — Idea 12, Representation crowding · A only | 高 7.81% / 低 6.93% | 0.86600 | 0.86464 |
+| MUST — Idea 16, In-context KL | 18.31% | 2.2916 | 1.0283 |
+| MUST — Idea 20, Independent repair gain | N/A | 0.037044 | 0.0077040 |
 
-The multi-item training results, stronger initial learning, second model size and cross-domain comparisons are pending. Numerical archives and the illustrated report follow after the overnight runs.
+旧模型自身的 NLL 命中 20.02%，第 3B 项相对它的配对差为 −0.20 个百分点，95% 区间为 [−2.54, 1.95]。第 16 项把示范答案错配后仍命中 18.21%。只用 Report 3 拟合的[冻结组合](data/frozen.json)命中 21.88%，延长 A 后降至 15.48%。
 
-## Matched-budget check · 05:03 Singapore
+**换 B 的检验。** 固定 A，在同来源两批 B 上分别训练，再将两组预测互换。70.80% 的真实峰值移位。第 16 项正确配对只比互换高 0.59 个百分点，区间 [0.12, 1.10]。跨来源时移位率为 81.90%，第 16 项差值为 0.33 个百分点，区间 [−0.21, 0.83]。这些结果仅支持有限的 B 特异性。详见[定位与独立修复效应](effects.csv)、[领域组合](matrix.csv)和[跨领域交换](domain_specificity.csv)。
 
-All three same-source cohorts completed. At 32 incoming updates, then four joint passes, refreshing the highest target NLL before each pass raised exact A recall by 7.37 points on 160M, 18.80 on the same model with extra A training and 5.18 on 70M. The corresponding advantages over replaying whole summaries at equal supervised-position and update counts were +5.19, +12.58 and +3.79 points. Each of these refreshes reads the entire correct sequence for scoring. This is exploratory evidence about targeting the training loss, with no demonstrated reduction in reference access or compute.
+## 遗忘与修复的区别
 
-[Joint results by dataset](replay.csv) · [Paired uncertainty](paired_replay.csv) · [All score rows by source](ordered.csv) · [Methods](METHODS.md). Cross-domain joint repair and dose checks are underway. The final archive will include those additional conditions.
+固定 160M 组只有 488 条在训练 A 后全对，其中 475 条在训练 B 后不再全对。在这 475 条中，452 条在峰值处给正确前缀仍出错，但仅 155 条以峰值为首错。只有 44 条给正确前缀后仅错一处。生成时强制给出一次正确词元，选择首错能完整救回 44 条，选择峰值能救回 39 条。这个试验不改权重。
+
+**独立更新。** 每个候选位置从同一权重重新开始，只用一个正确词元做一次更新。直接比较时，双方都只评各自未监督的相同 14 位。两者选同一位置时差值为零。随机非峰值平均遍历其余 15 位。主实验各有 32,768 次独立更新，峰值相对随机的差为 +2.91 个百分点，区间 [1.79, 4.04]。首错相对峰值为 +8.29，区间 [6.86, 9.73]，相对固定第 1 位仍有 +4.96，区间 [3.92, 5.93]。仅在确实遗忘的 475 条中，首错相对峰值为 +9.61，区间 [6.79, 11.94]。
+
+## 联合修复与同预算对照
+
+64 条 A 共用同一模型。每轮 4 步，每步 16 条。稀疏策略每条只监督一个位置。等量整段对照每批随机抽一条、监督全部 16 位。两者四轮都对 256 个目标词元计算梯度损失。全量重放使用 4,096 个。动态选择仍需读取完整参考答案，不能据此声称节省同等比例的计算或存储。
+
+| 固定策略 | 每轮监督数 | 一轮 A 全对增益，百分点 | 四轮 A 全对增益，百分点 |
+| --- | ---: | ---: | ---: |
+| 实测峰值 | 64 | +1.03 | +2.69 |
+| 随机非峰值，三次均值 | 64 | +0.24 | +0.37 |
+| 全量重放 | 1,024 | +1.42 | +11.08 |
+| 留一排名 1 · 第 16 项 | 64 | +0.34 | +0.98 |
+| 留一排名 2 · 第 3B 项 | 64 | +0.49 | +1.07 |
+| 留一排名 3 · 第 1 项 | 64 | +0.24 | +0.98 |
+| 留一排名 4 · 第 11 项，B 一步 | 64 | +0.63 | +0.68 |
+
+[每折排序](data/selection.csv)只使用其余七组种子。随机策略一轮的三次增益为 +0.05、+0.24、+0.44，三次选择的近似 95% t 区间为 [−0.24, 0.73]。独立的种子块区间、V 和 B 结果在 [joint_effects.csv](joint_effects.csv)。
+
+**逐轮重选最高 NLL。** 以下是四轮修复相对未修复模型的变化，单位均为百分点。区间来自八组种子整体重采样。四个领域在组内保留配对。四种条件共用旧样本。
+
+| 条件 | A 完整召回 | 等量整段 | 配对差及 95% 区间 | B 词元准确率 |
+| --- | ---: | ---: | ---: | ---: |
+| 固定 160M | +7.37 | +2.18 | +5.19 [3.21, 7.11] | −0.40 |
+| 延长 A 训练 | +18.80 | +6.22 | +12.58 [9.13, 15.62] | −0.62 |
+| 70M | +5.18 | +1.38 | +3.79 [2.46, 4.96] | −0.20 |
+| 160M 跨领域 | +5.42 | +1.95 | +3.47 [2.05, 4.93] | −2.29 |
+
+差值使用未舍入数值计算。跨领域依次用 CNN/DailyMail → XSum → DialogSum → arXiv → CNN/DailyMail。每种旧来源只对应一种不同的新来源。完整 4×4 组合用于定位测试。
+
+**确实恢复了多少。** 主实验净增 151 条，其中 79 条原本在 A 后全对，75 条在 A 后也没答对，另有 3 条被修坏。动态首错救回 78 条原本全对的旧答案。两者在 475 条确实遗忘样本上的恢复率差只有 +0.21 个百分点，区间 [−3.60, 4.81]。单看净增会把部分重新学习算进恢复。延长 A 后，32 组有 31 组达到至少 58/64 全对，另一组保留在结果中。共 1,855 条学会，1,796 条遗忘，重选最高 NLL 恢复 375 条。
+
+**保留新任务的代价。** 跨领域时将监督预算平分，A 监督最高 NLL，B 监督首错。B 词元准确率降幅从 2.29 缩至 0.52 个百分点，A 完整召回的增益也从 5.42 降至 1.76。只给 A 一半预算、不给 B 监督时，两项分别为 −1.58 和 +3.03。见[配对区间](tradeoff.csv)和[逐组结果](tradeoff_blocks.csv)。这里允许访问 B 的参考答案。
+
+## 下一轮最值得做的检验
+
+1. **训练前定位新增错误。** 仅从 A 后答对的词元中选候选，先预测最早从对变错的位置。固定 A 换 B，并与旧难度、位置及示范错配作比较。如果互换预测后效果不变，就将指标限定为旧任务脆弱度。
+2. **分开测提示与重学。** 先按正确前缀下错误数分组。只有一个错误时比较强制词元与权重更新。多个错误时比较每轮重选、固定峰值和重选首错。在相同位置和难度下检验恢复下文的效果。
+3. **固定实际成本。** 在独立模型、长答案和全新样本上，限制总计算量、读取参考答案的次数和可接受的 B 损失，再比较恢复的旧答案数，并追踪下一轮训练后的保持率。
+
+这些结果限于两个小模型与 16 词元的顺序摘要任务。峰值一定存在，位置不均匀本身不能证明单一机制。本轮未检验持续预训练、长程事实记忆或同义改写后的语义保留。逐轮重选与预算平分属于看到早期结果后的探索性实验。八组种子不足以排除所有选择偏差。
+
+## 训练 B 的步数
+
+固定 160M，保持四轮联合修复。下表均为相对修复前的百分点变化，最后一列为重选最高 NLL 对新任务 B 的影响。
+
+| B 更新步数 | A 全对，动态 NLL | A 全对，动态峰值 | A 全对，等量整段 | A 全对，全量重放 | B 词元，动态 NLL |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | +15.33 | +11.28 | +5.11 | +25.29 | -0.003 |
+| 32 | +7.37 | +4.64 | +2.18 | +11.08 | -0.40 |
+| 80 | +2.78 | +1.27 | +1.11 | +4.64 | -1.19 |
+
+同一条样本重复出现在三个时点。种子、来源和时点均在[逐组输出](coverage.csv)中区分。

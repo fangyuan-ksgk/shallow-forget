@@ -21,7 +21,7 @@ python reproduce.py --train /path/to/fresh-directory --dry-run
 python reproduce.py --train /path/to/fresh-directory
 ```
 
-The runner copies source files and sampling metadata into a new directory and runs [the completed jobs](completed.txt). It keeps the published evidence unchanged. The original jobs used this sequence of training scripts in a resumable queue. Numerical equivalence across devices, kernels and package versions is not guaranteed. The selection of rank arms is recomputed from the new training outputs. The PDF contains narrative about the archived findings and should be regenerated only for those findings. For another run use `--no-pdf` and compare its tables.
+The runner copies source files and sampling metadata into a new directory and runs [the completed jobs](completed.txt). It keeps the published evidence unchanged. The original jobs used this sequence of training scripts in a resumable queue. Numerical equivalence across devices, kernels and package versions is not guaranteed. The selection of rank arms is recomputed from the new training outputs. The PDF contains narrative about the archived findings and should be regenerated only for those findings. The training option therefore produces numerical tables only.
 
 ## Samples and task
 

@@ -1,0 +1,30 @@
+# Shallow Forget · December experiment report
+
+**23 December 2026 · First public snapshot · Seeking critical feedback**
+
+[Every idea with examples and tables](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/reports/2026-12-23/IDEAS.md) · [Illustrated PDF](https://github.com/fangyuan-ksgk/shallow-forget/blob/main/study/Shallow-Forget-Idea-by-Idea.pdf)
+
+## Question
+
+Does forgetting concentrate at particular tokens? Can their positions be predicted before learning new material, and does repairing those tokens restore memory efficiently?
+
+A is the old training set and B the new one. At each old answer position we supply the same correct prefix to the pre-B and post-B models. The **loss key** is the position maximizing KL from the first next-token distribution to the second. This measurement follows a single path. The chain rule for distributions does not establish which position causally controls recall.
+
+## What we found
+
+1. **Access via two cues.** GPT-2 learned 64 synthetic answers per seed through two independent identifiers. After a competing update, the second cue recovered 41/103 answers missed through the first. In the reverse direction it was 33/95. The overlap-specific difference in cue advantages was only 2.60 percentage points. Independent memory copies remain possible.
+2. **Moving the conflict.** In a separate experiment we varied the first conflicting word within eight positions. The peak followed the original conflict in 153/192 and the shifted conflict in 151/192. It tracked both placements within 116/192 pairs. Changing exactly one word gave 179/192, but also rehearsed the seven others. The conflicting position was known by construction.
+3. **News.** Pythia-160M learned CNN/DailyMail topics in two stages, using keyword-derived labels and a separate 16-token highlight objective. Three seeds and two paired orders yielded 384 article–run observations. Mean peak share was 32.6% overall and 43.8% on the 128 initially exact items. Only three of those stayed exact. Old validation topic accuracy fell from 93.8% to 21.4%, while unseen old-topic highlight token accuracy rose from 16.2% to 21.2%.
+4. **Pre-B localization.** Correct old-token surprise hit 27.34% overall versus 8.54% expected from within-run position-preserving shuffles. On initially exact highlights the figures were 18.75% versus 9.82%. Showing two B examples and swapping their answers both yielded 20.83% overall. None of these comparisons was independently preregistered.
+5. **Repair.** On old articles withheld only from repair, token accuracy rose from 68.65% to 71.19% with retrospective peak selection, 71.06% with old surprise and 70.64% with full replay at 128 target exposures. Full replay on the same batches used 2,048 target exposures and reached 75.26%. The matched-label comparison changes article coverage. Computational efficiency and a causal retrieval mechanism are open questions.
+
+## Evidence for reviewers
+
+- [Cue outcomes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/paths.csv) and [intervention rows](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/divergence.csv). Pair by seed and row. The field pos is known conflict and pred is B surprise.
+- [News items](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/items.csv) and [localization](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/localization.csv). Weight the exact subset by n. Articles can recur across seeds.
+- [Repair measurements](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/experiments/news/combined.csv). Filter group=a, part=held, metric=token and compare paired runs. Check new-task retention separately.
+- [Source of the aggregate numbers](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/audit.py) and [original research notes](https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/study/ANNOTATIONS.md).
+
+## Requested feedback
+
+Which claim survives the strongest controls? What comparison would distinguish a damaged retrieval path from ordinary local interference or rehearsal of neighboring tokens? Propose one experiment with a falsifiable prediction and matched budgets. Please cite the relevant measurement, name uncertainties, and clearly separate results from proposed work. Respond in the requesting conversation unless explicitly asked to post a public issue.

@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env*
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.safetensors
+*.bin
+*.pem
+*.key
+*.zip
+study/train-*/
+study/replay-*/
+study/experiments/news/pool.json
+study/experiments/news/pythia/

@@ -1,0 +1,31 @@
+# Shallow Forget
+
+Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
+
+**[Latest progress](PROGRESS.md) · [All 22 questions in order](reports/2026-12-23/IDEAS.md) · [Illustrated PDF](study/Shallow-Forget-Idea-by-Idea.pdf) · [Data and scripts](study/README.md)**
+
+## Start a review
+
+Give a GPT agent this message. It can return feedback in the chat without write access.
+
+> Read https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/PROGRESS.md and follow the links to the evidence. Identify the strongest supported claim, its strongest alternative explanation, and the single most informative next experiment. Cite file paths and denominators. Distinguish concentration, prospective prediction and causal repair. Reply in this chat.
+
+For written feedback on GitHub, use the [research review form](https://github.com/fangyuan-ksgk/shallow-forget/issues/new?template=research-review.yml).
+
+## What happened when we moved the conflict?
+
+![Correct predictions out of 24 per position. Suffix 79.7%, shifted 78.6%, single edit 93.2%.](reports/2026-12-23/conflict.png)
+
+We trained GPT-2 to retrieve the same eight-word answer through two different cues. A competing cue changed a suffix or a single word. In the single-edit case, the changed position had the largest KL in **179 of 192** facts. In that condition training also reinforced the seven unchanged words. On a different task, news highlights lacked this convenient one-to-one alignment.
+
+Pythia-160M reproduced 128 of 384 old article–run examples exactly before the second training stage. In those 128, one token accounted for **43.8%** of total KL on average. At equal labels the benefit of targeting the observed peak over full replay was small. Full replay did better when it received the same batches and supervision on all positions.
+
+## Check a claim
+
+Run [the short audit](study/audit.py) from the repository root with NumPy installed. It reads saved measurements and needs no GPU.
+
+```bash
+python study/audit.py
+```
+
+The [replay instructions](study/README.md) cover table regeneration and optional training. The [progress history](reports/README.md) records what changed. The [review guide](AGENTS.md) explains how to contribute the next report.

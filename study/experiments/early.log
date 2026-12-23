@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 5296.25it/s]
+similarity 41 0.1293 0.0737
+similarity 42 0.0984 0.0501
+similarity 43 0.1314 0.0501
+b_joint 41 {'hit': np.float64(0.125), 'gain': np.float64(-0.0012), 'rho': np.float64(-0.0144)}
+b_own 41 {'hit': np.float64(0.25), 'gain': np.float64(0.1082), 'rho': np.float64(0.2539)}
+a_joint 41 {'hit': np.float64(0.1406), 'gain': np.float64(0.0156), 'rho': np.float64(0.2473)}
+b_joint 42 {'hit': np.float64(0.1875), 'gain': np.float64(0.054), 'rho': np.float64(0.046)}
+b_own 42 {'hit': np.float64(0.2656), 'gain': np.float64(0.1294), 'rho': np.float64(0.1947)}
+a_joint 42 {'hit': np.float64(0.1094), 'gain': np.float64(-0.0164), 'rho': np.float64(0.2122)}
+b_joint 43 {'hit': np.float64(0.1094), 'gain': np.float64(-0.0161), 'rho': np.float64(0.0026)}
+b_own 43 {'hit': np.float64(0.1406), 'gain': np.float64(0.0242), 'rho': np.float64(0.267)}
+a_joint 43 {'hit': np.float64(0.1719), 'gain': np.float64(0.0269), 'rho': np.float64(0.2717)}

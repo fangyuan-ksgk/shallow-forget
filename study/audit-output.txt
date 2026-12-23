@@ -1,0 +1,15 @@
+Alternate cue succeeded when X failed: 41/103 (39.81%) Reverse: 33/95 (34.74%)
+Overlap minus control change in Y advantage: 0.026041666666666685
+suffix 153/192 (79.69%)
+shift 151/192 (78.65%)
+single 179/192 (93.23%)
+Both suffix tests hit: 116/192 (60.42%)
+News records 384 unfiltered mean peak 0.3259811
+Mastered 128 peak 0.4376176 top4 0.8811474 still exact 3 surprise hits 24/128 (18.75%)
+first unrepaired/after 68.652% 69.368%
+full unrepaired/after 68.652% 70.638%
+peak unrepaired/after 68.652% 71.191%
+random unrepaired/after 68.652% 69.987%
+entropy unrepaired/after 68.652% 69.401%
+prior unrepaired/after 68.652% 71.061%
+full_compute unrepaired/after 68.652% 75.260%

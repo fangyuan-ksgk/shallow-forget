@@ -1,6 +1,6 @@
 # Shallow Forget 04 · 遗忘发生在哪里，修哪里最有效？
 
-[中文图解 PDF](Shallow-Forget-Report-4.pdf) · [按批注排列的结果](ordered.csv) · [各数据集联合修复](replay.csv) · [配对比较与区间](paired_replay.csv) · [复现方法](METHODS.md) · [验证记录](CHECKS.md) · [实验方案与追加项](PROTOCOL.md)
+[中文图解 PDF](Shallow-Forget-Report-4.pdf) · [按数据集分表的 Excel](Shallow-Forget-Report-4-Tables.xlsx) · [按批注排列的结果](ordered.csv) · [各数据集联合修复](replay.csv) · [配对比较与区间](paired_replay.csv) · [复现方法](METHODS.md) · [验证记录](CHECKS.md) · [实验方案与追加项](PROTOCOL.md)
 
 **训练后能找到有用的修复点。训练前仍很难预测具体哪一批新数据会让峰值移到哪里。** 在旧答案上独立更新，修 KL 峰值比随机非峰值多恢复 2.91 个百分点，修首错又比修峰值多恢复 8.29 个百分点。实际把 64 条放在一个模型里修时，逐轮重选有帮助。若只算原本答对、后来忘掉、修复后又答对的旧答案，主实验中重选最高 NLL 和重选首错恢复了 **79 条和 78 条**。
 

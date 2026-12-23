@@ -65,20 +65,39 @@ def sweep(m,size,c,s,branch,dose):
  # Save only correctness masks for publication.
  orig=[w.cpu() for w in orig]
  del g,h; m.zero_grad(set_to_none=True);torch.cuda.empty_cache()
+ diagnostics=[]
  for i,j in [(0,0),(1,7),(2,15)]:
-  with torch.no_grad():
-   for w,w0 in zip(params,orig):w.copy_(w0)
-  opt=torch.optim.AdamW(params,lr=lr,weight_decay=0,fused=True)
-  opt.zero_grad(set_to_none=True)
-  loss=F.cross_entropy(logits(m,z[i:i+1])[:,j],y[i:i+1,j])
-  loss.backward();opt.step();opt.zero_grad(set_to_none=True);del opt
-  with torch.no_grad():
-   resolved=basepred[i:i+1].copy()
-   for k in range(16):
-    feed=torch.cat([z[i:i+1,:-16],t(resolved)],1)
-    resolved[0,k]=int(logits(m,feed)[0,k].argmax())
-   check(resolved[0],answer[i,j],0)
- save(target,ok=answer==truth[:,None,:],base=basepred==truth,steps=steps,decoder_changes=(arr(start)!=basepred),checked=[0,7,15])
+  # Try an independent full matrix projection. If it disagrees, match
+  # the vocabulary projection shape while retaining the library optimizer.
+  for mode in range(3):
+   with torch.no_grad():
+    for w,w0 in zip(params,orig):w.copy_(w0)
+   m.zero_grad(set_to_none=True)
+   seqi=z[i:i+1]
+   logit=logits(m,seqi)[:,j] if mode==0 else m.get_output_embeddings()(hidden(m,seqi)[:,j])
+   loss=F.cross_entropy(logit,y[i:i+1,j])
+   loss.backward()
+   if mode<2:
+    opt=torch.optim.AdamW(params,lr=lr,weight_decay=0,fused=True)
+    opt.step();del opt
+   else:
+    with torch.no_grad():
+     for w in params:w.addcdiv_(w.grad,w.grad.abs()+1e-8,value=-lr)
+   m.zero_grad(set_to_none=True)
+   with torch.no_grad():
+    resolved=basepred[i:i+1].copy()
+    for k in range(16):
+     feed=torch.cat([z[i:i+1,:-16],t(resolved)],1)
+     resolved[0,k]=int(logits(m,feed)[0,k].argmax())
+    if np.array_equal(resolved[0],answer[i,j]):break
+    k=int(np.where(resolved[0]!=answer[i,j])[0][0])
+    reference=t(answer[i,j][None])
+    all_logits=logits(m,torch.cat([z[i:i+1,:-16],reference],1))
+    margin=float(all_logits[0,k].max()-all_logits[0,k,reference[0,k]])
+    diagnostics.append([i,j,mode,k,margin,int(((resolved[0]==truth[i])!=(answer[i,j]==truth[i])).sum())])
+    print(key,'reference mismatch',diagnostics[-1],flush=True)
+  check(resolved[0],answer[i,j],0)
+ save(target,ok=answer==truth[:,None,:],base=basepred==truth,steps=steps,decoder_changes=(arr(start)!=basepred),checked=[0,7,15],differences=np.asarray(diagnostics,float).reshape(-1,6))
  print(key,'verified',flush=True)
 def runblock(size,dose,mode,seedlist):
  m=model(size)

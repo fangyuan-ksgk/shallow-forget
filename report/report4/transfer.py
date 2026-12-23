@@ -161,6 +161,16 @@ def run(size,c,s,branches):
   def callback(step):
    if step not in (1,8,32,80):return
    observed=details(m,a,prior)
+   if k not in ('own','repeat') and step==32:
+    with torch.no_grad():
+     independent=[]
+     for old,inputs in zip(prior,a.split(8)):
+      logq=logits(m,inputs).log_softmax(-1)
+      independent.append(F.kl_div(logq.double(),old.to(D).double(),log_target=True,reduction='none').sum(-1))
+     independent=torch.cat(independent)
+     check(independent,observed['kl'],1e-4)
+     check(independent.argmax(1),observed['kl'].argmax(1),0)
+     scores['audit32']=independent
    for metric,d in observed.items():scores[f'{metric}{step}']=d
    scores[f'B{step}']=details(m,new)['ok']
    if step==1:return

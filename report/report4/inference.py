@@ -46,7 +46,7 @@ def build():
   cc=choose(repair).query("branch!='own'")
   overview.append(dict(**meta,transfer=len(co),repeat=count(sm),cross=len(choose(ret).query("branch!='own' and branch!='repeat'")),
     clamp=count(sr.query("method=='clamp'")),solo=count(sr.query("method=='solo'")),cross_solo=count(cc),
-    joint=count(sj),ranked=count(sj[sj.rule.str.startswith('rank')])))
+    joint=count(sj),equal=count(sj[sj.rule=='equal0']),ranked=count(sj[sj.rule.str.startswith('rank')])))
   if not full(co):continue
   for k,g in sl.groupby('rule'):
    emit('hit',k,g,'rate')
@@ -78,17 +78,24 @@ def build():
    assert len(rand)==96
    mean=rand.groupby(['seed','corpus'])[fields].mean().reset_index()
    mean['rule']='random'
-   for k,g in pd.concat([j,mean]).groupby('rule'):
+   equal=j[j.rule.str.startswith('equal')]
+   combine=[j,mean]
+   if len(equal)==96:
+    tmp=equal.groupby(['seed','corpus'])[fields].mean().reset_index();tmp['rule']='equal';combine.append(tmp)
+   for k,g in pd.concat(combine).groupby('rule'):
     if not full(g):continue
     match=g.merge(mean,on=['seed','corpus'],suffixes=('','_r'),validate='1:1')
     for metric in fields:
-     if metric=='paired_others' and k=='full':continue
+     if not np.isfinite(match[metric]).all():continue
      value=match.groupby('seed')[metric].mean()
      ref=match.groupby('seed')[metric+'_r'].mean()
      diff=ci(value-ref)
      row=dict(**meta,passes=p,rule=k,metric=metric,**ci(value),delta_random=diff['estimate'],diff_lo=diff['lo'],diff_hi=diff['hi'])
-     if k=='random':
-      z=rand.groupby('rule')[metric].mean()
+     if metric!='paired_others' and len(equal)==96:
+      pair=ci(value-equal.groupby('seed')[metric].mean())
+      row.update(delta_equal=pair['estimate'],equal_lo=pair['lo'],equal_hi=pair['hi'])
+     if k in ('random','equal'):
+      z=(rand if k=='random' else equal).groupby('rule')[metric].mean()
       row.update(draw0=z.iloc[0],draw1=z.iloc[1],draw2=z.iloc[2],selection_half=4.303*z.std()/np.sqrt(3))
      jointout.append(row)
   if dose==32:

@@ -148,8 +148,19 @@ def analysis():
       r=get(selection)
       for k in r.keys() & z.keys():assert np.array_equal(r[k],z[k])
       z.update(r);ranks=['rank1','rank2','rank3','rank4']
-     for passes,label in itertools.product([1,4],ranks+['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
-      if label!='full':
+     extra=D/f'{tag}_own_{step}_equal.npz'
+     other=[]
+     if extra.exists():
+      r=get(extra)
+      assert np.array_equal(z['schedule'],r['schedule'])
+      for label in ('peak','post','error'):
+       for group in 'abv':assert np.array_equal(r[f'adaptive_{label}1_{group}'],z[f'{label}1_{group}'])
+       assert np.array_equal(r[f'adaptive_{label}_plan'][0],z[label+'_idx'])
+      assert all(len(set(row))==4 for row in r['diverse_plan'])
+      z.update(r)
+      other=['equal0','equal1','equal2','adaptive_peak','adaptive_post','adaptive_error','diverse']
+     for passes,label in itertools.product([1,4],ranks+other+['peak','error','post','old','cloud','icl','hazard','position','full','rand0','rand1','rand2','first_slot','hazard_A','error_position','aonly_gain']):
+      if label!='full' and label not in other:
        slot=z[label+'_idx']
        if label.startswith('rand'):assert (slot!=y).all()
       row=dict(**cond,passes=passes,rule=label)
@@ -157,9 +168,12 @@ def analysis():
        before=z['base_'+group];after=z[f'{label}{passes}_{group}']
        row[group+'_exact']=(after.all(1).astype(float)-before.all(1)).mean()
        row[group+'_token']=(after.astype(float)-before).mean()
-      if label!='full':
+      if label!='full' and label not in other:
        row['other15']=np.mean((z[f'{label}{passes}_a'].astype(float)-correct)[np.arange(16)!=slot[:,None]])
        row['paired_others']=(np.where((np.arange(16)!=slot[:,None])&(np.arange(16)!=y[:,None]),z[f'{label}{passes}_a'].astype(float)-z[f'peak{passes}_a'],0).sum(1)/(14+(slot==y))).mean()
+      success=z[f'{label}{passes}_a'].all(1)
+      row.update(known_lost=fail.sum(),restored=(success&fail).sum(),new_exact=(success&~pre&lost).sum(),cost=(~success&~lost).sum())
+      assert row['restored']+row['new_exact']-row['cost']==64*row['a_exact']
       joint.append(row)
    stat.append(dict(**d,branch=branch,processed=64,slots=1024,realigned=int(sum(b['changed'+str(dose)].sum() for dose in (8,32,80)))))
   if 'own' in scores:

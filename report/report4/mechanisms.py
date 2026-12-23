@@ -25,7 +25,7 @@ def mechanisms():
    pn=np.exp(-n);pm=np.exp(-m)
    eps=1e-30
    binary=pn*(m-n)+(1-pn)*np.log(np.maximum(1-pn,eps)/np.maximum(1-pm,eps))
-   valid=(n>0)&(m>0)
+   valid=(n>0)&(m>1e-3)  # FP32 rounded log probabilities near 0 do not resolve complementary mass.
    if valid.any():assert (binary-kl)[valid].max()<.001
    for subset,keep in [('all',np.ones(64,bool)),('failed',miss>0),('lost',lost)]:
     i=row[keep];k=peak[i];e=first[i]

@@ -2,7 +2,15 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report8/Shallow-Forget-First-Lost.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Data and scripts](report/report8/METHODS.md)**
+**[Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report9/Shallow-Forget-Prompt-Response.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 9 · Testing prompt–response interference
+
+On 1,855 initially exact answers across four sources, exchanging only the prompt increased first-token errors from 7.1% under replay to 35.6%. Exchanging only the answer raised errors to 58.3%. In 1,474 matched cases, moving the first conflict from token 1 to 5 raised the probability of a first error at 5 from 2.7% to 32.8%.
+
+With the same new prompts, reusing old responses raised the frequency of a first-position KL peak from 14.7% to 42.0%, while absolute first KL fell from 1.53 to 1.24 nats. Later positions changed much less. In a complementary mixed assignment, reusing a given answer reduced its first-token error rate by 17.3 percentage points. This separates KL concentration from loss of recall.
+
+[Report 9](report/report9/) · [Chinese illustrated PDF](report/report9/Shallow-Forget-Prompt-Response.pdf) · [Main table](report/report9/main.csv) · [Paired intervals](report/report9/paired.csv) · [Methods and replay](report/report9/METHODS.md)
 
 ## Report 8 · First lost token, all 22 ideas
 

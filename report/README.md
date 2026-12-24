@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-24 | Prompt and response interventions, moving the first conflict and testing first-token damage | [Report 9](report9/) | [PDF](report9/Shallow-Forget-Prompt-Response.pdf) |
 | 2026-12-24 | First lost token, 22 rows and A/B prefix matches | [Report 8](report8/) | [PDF](report8/Shallow-Forget-First-Lost.pdf) |
 | 2026-12-24 | KL shares for ranks 1, 2, 3 and cumulative totals | [Report 7](report7/) | [PDF](report7/Shallow-Forget-KL-Top3.pdf) |
 | 2026-12-24 | All 22 results and position breakdown | [Report 6](report6/) | [PDF](report6/Shallow-Forget-22-Ideas.pdf) |

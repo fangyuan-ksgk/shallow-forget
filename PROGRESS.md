@@ -1,5 +1,17 @@
 # Shallow Forget · Current review brief
 
+## Report 9 · Testing prompt–response interference
+
+On 1,855 initially exact answers across four sources, exchanging only the prompt increased first-token errors from 7.1% under replay to 35.6%. Exchanging only the answer raised errors to 58.3%. In 1,474 matched cases, moving the first conflict from token 1 to 5 raised the probability of a first error at 5 from 2.7% to 32.8%.
+
+With the same new prompts, reusing old responses raised the frequency of a first-position KL peak from 14.7% to 42.0%, while absolute first KL fell from 1.53 to 1.24 nats. Later positions changed much less. In a complementary mixed assignment, reusing a given answer reduced its first-token error rate by 17.3 percentage points. This separates KL concentration from loss of recall.
+
+[Report 9](report/report9/) · [Chinese illustrated PDF](report/report9/Shallow-Forget-Prompt-Response.pdf) · [Main table](report/report9/main.csv) · [Paired intervals](report/report9/paired.csv) · [Methods and replay](report/report9/METHODS.md)
+
+On the original Report 5 checkpoints, the cross-source increase in first-token errors fell from 30.9 to 3.9 points when both arms trained the identical old responses. [Same four transitions, 488 initially exact answers](report/report9/source_contrast.csv).
+
+The main comparison uses an extended A phase, 32 B updates and eight paired seed blocks. The alternative explanation is uneven learning of deliberately mismatched B pairs. Only 179 of 1,855 Q→Y pairs were fully recalled at the new cue after B. A discriminating follow-up would compare semantically compatible alternative prompts over multiple fixed B budgets with overlapping new-task mastery. [Learning check](report/report9/learning.png) · [Original Report 5 checkpoint comparison](report/report9/sources.png)
+
 ## Report 8 · First lost token, all 22 ideas
 
 A lost key is the first greedy mismatch after B on a previously exact A answer. The KL peak is a separate diagnostic. In 125 lost CNN/DailyMail observations these positions coincide 47 times. Repairing the first error beats peak repair by 11.54 percentage points on the same 14 unsupervised tokens, while restoring 10 whole answers versus 11 for peak repair.

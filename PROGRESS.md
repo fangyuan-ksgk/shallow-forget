@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 11 · 12B across layers and projections
+
+On held-out seeds of the extended 160M model, selecting block 11 raised position-matched AUC from 0.7205 to 0.7361. The paired difference interval includes zero. Whitening reduced concentration on popular neighbors but also reduced predictive accuracy. Earlier layers helped localization, with little improvement in choosing which B causes earlier failure.
+
+[Report 11](report/report11/) · [Illustrated PDF](report/report11/Shallow-Forget-Layers.pdf) · [Paired estimates](report/report11/contrasts.csv) · [Methods and replay](report/report11/METHODS.md)
+
 ## Report 10 · Position bias and A–B conflict crowding
 
 The target is the first greedy error. On 125 previously exact, subsequently lost answers, prefix similarity chose slot 1 on 79.2% and feed-forward overlap on 91.2%. Removing slot 1 from both the sample and the candidates gives A-only crowding 18 hits in 59 later errors. The previous sample-only restriction gave 1 hit.

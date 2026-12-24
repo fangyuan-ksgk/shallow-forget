@@ -1,0 +1,11 @@
+# Layer and geometry comparison
+
+Fixed design before reading new layer scores. This is a reanalysis of outcomes already used in Report 10.
+
+1. Reproduce final post-LayerNorm cosine 12B with k = 8. Compare every block output before the final LayerNorm, including a prespecified midpoint, with identical targets, query positions, checkpoints and B1/B2 panels.
+2. Cross depth with raw cosine, subtracting A mean, removing the first 1 or 8 principal components after centering, ridge whitening, coordinate standardization and removal of the mean state for each position. Estimate transformations on A alone and apply the same map to both A and B. Check an orthogonal rotation as a negative control. Try k and a small number of score variants separately. Do not use B outcomes to construct hidden features.
+3. Primary metric is first-error AUC comparing items reaching the same position in the same branch. Also report identical-target matching, first position, later positions, 16-way localization and paired B selection. Primary setting is extended Pythia-160M, four sources, two B draws. Fixed 160M and 70M are sensitivity checks using the same articles.
+4. Use 101–104 for choosing layer/geometry by primary AUC and 105–108 for evaluation. Compare the best unmodified layer, best final projection and best joint choice separately. Prespecified contrasts are midpoint and final state before versus after final normalization. Use leave-one-source-out selection as a separate check. Evaluation outcomes were seen in aggregate in Report 10, so this is an internal check. No claim of an independent replication.
+5. Examine bias to position, previous token, available support, hub concentration, rare targets and results by source. Check absolute geometry and predictive utility separately. No new optimization of the language model.
+
+After the development-only preview (seeds 101–104), before examining validation: expand extended 160M only. Separate whitening for neighbor retrieval from whitening for weights, test orthogonal removal of the 15-dimensional span of position means, contrast removal of the embedding for the last supplied token, and combine all block similarities. Compare k=8 throughout. This supplemental family is exploratory. Development selected L11 raw in the original grid.

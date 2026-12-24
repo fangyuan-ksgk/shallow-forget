@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report10/Shallow-Forget-Position-Controls.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report11/Shallow-Forget-Layers.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 11 · 12B across layers and projections
+
+On held-out seeds of the extended 160M model, selecting block 11 raised position-matched AUC from 0.7205 to 0.7361. The paired difference interval includes zero. Whitening reduced concentration on popular neighbors but also reduced predictive accuracy. Earlier layers helped localization, with little improvement in choosing which B causes earlier failure.
+
+[Report 11](report/report11/) · [Illustrated PDF](report/report11/Shallow-Forget-Layers.pdf) · [Paired estimates](report/report11/contrasts.csv) · [Methods and replay](report/report11/METHODS.md)
 
 ## Report 10 · Position bias and A–B conflict crowding
 

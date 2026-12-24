@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 14 · Can a selected token restore the next four tokens?
+
+After supplying the prefix through each method’s top-ranked position, 5B and 16 restored the next four greedy tokens on roughly half the eligible news cases. On extended four-source training, 12B reached 41.3% against a 38.2% position-matched baseline on B1. That gain shrank on B2. Report 12 now opens with before-and-after A and B accuracy, exact correction budgets and a separate full-A replay experiment.
+
+[Report 14](report/report14/) · [Illustrated PDF](report/report14/Shallow-Forget-Selection.pdf) · [All ideas](report/report14/comparison.csv) · [Methods and replay](report/report14/METHODS.md)
+
 ## Report 13 · Can a correct prefix restore the rest of a forgotten answer?
 
 On 356 memorized summaries, supplying the first token restored the entire suffix in 3.3% of same-source and 3.1% of cross-source failures after 32 updates. At eight updates the rates were 3.4% and 7.6%. Free continuations on 64 saved checkpoints show better fixed-tail accuracy and lower rollout KL with correct prompts. The early advantage did not generalize consistently.

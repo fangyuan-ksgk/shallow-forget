@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-24 | Can a selected token restore the next four tokens? | [Report 14](report14/) | [PDF](report14/Shallow-Forget-Selection.pdf) |
 | 2026-12-24 | Can a correct prefix restore the rest of a forgotten answer? | [Report 13](report13/) | [PDF](report13/Shallow-Forget-Prefix.pdf) |
 | 2026-12-24 | Does dissimilar training cause shallower forgetting? | [Report 12](report12/) | [PDF](report12/Shallow-Forget-Depth.pdf) |
 | 2026-12-24 | 12B across layers and projections | [Report 11](report11/) | [PDF](report11/Shallow-Forget-Layers.pdf) |

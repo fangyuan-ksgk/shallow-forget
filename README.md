@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 13](report/report13/) · [Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report13/Shallow-Forget-Prefix.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 14](report/report14/) · [Report 13](report/report13/) · [Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report14/Shallow-Forget-Selection.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 14 · Can a selected token restore the next four tokens?
+
+After supplying the prefix through each method’s top-ranked position, 5B and 16 restored the next four greedy tokens on roughly half the eligible news cases. On extended four-source training, 12B reached 41.3% against a 38.2% position-matched baseline on B1. That gain shrank on B2. Report 12 now opens with before-and-after A and B accuracy, exact correction budgets and a separate full-A replay experiment.
+
+[Report 14](report/report14/) · [Illustrated PDF](report/report14/Shallow-Forget-Selection.pdf) · [All ideas](report/report14/comparison.csv) · [Methods and replay](report/report14/METHODS.md)
 
 ## Report 13 · Can a correct prefix restore the rest of a forgotten answer?
 

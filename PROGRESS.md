@@ -1,5 +1,13 @@
 # Shallow Forget · Current review brief
 
+## Report 10 · Position bias and A–B conflict crowding
+
+The target is the first greedy error. On 125 previously exact, subsequently lost answers, prefix similarity chose slot 1 on 79.2% and feed-forward overlap on 91.2%. Removing slot 1 from both the sample and the candidates gives A-only crowding 18 hits in 59 later errors. The previous sample-only restriction gave 1 hit.
+
+New row 12B averages cosine contributions from conflicting continuations among the eight nearest B states. Across four sources it reaches 0.701 position-matched AUC, falling to 0.603 on identical-target pairs. It localizes 43.7% of 3,595 first errors, close to the 43.3% first-slot baseline. Which B causes earlier failure remains difficult.
+
+[Report 10](report/report10/) · [PDF](report/report10/Shallow-Forget-Position-Controls.pdf) · [All rows including 12B](report/report10/results.csv) · [Methods](report/report10/METHODS.md) · [Exact prefix scoring at scale](report/report10/SCALING.md)
+
 ## Report 9 · Testing prompt–response interference
 
 On 1,855 initially exact answers across four sources, exchanging only the prompt increased first-token errors from 7.1% under replay to 35.6%. Exchanging only the answer raised errors to 58.3%. In 1,474 matched cases, moving the first conflict from token 1 to 5 raised the probability of a first error at 5 from 2.7% to 32.8%.

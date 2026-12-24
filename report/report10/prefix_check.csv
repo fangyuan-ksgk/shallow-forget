@@ -1,0 +1,13 @@
+score,blocks,values,max_abs_error
+a_branch,64,65536,0.0
+a_match,64,65536,0.0
+a_support,64,65536,0.0
+a_conflict,64,65536,0.0
+a_freq,64,65536,0.0
+a_entropy,64,65536,2.6645352591003757e-15
+b_branch,64,65536,0.0
+b_match,64,65536,0.0
+b_support,64,65536,0.0
+b_conflict,64,65536,0.0
+b_freq,64,65536,0.0
+b_entropy,64,65536,2.220446049250313e-15

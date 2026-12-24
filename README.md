@@ -2,7 +2,15 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report9/Shallow-Forget-Prompt-Response.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report10/Shallow-Forget-Position-Controls.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 10 · Position bias and A–B conflict crowding
+
+The target is the first greedy error. On 125 previously exact, subsequently lost answers, prefix similarity chose slot 1 on 79.2% and feed-forward overlap on 91.2%. Removing slot 1 from both the sample and the candidates gives A-only crowding 18 hits in 59 later errors. The previous sample-only restriction gave 1 hit.
+
+New row 12B averages cosine contributions from conflicting continuations among the eight nearest B states. Across four sources it reaches 0.701 position-matched AUC, falling to 0.603 on identical-target pairs. It localizes 43.7% of 3,595 first errors, close to the 43.3% first-slot baseline. Which B causes earlier failure remains difficult.
+
+[Report 10](report/report10/) · [PDF](report/report10/Shallow-Forget-Position-Controls.pdf) · [All rows including 12B](report/report10/results.csv) · [Methods](report/report10/METHODS.md) · [Exact prefix scoring at scale](report/report10/SCALING.md)
 
 ## Report 9 · Testing prompt–response interference
 

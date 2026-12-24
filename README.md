@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report11/Shallow-Forget-Layers.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report12/Shallow-Forget-Depth.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 12 · Does dissimilar training cause shallower forgetting?
+
+On 356 initially exact answers across SAMSum, BillSum and PubMed, cross-source training raised free token error from 73.0% to 83.4%. Correcting the first mistake restored 35.9% versus 36.5% of lost tokens. A disjoint SAMSum to PubMed follow-up reproduced greater opening damage, without lower residual error after repair. Separate parameter updates, an output-format control and the four-source archive test the limits of this interpretation.
+
+[Report 12](report/report12/) · [Illustrated PDF](report/report12/Shallow-Forget-Depth.pdf) · [Paired estimates](report/report12/contrasts.csv) · [Methods and replay](report/report12/METHODS.md)
 
 ## Report 11 · 12B across layers and projections
 

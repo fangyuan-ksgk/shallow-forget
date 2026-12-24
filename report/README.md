@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-24 | Does dissimilar training cause shallower forgetting? | [Report 12](report12/) | [PDF](report12/Shallow-Forget-Depth.pdf) |
 | 2026-12-24 | 12B across layers and projections | [Report 11](report11/) | [PDF](report11/Shallow-Forget-Layers.pdf) |
 | 2026-12-24 | First-error position controls, conflict crowding and scalable prefix scoring | [Report 10](report10/) | [PDF](report10/Shallow-Forget-Position-Controls.pdf) |
 | 2026-12-24 | Prompt and response interventions, moving the first conflict and testing first-token damage | [Report 9](report9/) | [PDF](report9/Shallow-Forget-Prompt-Response.pdf) |

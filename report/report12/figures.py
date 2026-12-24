@@ -1,0 +1,417 @@
+from pathlib import Path
+import re, pandas as pd, numpy as np, pymupdf
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.colors import HexColor
+
+D = Path(__file__).resolve().parent
+for key, name in [
+    ("Z", "droid/DroidSansFallbackFull"),
+    ("R", "dejavu/DejaVuSans"),
+    ("B", "dejavu/DejaVuSans-Bold"),
+]:
+    fm.registerFont(TTFont(key, "/usr/share/fonts/truetype/" + name + ".ttf"))
+W, H = 1030, 752
+file = D / "Shallow-Forget-Depth.pdf"
+p = Canvas(str(file), pagesize=(W, H), invariant=1)
+p.setTitle("Shallow Forget 12 | 遗忘的广度与深度")
+ink = "122F43"
+grey = "495F70"
+navy = "184F78"
+teal = "007568"
+rust = "B84D1A"
+muted = "6B7F90"
+gold = "F1AA49"
+pale = "EFF5F7"
+linec = "D2E0E6"
+white = "FFFFFF"
+
+
+def box(x, y, w, h, c):
+    p.setFillColor(HexColor("#" + c))
+    p.rect(x, H - y - h, w, h, fill=1, stroke=0)
+
+
+def rule(x, y, x2, y2, c=linec, width=1):
+    p.setLineWidth(width)
+    p.setStrokeColor(HexColor("#" + c))
+    p.line(x, H - y, x2, H - y2)
+
+
+def dot(x, y, c, r=4):
+    p.setFillColor(HexColor("#" + c))
+    p.circle(x, H - y, r, fill=1, stroke=0)
+
+
+def txt(x, y, s, sz=13, c=ink, b=False, a="l", maxw=962):
+    spans = [
+        ("B" if b else "R", z) if z[0] in "·—–→" or z[0].isascii() else ("Z", z)
+        for z in re.findall(r"[\x00-\x7f·—–→]+|[^\x00-\x7f·—–→]+", str(s))
+    ]
+    width = sum(fm.stringWidth(t, f, sz) for f, t in spans)
+    x -= {"l": 0, "r": 1, "c": 0.5}[a] * width
+    assert x >= 0 and x + width <= W and width <= maxw, (x, width, s)
+    p.setFillColor(HexColor("#" + c))
+    for f, t in spans:
+        p.setFont(f, sz)
+        p.drawString(x, H - y, t)
+        x += fm.stringWidth(t, f, sz)
+
+
+def head(i, s, title, sub):
+    box(0, 0, W, 6, teal)
+    txt(36, 34, "SHALLOW FORGET     /     12       +       " + s, 11, teal, True)
+    txt(994, 34, "PYTHIA      /      24 DEC 2026", 11, grey, True, "r")
+    txt(36, 76, title, 26, ink, True)
+    txt(36, 106, sub, 13.4, grey)
+    rule(36, 712, 994, 712)
+    txt(
+        36,
+        734,
+        "每条答案 16 个 token     ·     仅纳入训练 B 前逐字答对的旧答案     ·     首错为贪心生成首次偏离旧答案的位置",
+        11,
+        grey,
+    )
+    txt(994, 734, f"{i:02d}    /    06", 11, teal, True, "r")
+
+
+def band(title, desc):
+    box(36, 634, 958, 63, pale)
+    box(36, 634, 4, 63, teal)
+    txt(52, 659, title, 14, ink, True)
+    txt(52, 683, desc, 12, grey)
+
+
+def legend(x, y, c, t):
+    box(x, y - 11, 13, 11, c)
+    txt(x + 19, y, t, 12, grey)
+
+
+def row(y, xs, cells, title=False, i=0):
+    if title or i % 2 == 0:
+        box(36, y - 22, 958, 32, navy if title else pale)
+    for j, (x, s) in enumerate(zip(xs, cells)):
+        txt(x, y, s, 13, white if title else ink, title or j == 0, "r" if j else "l")
+
+
+def pc(v):
+    return f"{v:.1%}"
+
+
+def title(y, s):
+    txt(36, y, s, 16, ink, True)
+
+
+def data(k):
+    return pd.read_csv(D / (k + ".csv"))
+
+
+c = data("contrasts").set_index(["model", "contrast", "step", "cohort", "source", "metric"]).sort_index()
+
+
+def stats(m="new160", how="source", t=32, group="all", source="all"):
+    return c.loc[(m, how, t, group, source)]
+
+
+def delta(v, unit=100):
+    def f(x):
+        return f"{x*unit:+.1f}" if unit == 100 else f"{x:+.2f}"
+
+    return f"{f(v.delta)}    [{f(v.lo)}, {f(v.hi)}]"
+
+
+def blocks(g, x0, labels, y0=212, step=82):
+    for i, (k, l) in enumerate(labels):
+        y = y0 + i * step
+        txt(40, y + 12, l, 14, ink, True)
+        for j, (val, col) in enumerate([(g.at[k, "near"], teal), (g.at[k, "far"], rust)]):
+            yy = y + j * 23 - 9
+            box(x0, yy, 466, 16, pale)
+            box(x0, yy, 466 * val, 16, col)
+            txt(x0 + 466 * val + 8, yy + 13, pc(val), 12, col, True)
+        txt(980, y + 12, delta(g.loc[k]), 12, ink, True, "r")
+
+
+def table(y, g, labels, first="同来源", second="跨来源", spacing=36):
+    xs = [50, 460, 637, 976]
+    row(y, xs, ["指标", first, second, "差值和 95% 区间"], True)
+    for i, (k, l) in enumerate(labels):
+        q = g.loc[k]
+        unit = 1 if k in ["depth", "damage_remaining", "similarity", "depth_given_loss"] else 100
+        fmt = pc if unit == 100 else lambda x: f"{x:.3f}"
+        row(y + 39 + i * spacing, xs, [l, fmt(q.near), fmt(q.far), delta(q, unit)], i=i)
+
+
+def foot(i, k):
+    p.showPage()
+
+
+z = stats()
+head(
+    1,
+    "MAIN TEST",
+    "新数据越不一样，旧记忆就越容易修复吗？",
+    f"三组新数据交叉训练。每条旧答案在同一模型起点上分别学习同来源和两个跨来源的 B。共 {int(z.n.iloc[0])} 条原本全对的旧答案，主结果为 32 步。",
+)
+title(150, "01    首次答错时只补回一个正确 token，继续自由生成")
+legend(650, 150, teal, "同来源 B")
+legend(830, 150, rust, "跨来源 B")
+txt(975, 190, "跨来源减同来源，百分点", 11.5, grey, False, "r")
+blocks(
+    z,
+    247,
+    [
+        ("free_loss", "修复前错误率"),
+        ("forced_gain", "净找回的 token 比例"),
+        ("forced_loss", "修复后错误率"),
+        ("forced_fraction", "原有错误中净找回的比例"),
+    ],
+    212,
+    81,
+)
+rule(36, 514, 994, 514)
+txt(
+    38,
+    548,
+    "修复前错误率按自由生成后与旧答案逐位不同的 token 占比计算。修复时只替换首个错误，后续不再提供正确答案。",
+    13,
+    ink,
+)
+txt(
+    38,
+    581,
+    "净找回比例是修复前后错误率之差。最后一行把这个差值除以修复前错误率，控制两组可供恢复的空间不同。",
+    13,
+    ink,
+)
+band(
+    "恢复的 token 更多，并不保证修复后的错误更少。",
+    "SAMSum、BillSum 和 PubMed 各自轮流作为 A 和 B。每个来源 8 组，置信区间按种子整组配对重抽。不同来源只是相似程度的近似。",
+)
+foot(1, "")
+head(
+    2,
+    "DEPTH",
+    "如何区分一次偏离与多处遗忘？",
+    "例子中，旧答案原本 16 位全对。学完 B 后，假设第 2 位答错，此后 14 位全部错位。直接看到的自由生成错误率相同，修复结果可能很不同。",
+)
+title(144, "01    示意图 · 每一格代表一个 token")
+for i, (label, bad, fix) in enumerate(
+    [("原始生成", range(2, 17), []), ("只需补一次", [], [2]), ("补一次后又出错", range(6, 17), [2])]
+):
+    y = 163 + i * 49
+    txt(40, y + 23, label, 13.5, ink, True)
+    for q in range(1, 17):
+        x = 224 + (q - 1) * 48
+        box(x, y, 43, 33, gold if q in fix else rust if q in bad else teal)
+        txt(x + 21.5, y + 21, str(q), 11, ink if q in fix else white, True, "c")
+legend(224, 327, teal, "正确")
+legend(370, 327, rust, "错误")
+legend(515, 327, gold, "外部补回")
+txt(
+    36,
+    365,
+    "计算深度时，每次遇到错误都给出正确 token 再往下走。这样所需的纠正次数，恰好等于给定正确前缀后仍会答错的位置数。",
+    13,
+    grey,
+)
+title(412, "02    实际数据 · 单次救回率只在确实遗忘的答案中计算")
+table(
+    455,
+    z,
+    [
+        ("depth", "平均需要纠正几处"),
+        ("single_given_loss", "一次补词可整条恢复"),
+        ("depth_given_loss", "遗忘答案平均需要纠正几处"),
+    ],
+)
+band(
+    "如果跨来源主要造成浅层遗忘，预期会看到单次救回率更高、所需纠正次数更少。",
+    "差值为右减左，比例按百分点计。这个定义针对逐字贪心复现。提供正确 token 不改变模型参数，下一页另测参数更新。",
+)
+foot(2, "")
+head(
+    3,
+    "REPAIR",
+    "让模型自己再答一次，更新参数后还记得吗？",
+    "训练 B 后从同一模型分出三条修复路径。分别用首错、随机其他位置、完整旧答案监督一次更新。最后从原提示开始贪心生成，不再提示答案。",
+)
+title(149, "01    新数据 · 每个 A 批次共同更新一次")
+table(
+    194,
+    z,
+    [
+        ("free_loss", "更新前错误率"),
+        ("param_loss", "首错更新后错误率"),
+        ("random_loss", "随机位置更新后错误率"),
+        ("dense_loss", "完整答案更新后错误率"),
+        ("param_fraction", "首错更新找回原损失的比例"),
+        ("key_minus_random", "首错比随机多恢复的比例"),
+    ],
+    spacing=34,
+)
+txt(
+    37,
+    442,
+    "最后一行只评估两种方法都没有监督的 14 个位置。整条更新使用 16 倍标签。未忘记的样本默认监督第 1 位。",
+    12,
+    grey,
+)
+title(492, "02    旧四来源 · 独立重启，每次只修复一条旧答案")
+oldp = stats("p160", "solo")
+table(
+    534,
+    oldp,
+    [("param_fraction", "首错更新找回原损失的比例"), ("param_exact", "更新后 16 位完全正确")],
+    spacing=33,
+)
+band(
+    "旧四来源的单样本更新中，跨来源组的恢复比例更低。",
+    "旧实验仅比较四个已保存独立修复结果的跨来源方向。它与本次批量修复的样本和参数更新方式均不同，不能直接比较数值大小。",
+)
+foot(3, "")
+head(
+    4,
+    "DIRECTION & REPEAT",
+    "在不同语料上，方向会反过来吗？",
+    "上表用 A 的来源分组，列出学习每批 B 后的错误率。每格前一个数字是自由生成错误率，后一个是只补回首错之后的错误率。",
+)
+cells = data("cells").query("model=='new160' & step==32").set_index(["source", "donor"])
+names = {"samsum": "SAMSum", "billsum": "BillSum", "pubmed": "PubMed"}
+xs = [48, 435, 710, 969]
+row(158, xs, ["旧数据 A", "B 为 SAMSum", "B 为 BillSum", "B 为 PubMed"], True)
+for i, (s, label) in enumerate(names.items()):
+    y = 198 + i * 39
+    txt(50, y, label, 14, ink, True)
+    for j, k in enumerate(names):
+        r = cells.loc[s, k]
+        x = xs[j + 1]
+        if k == s:
+            box(x - 189, y - 22, 202, 32, pale)
+        txt(x, y, f"{pc(r.free_loss)}  →  {pc(r.forced_loss)}", 13.6, teal if s == k else ink, True, "r")
+rule(36, 307, 994, 307)
+title(344, "另取 8 组 SAMSum 旧答案，只复验 SAMSum 与 PubMed 两种 B")
+z2 = stats("confirm")
+txt(
+    37,
+    377,
+    f"初筛中这个方向看起来符合假设。复验使用未参与初筛的 {int(z2.n.iloc[0])} 条原本完全记住的摘要，保持同样训练预算。下表只列复验。",
+    12.5,
+    grey,
+)
+table(
+    420,
+    z2,
+    [
+        ("free_loss", "修复前错误率"),
+        ("forced_loss", "补一次后错误率"),
+        ("forced_fraction", "净找回原错误的比例"),
+        ("single_given_loss", "一次补词可整条恢复"),
+    ],
+    "SAMSum",
+    "PubMed",
+    spacing=37,
+)
+band(
+    "强版本需要两个条件同时满足，修复前跨来源错误更多，修复后跨来源错误更少。",
+    "筛选方向与复验使用不同旧文章和新文章。差值为 PubMed 减 SAMSum，括号内为 95% 配对区间。",
+)
+foot(4, "")
+head(
+    5,
+    "EVIDENCE",
+    "七个来源和不同训练步数，哪些现象稳定？",
+    "比较 Pythia-160M 旧四来源和新三来源。每行均为跨来源减同来源。正数表示跨来源组更高，比例按百分点计，纠正次数按 token 数计。",
+)
+xs = [50, 300, 472, 632, 783, 975]
+row(162, xs, ["独立实验", "B 更新", "首位错误率差", "自由错误率差", "纠正次数差", "单次救回率差"], True)
+for i, (m, t) in enumerate(
+    [(m, t) for m, ts in [("p160", [8, 32, 80]), ("new160", [1, 8, 32])] for t in ts]
+):
+    g = stats(m, t=t)
+    row(
+        202 + i * 37,
+        xs,
+        ["旧四来源" if m == "p160" else "新三来源", str(t)]
+        + [
+            f"{g.at[k,'delta']*(1 if k=='depth' else 100):+.2f}"
+            for k in ["at1", "free_loss", "depth", "single_given_loss"]
+        ],
+        i=i,
+    )
+txt(
+    36,
+    435,
+    "旧四来源包括 CNN/DailyMail、XSum、DialogSum 与 arXiv，共 488 条完全掌握的旧答案。每条和三个跨来源分支分别配对。",
+    12,
+    grey,
+)
+title(482, "不用来源作标签，按更新前隐藏状态余弦选择最接近和最远的 B")
+table(
+    525,
+    stats(how="cosine"),
+    [("free_loss", "新三来源修复前错误率"), ("forced_loss", "新三来源修复后错误率")],
+    "最接近",
+    "最远",
+)
+band(
+    "同来源也会有不相似的样本。用余弦再分析，有助于区分来源标签与表征距离。",
+    "每个旧位置取 B 中最相近的预测状态，再平均 16 位余弦。每条旧答案独立排序。同一批数据可能对不同旧答案有不同的距离。",
+)
+foot(5, "")
+head(
+    6,
+    "CONTROLLED EDIT",
+    "只把新答案的统一标记从末尾移到开头",
+    "对 1,855 条原本掌握的旧答案重新训练 B。两组新数据使用相同文档、相同摘要前 15 个 token 和一个冒号，仅改变冒号所在位置。",
+)
+title(155, "01    两个条件使用完全相同的训练 token 集合")
+for i, (name, front) in enumerate([("末尾标记", False), ("开头标记", True)]):
+    y = 179 + 49 * i
+    txt(39, y + 22, name, 14, ink, True)
+    for j in range(16):
+        special = j == (0 if front else 15)
+        x = 203 + 49 * j
+        box(x, y, 43, 32, gold if special else navy)
+        txt(
+            x + 21,
+            y + 21,
+            ":" if special else "Z" + str(j if front else j + 1),
+            11,
+            ink if special else white,
+            True,
+            "c",
+        )
+title(323, "02    移到开头后的变化，单位为百分点")
+xs = [49, 290, 450, 617, 791, 973]
+row(367, xs, ["训练步数", "首位错误", "修复前错误", "净找回比例", "修复后错误", "单次救回率"], True)
+for i, t in enumerate([8, 32]):
+    g = stats("style", "style_back", t)
+    row(
+        411 + 43 * i,
+        xs,
+        [str(t)]
+        + [
+            f"{g.at[k,'delta']*100:+.1f}"
+            for k in ["at1", "free_loss", "forced_gain", "forced_loss", "single_given_loss"]
+        ],
+        i=i,
+    )
+for i, s in enumerate(
+    [
+        "若错误更早出现，留给后续生成的错误空间更大。只补回开头可以带来更大的绝对收益，却未必足以让整条答案恢复。",
+        "移动标记同时改变了后续的正确前缀与位置。这项干预检验输出格式，无法单独识别语义距离的作用。",
+        "所有实验均用前 64 个输入 token 加固定摘要提示。每个 B 批次 64 条，每步抽取 16 条。新实验的学习率为 0.00002。",
+    ]
+):
+    txt(38, 507 + i * 41, s, 12.6, grey)
+band(
+    "解释结果时，分别看第一次偏离的位置、后续还要纠正几次，以及修复后的剩余损失。",
+    "完整表包含原样新答案对照、两边都忘记的样本、首错位置相同的比较及各来源结果。多个探索性比较没有校正。",
+)
+foot(6, "")
+p.save()
+with pymupdf.open(file) as f:
+    for i, name in enumerate(["main", "depth", "repair", "replication", "time", "marker"]):
+        f[i].get_pixmap(matrix=pymupdf.Matrix(1.45, 1.45)).save(D / (name + ".png"))

@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 12 · Does dissimilar training cause shallower forgetting?
+
+On 356 initially exact answers across SAMSum, BillSum and PubMed, cross-source training raised free token error from 73.0% to 83.4%. Correcting the first mistake restored 35.9% versus 36.5% of lost tokens. A disjoint SAMSum to PubMed follow-up reproduced greater opening damage, without lower residual error after repair. Separate parameter updates, an output-format control and the four-source archive test the limits of this interpretation.
+
+[Report 12](report/report12/) · [Illustrated PDF](report/report12/Shallow-Forget-Depth.pdf) · [Paired estimates](report/report12/contrasts.csv) · [Methods and replay](report/report12/METHODS.md)
+
 ## Report 11 · 12B across layers and projections
 
 On held-out seeds of the extended 160M model, selecting block 11 raised position-matched AUC from 0.7205 to 0.7361. The paired difference interval includes zero. Whitening reduced concentration on popular neighbors but also reduced predictive accuracy. Earlier layers helped localization, with little improvement in choosing which B causes earlier failure.

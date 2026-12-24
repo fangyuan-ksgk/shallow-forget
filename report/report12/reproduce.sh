@@ -8,4 +8,8 @@ python analyze.py
 python verify.py
 python first_token.py
 python accuracy.py
+python mastery.py
+python mastery_overlap.py
+python mastery_tables.py
 python figures.py
+python verify_mastery.py

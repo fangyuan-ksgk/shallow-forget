@@ -1,37 +1,125 @@
 # Report 12 · 跨来源训练忘得更多，遗忘也更浅吗？
 
-[十页中文图解](Shallow-Forget-Depth.pdf) · [同一批 A 的配对比较](contrasts.csv) · [逐方向数据](cells.csv) · [纠正预算曲线](curves.csv) · [实验设置](METHODS.md) · [实验顺序与后续检验](DESIGN.md)
+[十四页中文图解](Shallow-Forget-Depth.pdf) · [同一批 A 的配对比较](contrasts.csv) · [逐方向数据](cells.csv) · [纠正预算曲线](curves.csv) · [实验设置](METHODS.md) · [实验顺序与后续检验](DESIGN.md)
 
 ## 修复前后的 A 和 B 准确率
 
-**Same-domain 和 Cross-domain 表示训练设置。** 本实验用数据集来源区分两种设置。先学 A，再学 B。两批样本不重叠。
+**A acc** 是旧摘要整段准确率，**B acc** 是新摘要整段准确率。每条摘要 16 个 token，必须全部逐字正确。训练 B 前的起点是已训练 A、尚未更新 B 的模型。B 在这一行使用即将训练的同一批新样本。
 
-- **Same-domain** 表示 A 和 B 来自同一数据集，例如 SAMSum → SAMSum。
-- **Cross-domain** 表示 A 和 B 来自不同数据集，例如 SAMSum → PubMed。
+- **Same-domain** 表示 A、B 来自同一数据集，例如 SAMSum → SAMSum。
+- **Cross-domain** 表示 A、B 来自不同数据集，例如 SAMSum → PubMed。
 
-**A acc** 衡量旧摘要的保留效果，**B acc** 衡量新摘要的学习效果。训练 B 32 步后，分别测试 A 和 B。每条摘要的 16 个 token 全对才计 1 分。
+A 和 B 不重复使用同一条样本，但模板措辞可能高度相近。主表使用全部 384 条 A，包括训练 B 之前就未能完整复现的 28 条。每条 A 分别配一个同来源与两个跨来源 B，故 A 的分母是 384 和 768，B 的分母是 1,536 和 3,072。所有准确率衡量训练样本的记忆。
+
+### 训练 B 前后，不给任何修复提示
 
 <table>
 <thead>
-<tr><th rowspan="2">干预方法</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th rowspan="2">阶段与干预</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
 <tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
 </thead>
 <tbody>
-<tr><td>修复前</td><td align="right">6.18%</td><td align="right">2.28%</td><td align="right">3.37%</td><td align="right">2.21%</td></tr>
-<tr><td>固定给第 1 位</td><td align="right">9.27%</td><td align="right">2.28%</td><td align="right">6.32%</td><td align="right">2.21%</td></tr>
-<tr><td>只纠正首次错误</td><td align="right">17.70%</td><td align="right">2.28%</td><td align="right">15.31%</td><td align="right">2.21%</td></tr>
-<tr><td>错一次纠正一次，直到结束</td><td align="right">100%</td><td align="right">2.28%</td><td align="right">100%</td><td align="right">2.21%</td></tr>
-<tr><td>首错位置更新一次参数</td><td align="right">14.04%</td><td align="right">2.28%</td><td align="right">11.66%</td><td align="right">2.21%</td></tr>
-<tr><td>随机位置更新一次参数</td><td align="right">7.58%</td><td align="right">2.02%</td><td align="right">5.34%</td><td align="right">2.21%</td></tr>
-<tr><td>用完整 A 更新一次参数</td><td align="right">16.29%</td><td align="right">2.28%</td><td align="right">16.85%</td><td align="right">2.18%</td></tr>
+<tr><td>训练 B 前</td><td align="right">92.71%</td><td align="right">0.07%</td><td align="right">92.71%</td><td align="right">0.00%</td></tr>
+<tr><td>训练 B 32 步后，修复前</td><td align="right">5.99%</td><td align="right">2.28%</td><td align="right">3.26%</td><td align="right">2.21%</td></tr>
+<tr><td>B 达标后，修复前</td><td align="right">3.91%</td><td align="right">92.77%</td><td align="right">0.00%</td><td align="right">92.58%</td></tr>
 </tbody>
 </table>
 
-A 只统计学 B 之前已能完全写对的 356 条旧摘要。同来源设置下，A 和 B 分别评估 356 和 1,536 次。跨来源设置下，每条 A 分别搭配两个新来源，A 和 B 分别评估 712 和 3,072 次。解码提示只给 A。参数修复后 A、B 都不给提示。
+例如，BillSum 第 205 组的第 49 号 B 样本在训练 B 前已能逐字答对。对应的旧训练集中有一条 A 摘要与它在 16 位中有 15 位相同。[训练 B 前即答对的样本](initial_B_hits.csv)
 
-[准确率和原始计数](accuracy.csv) 同时给出全部 A 和原先学会的 A。A 准确率包括仍然记得的答案，下文救回率只在已忘的答案中计算。B 完整背出率很低，给正确上下文时的单步准确率约 60% 至 62%。
+**达标后的 15 条完整旧摘要全部来自 BillSum → BillSum。** 这一组是 15/128，另外 8 个方向均为 0/128。因此，同来源组 3.91% 的整体保留率并不代表三种来源都保留了完整答案。
 
-## 怎样达到 100%？
+**达标条件。** 72 个分支均从原始训练起点重跑，每 8 步检查一次各自全部 64 条 B。首次有至少 58 条逐字全对就停止。所有分支均达标。Same-domain 中位数 368 步（200–880），Cross-domain 中位数 348 步（200–904）。固定步数比较相同训练预算，达标比较允许更新次数不同。首次达标只代表当次检查，未要求后续持续达标。
+
+[下载简表](accuracy_tables.csv) · [完整固定步数曲线](fixed_steps.csv) · [逐分支达标步数和计数](mastery_branches.csv) · [逐检查点记录](mastery_trace.csv) · [逐来源](by_source.csv) · [9 组对照图](source_pairs.png)
+
+### B 达到 90% 后再修复 A
+
+<table>
+<thead>
+<tr><th rowspan="2">阶段与干预</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
+</thead>
+<tbody>
+<tr><td>训练 B 前</td><td align="right">92.71%</td><td align="right">0.07%</td><td align="right">92.71%</td><td align="right">0.00%</td></tr>
+<tr><td>B 达标后，修复前</td><td align="right">3.91%</td><td align="right">92.77%</td><td align="right">0.00%</td><td align="right">92.58%</td></tr>
+<tr><td>解码时给第 1 位</td><td align="right">4.43%</td><td align="right">92.77%</td><td align="right">0.39%</td><td align="right">92.58%</td></tr>
+<tr><td>解码时纠正首个错误</td><td align="right">9.11%</td><td align="right">92.77%</td><td align="right">0.78%</td><td align="right">92.58%</td></tr>
+<tr><td>解码时逐次纠错</td><td align="right">100.00%</td><td align="right">92.77%</td><td align="right">100.00%</td><td align="right">92.58%</td></tr>
+<tr><td>固定首位更新一次参数</td><td align="right">4.17%</td><td align="right">92.19%</td><td align="right">0.26%</td><td align="right">92.06%</td></tr>
+<tr><td>首错位置更新一次参数</td><td align="right">5.73%</td><td align="right">92.58%</td><td align="right">0.26%</td><td align="right">92.02%</td></tr>
+<tr><td>随机位置更新一次参数</td><td align="right">3.91%</td><td align="right">92.77%</td><td align="right">0.00%</td><td align="right">92.45%</td></tr>
+<tr><td>完整 A 更新一次参数</td><td align="right">6.77%</td><td align="right">93.16%</td><td align="right">1.17%</td><td align="right">92.25%</td></tr>
+</tbody>
+</table>
+
+解码提示只给 A，B 的结果按原模型计。逐次纠错这一行每次看参考答案。参数修复从同一个达标检查点分别重启，一步更新后重新测试 A 和 B，不再给提示。达标门槛只检查修复前的 B。每一步都给正确上下文时，达标后、修复前 A 的单步准确率为 57.5% / 53.7%，与整段准确率分开报告。
+
+原有的浅层遗忘问题仍可用同一批学会的 A 来检验。只看学 B 前全对的 356 条，达标后自由生成的逐位错误率为 82.3% / 96.3%。固定补第一位找回原错误的 11.0% / 15.3%，纠正首次偏离找回 17.9% / 16.8%。各组先同来源、后跨来源。这里按净找回的 token 算，和上表整段全对的口径不同。
+
+### 固定训练 B 32 步后再修复 A
+
+<table>
+<thead>
+<tr><th rowspan="2">阶段与干预</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
+</thead>
+<tbody>
+<tr><td>训练 B 前</td><td align="right">92.71%</td><td align="right">0.07%</td><td align="right">92.71%</td><td align="right">0.00%</td></tr>
+<tr><td>训练 B 32 步后，修复前</td><td align="right">5.99%</td><td align="right">2.28%</td><td align="right">3.26%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时给第 1 位</td><td align="right">9.11%</td><td align="right">2.28%</td><td align="right">5.99%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时纠正首个错误</td><td align="right">18.23%</td><td align="right">2.28%</td><td align="right">14.84%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时逐次纠错</td><td align="right">100.00%</td><td align="right">2.28%</td><td align="right">100.00%</td><td align="right">2.21%</td></tr>
+<tr><td>首错位置更新一次参数</td><td align="right">13.54%</td><td align="right">2.28%</td><td align="right">11.07%</td><td align="right">2.21%</td></tr>
+<tr><td>随机位置更新一次参数</td><td align="right">7.03%</td><td align="right">2.02%</td><td align="right">5.08%</td><td align="right">2.21%</td></tr>
+<tr><td>完整 A 更新一次参数</td><td align="right">15.89%</td><td align="right">2.28%</td><td align="right">16.15%</td><td align="right">2.18%</td></tr>
+</tbody>
+</table>
+
+第 32 步的旧实验未在全部分支做固定首位的参数更新。其余修复来自已发表的 32 步记录。本轮逐分支核对训练 B 前的 A 和第 32 步的 A、B，逐位对错均与原始记录一致。
+
+[两种终点的准确率和原始计数](before_after.csv) · [按种子配对的差值与区间](mastery_contrasts.csv) · [训练与复现方法](METHODS.md) · [新增原始记录](mastery.zip)
+
+<details>
+<summary>单独复验 · 另 8 个种子，SAMSum → SAMSum / PubMed</summary>
+
+<table>
+<thead>
+<tr><th rowspan="2">阶段与干预</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
+</thead>
+<tbody>
+<tr><td>训练 B 前</td><td align="right">85.94%</td><td align="right">0.00%</td><td align="right">85.94%</td><td align="right">0.00%</td></tr>
+<tr><td>训练 B 32 步后，修复前</td><td align="right">4.69%</td><td align="right">0.00%</td><td align="right">3.12%</td><td align="right">0.20%</td></tr>
+<tr><td>B 达标后，修复前</td><td align="right">0.00%</td><td align="right">92.77%</td><td align="right">0.00%</td><td align="right">92.19%</td></tr>
+</tbody>
+</table>
+
+此处是另外 128 条 A 和 16 个训练分支。两个方向各有 128 次 A 评估、512 次 B 评估，未与上面的 72 个分支合并。
+</details>
+
+### 保留旧口径 · 固定 32 步，只看原已学会的 A
+
+<table>
+<thead>
+<tr><th rowspan="2">阶段与干预</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
+</thead>
+<tbody>
+<tr><td>训练 B 前</td><td align="right">100.00%</td><td align="right">0.07%</td><td align="right">100.00%</td><td align="right">0.00%</td></tr>
+<tr><td>训练 B 32 步后，修复前</td><td align="right">6.18%</td><td align="right">2.28%</td><td align="right">3.37%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时给第 1 位</td><td align="right">9.27%</td><td align="right">2.28%</td><td align="right">6.32%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时纠正首个错误</td><td align="right">17.70%</td><td align="right">2.28%</td><td align="right">15.31%</td><td align="right">2.21%</td></tr>
+<tr><td>解码时逐次纠错</td><td align="right">100.00%</td><td align="right">2.28%</td><td align="right">100.00%</td><td align="right">2.21%</td></tr>
+<tr><td>首错位置更新一次参数</td><td align="right">14.04%</td><td align="right">2.28%</td><td align="right">11.66%</td><td align="right">2.21%</td></tr>
+<tr><td>随机位置更新一次参数</td><td align="right">7.58%</td><td align="right">2.02%</td><td align="right">5.34%</td><td align="right">2.21%</td></tr>
+<tr><td>完整 A 更新一次参数</td><td align="right">16.29%</td><td align="right">2.28%</td><td align="right">16.85%</td><td align="right">2.18%</td></tr>
+</tbody>
+</table>
+
+本表仅在 A 侧按训练 B 前逐字全对筛选，因此第一行 A 的 100% 由筛选条件决定。A 的分母是 356 和 712。下文固定 32 步的**救回率**只看这些已学会、后来又忘掉的案例。[原版计数](accuracy.csv)
+
+## 怎样达到 100%？（固定 32 步后）
 
 **允许逐次看答案。** 已忘案例同来源平均需要纠正 3.65 次、最多 9 次，跨来源平均 3.98 次、最多 14 次。若只能给连续前缀，给到第 15 位仍有 77 和 162 个案例接不对最后一位。给满 16 位没有剩余内容可检验。[逐条成本](cost.csv) · [预算曲线](budget.csv)
 

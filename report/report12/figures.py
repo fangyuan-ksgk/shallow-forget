@@ -69,11 +69,11 @@ def head(i, s, title, sub):
     txt(
         36,
         734,
-        "每条答案 16 个 token     ·     仅纳入训练 B 前逐字答对的旧答案     ·     首错为贪心生成首次偏离旧答案的位置",
+        "每条答案 16 个 token     ·     A 为旧摘要，B 为新摘要     ·     首错为贪心生成首次偏离旧答案的位置",
         11,
         grey,
     )
-    txt(994, 734, f"{p.getPageNumber():02d}    /    10", 11, teal, True, "r")
+    txt(994, 734, f"{p.getPageNumber():02d}    /    14", 11, teal, True, "r")
 
 
 def band(title, desc):
@@ -147,74 +147,198 @@ def foot(i, k):
     p.showPage()
 
 
-z = stats()
+from mastery_tables import Data, rows as stage_rows, variants
+
+study = Data()
+acc = data("accuracy")
+
+
+def paired_header(y, items, pitch=36, highlight=1):
+    box(36, y, 278, 58, ink)
+    txt(50, y + 34, "训练阶段与干预", 13, white, True)
+    for left, color, label in [
+        (314, teal, "Same-domain   /   A 与 B 同来源"),
+        (654, navy, "Cross-domain   /   A 与 B 跨来源"),
+    ]:
+        box(left, y, 340, 30, color)
+        txt(left + 170, y + 20, label, 13, white, True, "c")
+        box(left, y + 30, 340, 28, pale)
+        for offset, metric in [(85, "A acc · 旧摘要"), (255, "B acc · 新摘要")]:
+            txt(left + offset, y + 49, metric, 12, color, True, "c")
+    for i, (label, *values) in enumerate(items):
+        top = y + 58 + i * pitch
+        if i == highlight:
+            box(36, top, 958, pitch, "E4EEFA")
+        elif i % 2:
+            box(36, top, 958, pitch, pale)
+        txt(50, top + pitch / 2 + 5, label, 13, ink, True)
+        for x, v in zip([399, 569, 739, 909], values):
+            txt(x, top + pitch / 2 + 5, v, 13, navy if i == highlight else ink, i == highlight, "c")
+    bottom = y + 58 + len(items) * pitch
+    rule(654, y + 30, 654, bottom)
+    rule(36, bottom, 994, bottom)
+
+
 head(
     0,
-    "A / B ACCURACY",
-    "修复前后，A 和 B 的整段准确率是多少？",
-    "A 是先学会的旧摘要，B 是后学的新摘要。训练 B 32 步后，每条答案的 16 位都正确才计 1 分。给提示的行按提示后的完整输出计分。",
+    "BEFORE AND AFTER B",
+    "学 B 前后，A 和 B 各能写对多少？",
+    "先训练 A，再训练 B。在完全相同的训练样本上测量整段准确率。每条摘要 16 个 token，全部写对才得分。本页不给提示、不做修复。",
 )
-title(149, "三来源主实验  /  Pythia-160M，8 个种子，72 个 B 分支")
-acc = data("accuracy")
-grid_table = acc.query("study=='grid' and group=='learned'").set_index(["arm", "method"])
-# A/B are evaluation sets. The two training settings each span both sets.
-box(36, 164, 278, 58, ink)
-txt(50, 198, "干预方法", 13, white, True)
-for left, color, label in [
-    (314, teal, "Same-domain   /   A 与 B 同来源"),
-    (654, navy, "Cross-domain   /   A 与 B 跨来源"),
+title(146, "固定训练 32 步和训练到 B 达标  /  Pythia-160M，三来源，8 个种子")
+paired_header(159, study.table(stage_rows), 34, highlight=2)
+txt(
+    38,
+    347,
+    "每个分支每 8 步检查一次。B 的 64 条训练摘要中至少 58 条逐字全对才算达标。全部 72 个分支都达到门槛。",
+    13,
+    grey,
+)
+txt(38, 377, study.stop_text() + "。", 13, ink, True)
+title(419, "前 192 步的整段准确率  /  全部 72 个分支都在训练")
+legend(673, 418, teal, "A 旧摘要")
+legend(837, 418, rust, "B 新摘要")
+end = min(192, study.max_shared)
+for x, arm, lab in [(85, "own", "Same-domain"), (584, "cross", "Cross-domain")]:
+    v = study.path.query("arm==@arm and step<=@end").sort_values("step")
+    width = 393
+    for tick in [0, 0.5, 1]:
+        y = 566 - 105 * tick
+        rule(x, y, x + width, y)
+        txt(x - 7, y + 4, f"{tick:.0%}", 10, grey, a="r")
+    for key, color in [("acc_A", teal), ("acc_B", rust)]:
+        pts = [(x + width * r.step / end, 566 - 105 * getattr(r, key)) for _, r in v.iterrows()]
+        for first_pt, last_pt in zip(pts, pts[1:]):
+            rule(*first_pt, *last_pt, color, 2)
+        for pt in pts:
+            dot(*pt, color, 2.2)
+    for step in range(0, end + 1, 32):
+        txt(x + width * step / end, 586, step, 10, grey, a="c")
+    txt(x + width / 2, 609, lab + "   /   B 更新步数", 12, ink, True, "c")
+band(
+    "两种设置的 A、B 均无样本重叠。同来源如 SAMSum → SAMSum，跨来源如 SAMSum → PubMed。",
+    "A 包含全部 384 条旧摘要。同来源设置下分别评估 A、B 各 384、1,536 次。跨来源每条 A 各配两个 B 来源，分别评估 768、3,072 次。",
+)
+foot(0, "")
+
+for endpoint, label, top in [
+    ("mastery", "MATCHED B ACCURACY", "B 的整段准确率达到 90% 后，修复 A 的效果如何？"),
+    ("step32", "FIXED BUDGET", "固定训练 B 32 步，修复 A 的效果如何？"),
 ]:
-    box(left, 164, 340, 30, color)
-    txt(left + 170, 184, label, 13, white, True, "c")
-    box(left, 194, 340, 28, pale)
-    for offset, metric in [(85, "A acc · 旧摘要"), (255, "B acc · 新摘要")]:
-        txt(left + offset, 213, metric, 12, color, True, "c")
-for i, (key, name) in enumerate(
-    [
-        ("none", "修复前，完全自由生成"),
-        ("slot1", "解码时给第 1 位"),
-        ("error", "解码时纠正首个错误"),
-        ("every", "解码时每次出错都纠正"),
-        ("key", "用首错位置更新一次参数"),
-        ("random", "用随机位置更新一次参数"),
-        ("dense", "用完整 A 更新一次参数"),
-    ]
-):
-    y = 246 + i * 38
-    if i % 2:
-        box(36, y - 23, 958, 35, pale)
-    txt(50, y, name, 13, ink, True)
-    for left, arm in [(314, "own"), (654, "cross")]:
-        for offset, split in [(85, "A"), (255, "B")]:
-            value = grid_table.loc[(arm, key), "acc_" + split]
-            txt(left + offset, y, f"{value:.2%}", 13, ink, False, "c")
-rule(654, 194, 654, 486)
-txt(
-    39,
-    523,
-    "按数据集来源区分训练设置。同来源如 SAMSum → SAMSum，跨来源如 SAMSum → PubMed。两种设置下 A 和 B 的样本都不重叠。",
-    12,
-    grey,
+    head(
+        0,
+        label,
+        top,
+        "每行均使用全部 A 和 B 训练样本。解码提示只给 A。每种参数更新都从修复前的同一个检查点重新开始，之后 A 和 B 均不给提示。",
+    )
+    paired_header(141, study.table(variants(endpoint)), 34)
+    q = study.metrics(endpoint, "none", "all", "grid", "tf_")
+    txt(
+        38,
+        571,
+        f"每一步都给正确上下文时，修复前 A 的单步准确率为 {q[0]:.1%} / {q[2]:.1%}，B 为 {q[1]:.1%} / {q[3]:.1%}。每组数先同来源、后跨来源。",
+        13,
+        grey,
+    )
+    txt(
+        38,
+        603,
+        "逐次纠错需要参考答案，每当预测错误就替换该位。它表示有答案辅助时的表现。参数修复则在一次梯度更新后重新自由生成。",
+        12.6,
+        grey,
+    )
+    if endpoint == "mastery":
+        band(
+            "只纠正首个错误，同来源 A 从 3.91% 升至 9.11%，跨来源从 0% 升至 0.78%。",
+            "不同分支的训练步数不同。门槛用训练样本衡量逐字记忆，无法据此判断新摘要上的泛化。下页用同一批样本比较固定 32 步的结果。",
+        )
+    else:
+        band(
+            "本页和上页的分母相同。下一页按 9 组 A 与 B 的来源分别比较。",
+            "32 步原始记录中，固定首位的参数更新只在第一个种子上做过。这里保留覆盖全部 72 个分支的干预。",
+        )
+    foot(0, "")
+
+head(
+    0,
+    "SOURCE PAIRS",
+    "9 种 A → B 组合分别发生了什么？",
+    "每行汇总 8 个种子的结果，包含 128 次 A 和 512 次 B 评估。所有列均为未修复的整段准确率，最后一列为 B 达标步数的中位数。",
 )
-txt(
-    39,
-    557,
-    "同来源设置下，A 和 B 分别评估 356 和 1,536 次。跨来源设置下分别评估 712 和 3,072 次。解码提示只给 A，参数更新后均不给提示。",
-    12,
-    grey,
+src_table = (
+    data("by_source")
+    .query("study=='grid' and method=='none'")
+    .set_index(["source", "donor", "endpoint"])
 )
+src_names = {"samsum": "SAMSum", "billsum": "BillSum", "pubmed": "PubMed"}
+box(36, 137, 258, 61, ink)
+txt(50, 173, "旧摘要 A → 新摘要 B", 13, white, True)
+for x, label, color in [
+    (294, "训练 B 前", grey),
+    (490, "B 训练 32 步", navy),
+    (686, "B 首次达标", teal),
+]:
+    box(x, 137, 196, 32, color)
+    box(x, 169, 196, 29, pale)
+    txt(x + 98, 158, label, 13, white, True, "c")
+    for dx, metric in [(49, "A acc"), (147, "B acc")]:
+        txt(x + dx, 189, metric, 12, color, True, "c")
+box(882, 137, 112, 61, ink)
+txt(938, 173, "达标步数", 13, white, True, "c")
+for i, (s, sname) in enumerate(src_names.items()):
+    for j, (b, bname) in enumerate(src_names.items()):
+        y = 223 + 41 * (i * 3 + j)
+        if s == b:
+            box(36, y - 24, 958, 38, "E1F2ED")
+        txt(50, y, sname + " → " + bname, 13, teal if s == b else ink, s == b)
+        for ix, endpoint in enumerate(["pre", "step32", "mastery"]):
+            stats_pair = src_table.loc[(s, b, endpoint)]
+            for dx, metric in [(49, "acc_A"), (147, "acc_B")]:
+                txt(294 + 196 * ix + dx, y, pc(stats_pair[metric]), 13, ink, False, "c")
+        n = study.grid.loc[(study.grid.source == s) & (study.grid.donor == b), "steps"].median()
+        txt(938, y, f"{n:.0f}", 13, ink, True, "c")
+        if j == 2:
+            rule(36, y + 13, 994, y + 13)
 txt(
-    39,
-    591,
-    "B 的逐字全对率约 2%。如果每一步都给正确上下文，修复前 B 的单步准确率为 60.4% 和 61.6%。不能从整段指标判断 B 已充分学会。",
-    12,
+    38,
+    599,
+    "绿色标出同来源设置。每个 A 检查点分别学习三个来源的 B，所以每组三行在训练 B 前的 A 准确率相同。",
+    12.8,
     grey,
 )
 band(
-    "只靠一次干预，旧答案的整段准确率仍不足 18%。",
-    "逐次给答案可达到 100%，这依赖参考答案。下一页给出需要纠正多少位，以及撤掉提示后的独立复现结果。",
+    "B 达标后，保留的 15 条完整旧摘要都在 BillSum → BillSum。其余 8 个方向均为 0 条。",
+    "逐来源表 by_source.csv 同时给出两种准确率。后续页面保留原先的 32 步分析，使用训练 B 前已经学会的 A。",
 )
 foot(0, "")
+
+head(
+    0,
+    "ORIGINAL COHORT",
+    "固定 32 步，只看学 B 前已完全写对的 A",
+    "本页和后续原始分析按原口径筛选 A，保留 356 / 384 条。由于筛选条件，训练 B 前 A 准确率为 100%。B 仍使用全部新摘要。",
+)
+paired_header(141, study.table(variants("step32"), "learned"), 36)
+txt(
+    39,
+    571,
+    "同来源时，A 和 B 分别评估 356 和 1,536 次。跨来源时，A 和 B 分别评估 712 和 3,072 次。只在解码提示的几行允许给答案。",
+    12.5,
+    grey,
+)
+txt(
+    39,
+    603,
+    "准确率包括仍能自己答对的案例。下文的整段救回率只看学 B 后忘掉的答案，即 334 个同来源和 688 个跨来源案例。",
+    12.5,
+    grey,
+)
+band(
+    "在这个固定 32 步的检查点，一次干预后的 A 整段准确率仍不足 18%。",
+    "逐次给答案可达到 100%，但依赖参考答案。下一页列出需要纠正多少位，以及撤掉提示后的独立复现结果。",
+)
+foot(0, "")
+
 z = stats()
 head(
     0,
@@ -649,6 +773,10 @@ p.save()
 with pymupdf.open(file) as f:
     for i, name in enumerate(
         [
+            "before_after",
+            "mastery",
+            "fixed32",
+            "source_pairs",
             "accuracy",
             "cost",
             "opening",

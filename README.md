@@ -18,9 +18,9 @@ On 356 memorized summaries, supplying the first token restored the entire suffix
 
 ## Report 12 · Does dissimilar training cause shallower forgetting?
 
-On 356 initially exact answers across SAMSum, BillSum and PubMed, cross-source training raised free token error from 73.0% to 83.4%. Correcting the first mistake restored 35.9% versus 36.5% of lost tokens. A disjoint SAMSum to PubMed follow-up reproduced greater opening damage, without lower residual error after repair. Separate parameter updates, an output-format control and the four-source archive test the limits of this interpretation.
+The new before/after tables cover all 384 old summaries in 72 branches. Pre-B accuracy on A was 92.71%. After 32 updates, exact B accuracy was 2.28% within source and 2.21% across sources. Continuing until at least 58 of 64 training summaries were exact in every branch gave B accuracies of 92.77% and 92.58%. A fell to 3.91% and 0%. All 15 correct old answers came from BillSum → BillSum. The original 32-step analysis of the 356 initially exact answers remains available.
 
-[Report 12](report/report12/) · [Illustrated PDF](report/report12/Shallow-Forget-Depth.pdf) · [Paired estimates](report/report12/contrasts.csv) · [Methods and replay](report/report12/METHODS.md)
+[Report 12](report/report12/) · [Illustrated PDF](report/report12/Shallow-Forget-Depth.pdf) · [A/B accuracy](report/report12/accuracy_tables.csv) · [Threshold comparisons](report/report12/mastery_contrasts.csv) · [32-step estimates](report/report12/contrasts.csv) · [Methods and replay](report/report12/METHODS.md)
 
 ## Report 11 · 12B across layers and projections
 

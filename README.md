@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 14](report/report14/) · [Report 13](report/report13/) · [Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report14/Shallow-Forget-Selection.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 15](report/report15/) · [Report 14](report/report14/) · [Report 13](report/report13/) · [Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report15/Shallow-Forget-Gaps.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 15 · Why does fixing the first error help the next correction?
+
+On 1,579 forgotten answers with at least two errors under correct history, fixing the second error raised downstream matches by 1.418 tokens alone and 2.697 after the first correction. That interaction weakened when skipping the second error. A prefix identity separates where failure starts from how many corrections complete recovery requires. All positions here are diagnosed after B training.
+
+[Report 15](report/report15/) · [Illustrated PDF](report/report15/Shallow-Forget-Gaps.pdf) · [Paired interventions](report/report15/factorial.csv) · [Methods and replay](report/report15/METHODS.md)
 
 ## Report 14 · Can a selected token restore the next four tokens?
 

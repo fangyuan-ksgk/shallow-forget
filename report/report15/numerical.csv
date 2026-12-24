@@ -1,0 +1,7 @@
+batch,mode,target_minus_best_other
+1,parallel,0.000244140625
+1,cached,-0.000244140625
+1,prefix,0.0004272460938
+128,parallel,0.0006713867188
+128,cached,0.0004272460938
+128,prefix,0.0001220703125

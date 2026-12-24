@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 15 · Why does fixing the first error help the next correction?
+
+On 1,579 forgotten answers with at least two errors under correct history, fixing the second error raised downstream matches by 1.418 tokens alone and 2.697 after the first correction. That interaction weakened when skipping the second error. A prefix identity separates where failure starts from how many corrections complete recovery requires. All positions here are diagnosed after B training.
+
+[Report 15](report/report15/) · [Illustrated PDF](report/report15/Shallow-Forget-Gaps.pdf) · [Paired interventions](report/report15/factorial.csv) · [Methods and replay](report/report15/METHODS.md)
+
 ## Report 14 · Can a selected token restore the next four tokens?
 
 After supplying the prefix through each method’s top-ranked position, 5B and 16 restored the next four greedy tokens on roughly half the eligible news cases. On extended four-source training, 12B reached 41.3% against a 38.2% position-matched baseline on B1. That gain shrank on B2. Report 12 now opens with before-and-after A and B accuracy, exact correction budgets and a separate full-A replay experiment.

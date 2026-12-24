@@ -1,0 +1,3 @@
+study,source,seed,donor,arm,item,depth,first,rank,slot,distance,remaining,gap,wrong_none,wrong_prior,none,current,first_only,both,alone,after_first,interaction,none4,current4,first_only4,both4,alone4,after_first4,interaction4,none1,current1,first_only1,both1,alone1,after_first1,interaction1,prefilled
+m160,arxiv,104,own,same,27,9,1,2,2,1,14,1,1,1,0,0,2,5,0,3,3,0,0,0,4,0,4,4,0,0,0,1,0,1,1,0
+m160,cnn,101,own,same,26,7,1,2,4,3,12,2,1,1,0,1,0,4,1,4,3,0,1,0,1,1,1,0,0,0,0,1,0,1,1,1

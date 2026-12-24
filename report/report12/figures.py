@@ -73,7 +73,7 @@ def head(i, s, title, sub):
         11,
         grey,
     )
-    txt(994, 734, f"{i:02d}    /    06", 11, teal, True, "r")
+    txt(994, 734, f"{i:02d}    /    07", 11, teal, True, "r")
 
 
 def band(title, desc):
@@ -411,7 +411,68 @@ band(
     "完整表包含原样新答案对照、两边都忘记的样本、首错位置相同的比较及各来源结果。多个探索性比较没有校正。",
 )
 foot(6, "")
+head(
+    7,
+    "FIXED FIRST TOKEN",
+    "固定补第 1 位，能找回多少？",
+    "三来源主实验，训练 B 32 步。两种做法都只给一个正确 token，随后由模型自己生成。保持模型参数不变。",
+)
+title(151, "完整救回和部分恢复  /  每行先同来源，再跨来源")
+extra = data("first_token").query("study=='grid' and step==32").set_index(["method", "arm"])
+xs = [50, 345, 565, 761, 970]
+row(
+    196, xs, ["一次干预", "遗忘案例完整救回", "找回原错误比例", "剩余错误率", "共同未提示位错误率"], True
+)
+for i, (method, name) in enumerate(
+    [("none", "完全自由生成"), ("first_token", "固定补第 1 位"), ("first_error", "补首次答错的位置")]
+):
+    row(
+        246 + i * 54,
+        xs,
+        [name]
+        + [
+            " / ".join(pc(extra.loc[(method, arm), field]) for arm in ["own", "cross"])
+            for field in ["rescue", "restored", "residual", "common_error"]
+        ],
+        i=i,
+    )
+txt(
+    38,
+    402,
+    "完整救回率只看 334 个同来源与 688 个跨来源遗忘案例。其余列使用全部已学会的 356 个同来源与 712 个跨来源案例。",
+    12.5,
+    grey,
+)
+txt(
+    38,
+    432,
+    "找回原错误比例按净减少的错误数除以干预前错误总数。最后一列统一去掉首位和首错位，两者重合时只去掉一位。",
+    12.5,
+    grey,
+)
+title(489, "为什么两种做法的差距这么大？")
+txt(
+    38,
+    531,
+    "例如模型自己写对前 5 位，到第 6 位才错。给它本来就会写的首位，后面会沿着同一条路径走。补第 6 位才可能改变结果。",
+    13,
+    grey,
+)
+txt(
+    38,
+    574,
+    "同来源的 334 个遗忘案例中，有 183 个首位本就正确。跨来源的 688 个遗忘案例中，也有 228 个首位正确。",
+    13,
+    grey,
+)
+band(
+    "固定首位只救回约 3% 的整段，但跨来源仍净找回了 24.6% 的错误 token。",
+    "两种方法在首位就答错时完全一致。补首错需要知道参考答案，并在生成时识别错误。更长的固定前缀见 Report 13。",
+)
+foot(7, "")
 p.save()
 with pymupdf.open(file) as f:
-    for i, name in enumerate(["main", "depth", "repair", "replication", "time", "marker"]):
+    for i, name in enumerate(
+        ["main", "depth", "repair", "replication", "time", "marker", "first_token"]
+    ):
         f[i].get_pixmap(matrix=pymupdf.Matrix(1.45, 1.45)).save(D / (name + ".png"))

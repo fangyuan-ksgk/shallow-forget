@@ -6,4 +6,5 @@ python build.py
 python style.py
 python analyze.py
 python verify.py
+python first_token.py
 python figures.py

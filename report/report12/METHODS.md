@@ -54,3 +54,7 @@ python build.py --pack
 python style.py --pack
 bash reproduce.sh
 ```
+
+## Additional slot-1 intervention
+
+[first_token.py](first_token.py) reconstructs a fixed correct first token without parameter updates. If free decoding already has that token, use its entire free mask. Otherwise use the original first-error-corrected mask. Under deterministic decoding the two inputs agree exactly with the desired intervention in their respective cases. Check exact continuation against all 15 subsequent reference-context argmax positions. [first_token.csv](first_token.csv) includes every saved step of the three-source, follow-up and format arms. Rescue divides fully restored cases by post-B failures. Residual divides wrong tokens by 16 times all initially exact exposures. Restored is the relative net reduction in those errors. Common error pools positions outside the union of slot 1 and the original first error, dropping only slot 1 for intact answers. The final column scores exact slots 2 through 5 among losses, including any supplied token within that window for the first-error arm. It does not measure free-only recovery for that arm.

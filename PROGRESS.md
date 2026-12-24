@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 13 · Can a correct prefix restore the rest of a forgotten answer?
+
+On 356 memorized summaries, supplying the first token restored the entire suffix in 3.3% of same-source and 3.1% of cross-source failures after 32 updates. At eight updates the rates were 3.4% and 7.6%. Free continuations on 64 saved checkpoints show better fixed-tail accuracy and lower rollout KL with correct prompts. The early advantage did not generalize consistently.
+
+[Report 13](report/report13/) · [Illustrated PDF](report/report13/Shallow-Forget-Prefix.pdf) · [Paired estimates](report/report13/contrasts.csv) · [Methods and replay](report/report13/METHODS.md)
+
 ## Report 12 · Does dissimilar training cause shallower forgetting?
 
 On 356 initially exact answers across SAMSum, BillSum and PubMed, cross-source training raised free token error from 73.0% to 83.4%. Correcting the first mistake restored 35.9% versus 36.5% of lost tokens. A disjoint SAMSum to PubMed follow-up reproduced greater opening damage, without lower residual error after repair. Separate parameter updates, an output-format control and the four-source archive test the limits of this interpretation.

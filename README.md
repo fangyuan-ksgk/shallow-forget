@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report12/Shallow-Forget-Depth.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+**[Report 13](report/report13/) · [Report 12](report/report12/) · [Report 11](report/report11/) · [Report 10](report/report10/) · [Report 9](report/report9/) · [Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report13/Shallow-Forget-Prefix.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Report 8 data and scripts](report/report8/METHODS.md)**
+
+## Report 13 · Can a correct prefix restore the rest of a forgotten answer?
+
+On 356 memorized summaries, supplying the first token restored the entire suffix in 3.3% of same-source and 3.1% of cross-source failures after 32 updates. At eight updates the rates were 3.4% and 7.6%. Free continuations on 64 saved checkpoints show better fixed-tail accuracy and lower rollout KL with correct prompts. The early advantage did not generalize consistently.
+
+[Report 13](report/report13/) · [Illustrated PDF](report/report13/Shallow-Forget-Prefix.pdf) · [Paired estimates](report/report13/contrasts.csv) · [Methods and replay](report/report13/METHODS.md)
 
 ## Report 12 · Does dissimilar training cause shallower forgetting?
 

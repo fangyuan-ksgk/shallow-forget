@@ -1,0 +1,6434 @@
+{
+ "class|all|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.80%",
+   "11.331",
+   "9.5704"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "44.80%",
+   "0.8863",
+   "0.79524"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "24.80%",
+   "0.90099",
+   "0.18307"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "29.60%",
+   "0.15191",
+   "0.022691"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.93085",
+   "0.93309"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-21.928",
+   "-25.436"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "22.40%",
+   "8.0821",
+   "3.3608"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "29.27%",
+   "1.7967",
+   "1.472"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "14.29%",
+   "1.8841e+13",
+   "1.4786e+16"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "6.1293e+13",
+   "1.1056e+21"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "13.56%",
+   "0.075527",
+   "0.13413"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "14.29%",
+   "1.8841e+13",
+   "1.4786e+16"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "22.40%",
+   "0.19487",
+   "0.052471"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 44.80% / low 0.00%",
+   "0.8881",
+   "0.81161"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "24.00%",
+   "0.0029091",
+   "0.00095322"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "24.00%",
+   "2.3209",
+   "1.7348"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "50.40%",
+   "0.41792",
+   "0.2459"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "36.00%",
+   "3.0518",
+   "0.59702"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "18.40%",
+   "1.4533",
+   "0.6192"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0",
+   "0.093714"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "0.82%",
+   "10.011",
+   "12.609"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.2192",
+   "0.019449"
+  ]
+ ],
+ "class|all|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.07%",
+   "11.018",
+   "9.7709"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "62.27%",
+   "0.91899",
+   "0.82823"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "22.43%",
+   "-1298.4",
+   "-4164.3"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "22.96%",
+   "0.51458",
+   "0.24045"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.5655",
+   "0.65612"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-18.347",
+   "-19.29"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "22.43%",
+   "8.5313",
+   "3.7537"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "37.93%",
+   "1.7931",
+   "1.4552"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "16.42%",
+   "9.0965e+13",
+   "4.2264e+19"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "3.9284e+14",
+   "3.6422e+20"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "12.61%",
+   "0.082804",
+   "0.089451"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "16.42%",
+   "9.0965e+13",
+   "4.2264e+19"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "19.00%",
+   "0.2346",
+   "0.054248"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 62.53% / low 0.00%",
+   "0.92287",
+   "0.84563"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "16.89%",
+   "0.0086589",
+   "0.0052447"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "38.26%",
+   "2.5877",
+   "1.7974"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "65.44%",
+   "0.47105",
+   "0.26493"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "26.65%",
+   "2.7866",
+   "0.86056"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "11.87%",
+   "1.8749",
+   "1.1886"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0.0026385",
+   "0.08104"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "1.35%",
+   "8.6068",
+   "11.694"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14864",
+   "0.0093111"
+  ]
+ ],
+ "class|all|shorter|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.99%",
+   "11.188",
+   "9.5055"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "56.77%",
+   "0.90427",
+   "0.81116"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.96%",
+   "1.8274",
+   "344.75"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "18.34%",
+   "0.20116",
+   "0.1007"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.68091",
+   "0.76491"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-17.913",
+   "-21.844"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "20.52%",
+   "8.3726",
+   "3.619"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "37.89%",
+   "1.7841",
+   "1.4447"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "14.29%",
+   "1.6151e+13",
+   "3.5194e+18"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "5.2538e+13",
+   "5.9799e+20"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "16.25%",
+   "0.072658",
+   "0.099552"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "14.29%",
+   "1.6151e+13",
+   "3.5194e+18"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "20.09%",
+   "0.24107",
+   "0.060551"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 58.08% / low 0.00%",
+   "0.90939",
+   "0.83049"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "18.34%",
+   "0.004639",
+   "0.0025709"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "33.62%",
+   "2.4894",
+   "1.7771"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "62.01%",
+   "0.45123",
+   "0.25213"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "34.50%",
+   "3.062",
+   "0.72781"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "13.10%",
+   "1.5223",
+   "0.89354"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0",
+   "0.082969"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "1.77%",
+   "9.1037",
+   "12.114"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.18311",
+   "0.016536"
+  ]
+ ],
+ "class|all|later|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.47%",
+   "11.567",
+   "9.6148"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "3.39%",
+   "0.83802",
+   "0.79519"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.95%",
+   "0.080681",
+   "0.08513"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "23.73%",
+   "0.13992",
+   "0.023432"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.88173",
+   "0.92507"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-26.729",
+   "-26.053"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "10.17%",
+   "5.9939",
+   "3.5983"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "10.53%",
+   "1.8421",
+   "1.4845"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "14.29%",
+   "1.8841e+13",
+   "4.018e+15"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "6.1293e+13",
+   "4.7203e+15"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "13.56%",
+   "0.075527",
+   "0.12174"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "14.29%",
+   "1.8841e+13",
+   "4.018e+15"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.25%",
+   "0.064837",
+   "0.042647"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 1.69% / low 0.00%",
+   "0.84292",
+   "0.812"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "15.25%",
+   "0.0015358",
+   "0.00093789"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "13.56%",
+   "1.9772",
+   "1.6947"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "0.00%",
+   "0.30027",
+   "0.25037"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "16.95%",
+   "1.6231",
+   "0.64628"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "15.25%",
+   "1.1651",
+   "0.64019"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0",
+   "0.079903"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "1.79%",
+   "10.714",
+   "12.95"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.20678",
+   "0.0097928"
+  ]
+ ],
+ "class|all|strict|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "13.60%",
+   "12.44",
+   "9.4965"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "12.80%",
+   "0.84601",
+   "0.79793"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.00%",
+   "0.22385",
+   "0.22821"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "24.00%",
+   "0.12446",
+   "0.024521"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.93106",
+   "0.93306"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-21.121",
+   "-25.547"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "14.40%",
+   "6.1753",
+   "3.4879"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "15.00%",
+   "1.71",
+   "1.4826"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "9.23%",
+   "2.2797e+17",
+   "2.5689e+15"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "2.4634e+14",
+   "1.1271e+21"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "8.51%",
+   "0.096499",
+   "0.13417"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "9.23%",
+   "2.2797e+17",
+   "2.5689e+15"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "17.60%",
+   "0.12339",
+   "0.057237"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.00% / low 4.00%",
+   "0.84471",
+   "0.8145"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "17.60%",
+   "0.0028069",
+   "0.00096004"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "11.20%",
+   "2.0405",
+   "1.7535"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "15.20%",
+   "0.32788",
+   "0.2519"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "18.40%",
+   "1.9386",
+   "0.67123"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "10.40%",
+   "1.0994",
+   "0.64279"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0.13158",
+   "0.084611"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "4.20%",
+   "10.594",
+   "12.564"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.1168",
+   "0.026276"
+  ]
+ ],
+ "class|all|legacy|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "9.11%",
+   "11.694",
+   "9.726"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "12.50%",
+   "0.86162",
+   "0.83075"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.67%",
+   "-22351",
+   "-2705.7"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "26.56%",
+   "0.59831",
+   "0.23182"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "0.68971",
+   "0.64877"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "-16.982",
+   "-19.468"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "12.76%",
+   "6.8749",
+   "3.8697"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "16.01%",
+   "1.7451",
+   "1.4631"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "10.80%",
+   "8.131e+16",
+   "4.338e+19"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "2.5577e+19",
+   "3.7238e+20"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "7.95%",
+   "0.08",
+   "0.090143"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "10.80%",
+   "8.131e+16",
+   "4.338e+19"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "11.72%",
+   "0.094662",
+   "0.063624"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.50% / low 3.39%",
+   "0.87097",
+   "0.84824"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "20.57%",
+   "0.013698",
+   "0.0048546"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "10.16%",
+   "2.0424",
+   "1.8283"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "14.84%",
+   "0.32893",
+   "0.274"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "20.83%",
+   "2.2151",
+   "0.89476"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "15.89%",
+   "2.4008",
+   "1.148"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "0.095506",
+   "0.074019"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "5.21%",
+   "9.9076",
+   "11.618"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.055035",
+   "0.013808"
+  ]
+ ],
+ "160M|all|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.00%",
+   "10.938",
+   "9.9682"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "46.95%",
+   "0.906",
+   "0.82678"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "21.89%",
+   "1.3337",
+   "1.1448"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "22.53%",
+   "0.20519",
+   "0.05939"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "30.04%",
+   "1.7811",
+   "1.5229"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "18.11%",
+   "0.17004",
+   "0.065606"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 46.95% / low 1.47%",
+   "0.89635",
+   "0.8295"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "24.42%",
+   "2.3679",
+   "0.83388"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.19719",
+   "0.0097684"
+  ]
+ ],
+ "160M|cnn|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.75%",
+   "12.706",
+   "10.457"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "42.64%",
+   "0.88372",
+   "0.81602"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "22.48%",
+   "1.0171",
+   "2.789"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "23.26%",
+   "0.232",
+   "0.08112"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "25.41%",
+   "1.6721",
+   "1.5293"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "20.93%",
+   "0.23538",
+   "0.088828"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 41.09% / low 4.65%",
+   "0.88143",
+   "0.82556"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "25.58%",
+   "2.1591",
+   "0.7622"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.19121",
+   "0.010026"
+  ]
+ ],
+ "160M|xsum|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.59%",
+   "11.49",
+   "10.68"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "47.98%",
+   "0.8931",
+   "0.81864"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.20%",
+   "1.4411",
+   "0.19267"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "21.21%",
+   "0.16965",
+   "0.043672"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "31.12%",
+   "1.7551",
+   "1.5105"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "21.21%",
+   "0.17563",
+   "0.048218"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 47.47% / low 0.51%",
+   "0.88081",
+   "0.82149"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "25.25%",
+   "2.2896",
+   "0.69584"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.26465",
+   "0.018406"
+  ]
+ ],
+ "160M|dialog|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "3.70%",
+   "5.669",
+   "6.4702"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "44.44%",
+   "0.96134",
+   "0.89737"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "24.07%",
+   "2.6133",
+   "2.3134"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "20.37%",
+   "0.094783",
+   "0.038494"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "22.22%",
+   "1.8519",
+   "1.5031"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "12.96%",
+   "0.011007",
+   "0.03598"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 46.30% / low 0.00%",
+   "0.95603",
+   "0.89138"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "20.37%",
+   "1.4611",
+   "0.77247"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.061728",
+   "0.002716"
+  ]
+ ],
+ "160M|arxiv|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "9.57%",
+   "10.376",
+   "9.808"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "52.13%",
+   "0.93197",
+   "0.81812"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "23.40%",
+   "0.80689",
+   "0.22273"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "25.53%",
+   "0.30669",
+   "0.074685"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "38.30%",
+   "1.9362",
+   "1.5514"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "10.64%",
+   "0.15996",
+   "0.087381"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 54.26% / low 0.00%",
+   "0.91529",
+   "0.81624"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "23.40%",
+   "3.34",
+   "1.2583"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14113",
+   "-0.0047281"
+  ]
+ ],
+ "160M|all|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.04%",
+   "8.6554",
+   "8.9694"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "52.03%",
+   "0.94",
+   "0.8601"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "19.27%",
+   "-8.0485e+07",
+   "14920"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "17.39%",
+   "0.36676",
+   "0.16049"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "33.52%",
+   "1.8185",
+   "1.4993"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.19%",
+   "0.15333",
+   "0.14232"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 52.12% / low 1.14%",
+   "0.93145",
+   "0.86031"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "15.76%",
+   "1.9813",
+   "1.0487"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.1168",
+   "0.0047738"
+  ]
+ ],
+ "160M|cnn|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.99%",
+   "11.123",
+   "10.216"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "59.88%",
+   "0.92478",
+   "0.8436"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.36%",
+   "-231.02",
+   "77139"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "17.76%",
+   "0.46589",
+   "0.21026"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "33.33%",
+   "1.75",
+   "1.4896"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.17%",
+   "0.29144",
+   "0.18906"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 57.49% / low 2.40%",
+   "0.92076",
+   "0.84999"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "15.57%",
+   "2.1477",
+   "1.1418"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14158",
+   "0.0067598"
+  ]
+ ],
+ "160M|xsum|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.74%",
+   "10.221",
+   "10.384"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "57.82%",
+   "0.91281",
+   "0.82584"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "17.43%",
+   "15.674",
+   "-15495"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "17.03%",
+   "0.31342",
+   "0.13646"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "36.20%",
+   "1.784",
+   "1.4989"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.66%",
+   "0.15618",
+   "0.075767"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 58.02% / low 1.39%",
+   "0.90162",
+   "0.82936"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "20.59%",
+   "2.4594",
+   "1.0641"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.18429",
+   "0.011239"
+  ]
+ ],
+ "160M|dialog|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.34%",
+   "4.6858",
+   "5.5894"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "32.74%",
+   "0.97052",
+   "0.92323"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.51%",
+   "-3.2131e+08",
+   "-25.883"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "15.78%",
+   "0.2128",
+   "0.11196"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "22.71%",
+   "1.8566",
+   "1.507"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "12.03%",
+   "-0.052047",
+   "0.035175"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 35.31% / low 0.59%",
+   "0.96544",
+   "0.91688"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "11.44%",
+   "1.0141",
+   "0.72081"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.071269",
+   "-0.00032435"
+  ]
+ ],
+ "160M|arxiv|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.09%",
+   "8.6273",
+   "9.7023"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "57.73%",
+   "0.95152",
+   "0.8475"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "18.79%",
+   "-1.5998",
+   "-1195.2"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "18.98%",
+   "0.47504",
+   "0.1836"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "41.68%",
+   "1.8806",
+   "1.5016"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "11.94%",
+   "0.21889",
+   "0.26858"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 57.73% / low 0.20%",
+   "0.93767",
+   "0.84491"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "15.46%",
+   "2.3053",
+   "1.2675"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.070972",
+   "0.001496"
+  ]
+ ],
+ "160M|all|shorter|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.40%",
+   "9.1366",
+   "9.1753"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "50.14%",
+   "0.93068",
+   "0.85162"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "17.55%",
+   "4.7259",
+   "-336.88"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "12.33%",
+   "0.21942",
+   "0.13785"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "31.13%",
+   "1.7595",
+   "1.4975"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "14.94%",
+   "0.16461",
+   "0.09538"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 50.23% / low 1.26%",
+   "0.92194",
+   "0.85358"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "18.72%",
+   "2.2019",
+   "1.0236"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14665",
+   "0.012037"
+  ]
+ ],
+ "160M|all|later|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.91%",
+   "11.21",
+   "9.6858"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "8.94%",
+   "0.86827",
+   "0.83853"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "14.63%",
+   "0.38473",
+   "1.6893"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "12.60%",
+   "0.11421",
+   "0.05399"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "13.92%",
+   "1.7257",
+   "1.5167"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "11.38%",
+   "0.15158",
+   "0.07135"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 8.13% / low 2.85%",
+   "0.8627",
+   "0.83906"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "14.63%",
+   "1.5147",
+   "0.83874"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.16531",
+   "-0.0071364"
+  ]
+ ],
+ "160M|all|strict|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.37%",
+   "11.446",
+   "9.9343"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "13.68%",
+   "0.85084",
+   "0.83046"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.84%",
+   "3.2059",
+   "1.02"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "14.53%",
+   "0.14924",
+   "0.06312"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "13.55%",
+   "1.6854",
+   "1.5327"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.42%",
+   "0.15629",
+   "0.066522"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 13.89% / low 4.84%",
+   "0.84707",
+   "0.83279"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "19.37%",
+   "2.078",
+   "0.8532"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.11074",
+   "0.015532"
+  ]
+ ],
+ "160M|all|legacy|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.20%",
+   "10.583",
+   "8.8358"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "7.96%",
+   "0.86882",
+   "0.86473"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "15.72%",
+   "2.9106e+05",
+   "-5.3075e+06"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "19.82%",
+   "0.44224",
+   "0.15469"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "12.29%",
+   "1.7346",
+   "1.509"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "14.36%",
+   "0.20668",
+   "0.13771"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 7.81% / low 6.93%",
+   "0.866",
+   "0.86464"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "18.31%",
+   "2.2916",
+   "1.0283"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.037044",
+   "0.007704"
+  ]
+ ],
+ "70M|all|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.41%",
+   "10.052",
+   "9.6538"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "44.27%",
+   "0.91835",
+   "0.84634"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.39%",
+   "0.28181",
+   "0.093504"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "24.08%",
+   "0.15567",
+   "0.049031"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "28.09%",
+   "1.7917",
+   "1.5057"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.12%",
+   "0.10463",
+   "0.038318"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 44.27% / low 2.52%",
+   "0.90885",
+   "0.84235"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "24.47%",
+   "2.378",
+   "0.7371"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.15094",
+   "0.0052902"
+  ]
+ ],
+ "70M|cnn|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.24%",
+   "10.273",
+   "9.6493"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "47.37%",
+   "0.91621",
+   "0.8359"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "21.05%",
+   "0.31565",
+   "0.068467"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "25.66%",
+   "0.18673",
+   "0.049465"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "31.54%",
+   "1.7919",
+   "1.4811"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "19.74%",
+   "0.14557",
+   "0.035703"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 46.05% / low 1.97%",
+   "0.91293",
+   "0.83734"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "28.29%",
+   "2.4917",
+   "0.71572"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.17895",
+   "0.0073684"
+  ]
+ ],
+ "70M|xsum|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.78%",
+   "11.013",
+   "10.296"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "39.13%",
+   "0.89917",
+   "0.83533"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "19.13%",
+   "0.22417",
+   "0.049438"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "26.09%",
+   "0.10571",
+   "0.035193"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "25.99%",
+   "1.7401",
+   "1.5027"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.22%",
+   "0.061063",
+   "0.0235"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 40.87% / low 3.91%",
+   "0.8845",
+   "0.82648"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "28.70%",
+   "2.5669",
+   "0.68099"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.17043",
+   "0.0057391"
+  ]
+ ],
+ "70M|dialog|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "17.39%",
+   "7.6679",
+   "5.8454"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "36.96%",
+   "0.96538",
+   "0.9203"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "15.22%",
+   "0.16325",
+   "0.33189"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "19.57%",
+   "0.11153",
+   "0.04965"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "23.91%",
+   "1.913",
+   "1.5815"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "8.70%",
+   "0.028023",
+   "0.061541"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 32.61% / low 0.00%",
+   "0.96107",
+   "0.91323"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "19.57%",
+   "1.3463",
+   "0.38942"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.16377",
+   "0.011111"
+  ]
+ ],
+ "70M|arxiv|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "3.45%",
+   "8.3894",
+   "9.9775"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "56.32%",
+   "0.9479",
+   "0.85459"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "25.29%",
+   "0.43775",
+   "0.1277"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "18.39%",
+   "0.25683",
+   "0.08453"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "29.89%",
+   "1.8621",
+   "1.5163"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.09%",
+   "0.18878",
+   "0.06978"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 56.32% / low 1.15%",
+   "0.93845",
+   "0.85558"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "9.20%",
+   "2.2256",
+   "1.1066"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.043678",
+   "-0.0026054"
+  ]
+ ],
+ "70M|all|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.33%",
+   "8.7318",
+   "8.6822"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "47.33%",
+   "0.94576",
+   "0.87634"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "21.92%",
+   "-3678",
+   "-65103"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "23.35%",
+   "0.35545",
+   "0.12016"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "31.91%",
+   "1.8347",
+   "1.5038"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.65%",
+   "0.16883",
+   "0.068287"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 48.62% / low 1.28%",
+   "0.93872",
+   "0.87261"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "17.03%",
+   "2.1394",
+   "0.90756"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.089174",
+   "0.0016453"
+  ]
+ ],
+ "70M|cnn|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.92%",
+   "10.978",
+   "10.038"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "53.35%",
+   "0.93965",
+   "0.85532"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "25.79%",
+   "-56.796",
+   "-60.333"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "28.74%",
+   "0.38237",
+   "0.11013"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "38.37%",
+   "1.831",
+   "1.4716"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.73%",
+   "0.13153",
+   "0.045417"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 53.74% / low 1.38%",
+   "0.93611",
+   "0.8566"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "20.08%",
+   "2.6432",
+   "1.017"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.12992",
+   "0.0034996"
+  ]
+ ],
+ "70M|xsum|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.65%",
+   "10.874",
+   "10.266"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "40.52%",
+   "0.90538",
+   "0.83734"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "23.19%",
+   "-15.209",
+   "0.86677"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "24.80%",
+   "0.2661",
+   "0.077007"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "30.49%",
+   "1.7805",
+   "1.5012"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.73%",
+   "0.090518",
+   "0.028369"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 43.95% / low 2.62%",
+   "0.89203",
+   "0.82967"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "29.03%",
+   "2.7955",
+   "0.7895"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14274",
+   "0.0040591"
+  ]
+ ],
+ "70M|dialog|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.69%",
+   "4.5945",
+   "5.0903"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "34.12%",
+   "0.97793",
+   "0.94193"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "15.69%",
+   "-14329",
+   "-78.136"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "21.57%",
+   "0.32774",
+   "0.109"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "21.26%",
+   "1.8898",
+   "1.5323"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.73%",
+   "0.1772",
+   "0.087347"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 36.47% / low 0.78%",
+   "0.97376",
+   "0.93533"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "10.39%",
+   "0.7248",
+   "0.48826"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.051634",
+   "-0.0010109"
+  ]
+ ],
+ "70M|arxiv|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.08%",
+   "8.549",
+   "9.3809"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "61.13%",
+   "0.95888",
+   "0.86962"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "23.05%",
+   "-209.17",
+   "-2.5748e+05"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "18.36%",
+   "0.4429",
+   "0.18303"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "37.50%",
+   "1.8359",
+   "1.5098"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.43%",
+   "0.27337",
+   "0.11066"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 60.16% / low 0.39%",
+   "0.95163",
+   "0.86761"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "8.98%",
+   "2.4132",
+   "1.331"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.034245",
+   "0.00011285"
+  ]
+ ],
+ "70M|all|shorter|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "5.56%",
+   "9.4724",
+   "9.2522"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "44.77%",
+   "0.9331",
+   "0.86309"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.04%",
+   "0.50405",
+   "-45.506"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "16.30%",
+   "0.18752",
+   "0.10216"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "28.25%",
+   "1.7618",
+   "1.5065"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.40%",
+   "0.15573",
+   "0.058001"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 45.45% / low 1.44%",
+   "0.92538",
+   "0.85996"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "20.04%",
+   "2.4203",
+   "0.89913"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.1224",
+   "0.0057995"
+  ]
+ ],
+ "70M|all|later|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.46%",
+   "10.197",
+   "9.3166"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "14.71%",
+   "0.88505",
+   "0.8522"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "12.50%",
+   "0.14804",
+   "0.11122"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "15.81%",
+   "0.097252",
+   "0.051722"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "8.27%",
+   "1.7368",
+   "1.5037"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "9.56%",
+   "0.072389",
+   "0.0403"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.13% / low 4.41%",
+   "0.8749",
+   "0.84884"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "11.40%",
+   "1.4479",
+   "0.77212"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.13824",
+   "-0.0048529"
+  ]
+ ],
+ "70M|all|strict|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.16%",
+   "10.686",
+   "9.6115"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "12.43%",
+   "0.86774",
+   "0.84971"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.31%",
+   "0.40277",
+   "0.08544"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "14.56%",
+   "0.11618",
+   "0.051665"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "12.62%",
+   "1.6822",
+   "1.5168"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "17.28%",
+   "0.13482",
+   "0.036305"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.82% / low 5.24%",
+   "0.8616",
+   "0.8455"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "13.01%",
+   "1.6477",
+   "0.78579"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.079482",
+   "0.010054"
+  ]
+ ],
+ "70M|all|legacy|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.01%",
+   "10.35",
+   "8.5867"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "8.94%",
+   "0.88468",
+   "0.87999"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "12.60%",
+   "-9.6769e+05",
+   "-286.34"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "18.21%",
+   "0.32185",
+   "0.12143"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "12.21%",
+   "1.7099",
+   "1.5171"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.67%",
+   "0.16525",
+   "0.067753"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 9.62% / low 7.47%",
+   "0.87951",
+   "0.87612"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "16.99%",
+   "2.042",
+   "0.91241"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.030306",
+   "0.0040647"
+  ]
+ ],
+ "160M + A|all|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.51%",
+   "10.563",
+   "9.7193"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "34.80%",
+   "0.85067",
+   "0.76815"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "17.98%",
+   "2.6653e+05",
+   "9.5449e+08"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "22.10%",
+   "0.12956",
+   "0.03074"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "24.89%",
+   "1.7188",
+   "1.505"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.82%",
+   "0.11996",
+   "0.0498"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 33.57% / low 1.45%",
+   "0.83198",
+   "0.7686"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "28.23%",
+   "2.9429",
+   "0.78354"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.17149",
+   "0.0027617"
+  ]
+ ],
+ "160M + A|cnn|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.80%",
+   "13.049",
+   "11.236"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "35.75%",
+   "0.82524",
+   "0.74475"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "15.79%",
+   "2.8821",
+   "0.70112"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "21.49%",
+   "0.13033",
+   "0.049698"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "27.15%",
+   "1.6991",
+   "1.4798"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.79%",
+   "0.094914",
+   "0.034378"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 32.68% / low 1.32%",
+   "0.81416",
+   "0.76003"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "29.61%",
+   "2.9054",
+   "0.72242"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.1943",
+   "0.0055166"
+  ]
+ ],
+ "160M + A|xsum|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.55%",
+   "10.738",
+   "10.539"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "48.48%",
+   "0.86411",
+   "0.78034"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.35%",
+   "0.26331",
+   "5.5948"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "23.38%",
+   "0.10545",
+   "0.021435"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "29.45%",
+   "1.7143",
+   "1.5071"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "19.48%",
+   "0.16106",
+   "0.052071"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 46.75% / low 2.16%",
+   "0.84885",
+   "0.78461"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "32.47%",
+   "2.9604",
+   "0.73939"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.21631",
+   "0.0057816"
+  ]
+ ],
+ "160M + A|dialog|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.90%",
+   "7.1341",
+   "5.9389"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "16.79%",
+   "0.85909",
+   "0.80416"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "14.81%",
+   "1.1819e+06",
+   "4.2327e+09"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "17.78%",
+   "0.056522",
+   "0.015793"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "10.83%",
+   "1.67",
+   "1.5134"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.31%",
+   "0.11787",
+   "0.073583"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 17.53% / low 1.73%",
+   "0.84224",
+   "0.79345"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "18.27%",
+   "2.3222",
+   "0.86749"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.14206",
+   "0.0010645"
+  ]
+ ],
+ "160M + A|arxiv|strict|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.98%",
+   "10.93",
+   "10.692"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "35.94%",
+   "0.85483",
+   "0.74795"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.51%",
+   "10.69",
+   "1.3417"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "25.16%",
+   "0.21489",
+   "0.03435"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "30.21%",
+   "1.783",
+   "1.52"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.49%",
+   "0.10575",
+   "0.042088"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 35.31% / low 0.63%",
+   "0.8239",
+   "0.73994"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "31.29%",
+   "3.4935",
+   "0.8137"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.13094",
+   "-0.0013907"
+  ]
+ ],
+ "160M + A|all|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.69%",
+   "10.499",
+   "9.6572"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "34.81%",
+   "0.853",
+   "0.77136"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "18.01%",
+   "3.8578e+05",
+   "8.6232e+08"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "22.28%",
+   "0.15415",
+   "0.039478"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "25.18%",
+   "1.7211",
+   "1.5021"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.90%",
+   "0.10786",
+   "0.043618"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 33.10% / low 1.46%",
+   "0.8342",
+   "0.77158"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "27.97%",
+   "3.0051",
+   "0.83485"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.16358",
+   "0.0020367"
+  ]
+ ],
+ "160M + A|cnn|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.71%",
+   "13.143",
+   "11.209"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "35.29%",
+   "0.82549",
+   "0.74561"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "15.82%",
+   "15.425",
+   "0.72595"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "21.70%",
+   "0.16698",
+   "0.053298"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "27.77%",
+   "1.7035",
+   "1.4838"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "15.62%",
+   "0.092354",
+   "0.032683"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 31.64% / low 1.42%",
+   "0.81448",
+   "0.76143"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "30.02%",
+   "2.898",
+   "0.7263"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.18918",
+   "0.0047329"
+  ]
+ ],
+ "160M + A|xsum|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "4.85%",
+   "10.786",
+   "10.564"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "49.90%",
+   "0.86625",
+   "0.78061"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "19.80%",
+   "0.20946",
+   "5.1588"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "24.44%",
+   "0.12459",
+   "0.023952"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "30.12%",
+   "1.7131",
+   "1.5024"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "18.59%",
+   "0.15664",
+   "0.052534"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 47.68% / low 2.02%",
+   "0.8507",
+   "0.78505"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "32.93%",
+   "3.0323",
+   "0.73537"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.21199",
+   "0.0053064"
+  ]
+ ],
+ "160M + A|dialog|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.29%",
+   "6.9952",
+   "6.0927"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "17.61%",
+   "0.86473",
+   "0.81153"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "16.19%",
+   "1.5525e+06",
+   "3.4702e+09"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "17.61%",
+   "0.098349",
+   "0.042678"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "11.55%",
+   "1.6784",
+   "1.5041"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.36%",
+   "0.076899",
+   "0.046991"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 17.41% / low 1.82%",
+   "0.84733",
+   "0.80004"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "17.61%",
+   "2.5269",
+   "1.0428"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.12416",
+   "-8.9969e-05"
+  ]
+ ],
+ "160M + A|arxiv|failed|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.92%",
+   "11.062",
+   "10.738"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "36.36%",
+   "0.85538",
+   "0.74817"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "20.16%",
+   "10.022",
+   "17.257"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "25.30%",
+   "0.22504",
+   "0.038078"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "31.08%",
+   "1.7869",
+   "1.5176"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.01%",
+   "0.10546",
+   "0.042255"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 35.57% / low 0.59%",
+   "0.82445",
+   "0.7405"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "31.23%",
+   "3.5497",
+   "0.83487"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.12978",
+   "-0.0017128"
+  ]
+ ],
+ "160M + A|all|shorter|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "6.52%",
+   "10.522",
+   "9.7127"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "35.05%",
+   "0.85216",
+   "0.76937"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "17.82%",
+   "3.9409e+05",
+   "9.0894e+08"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "21.47%",
+   "0.13222",
+   "0.034917"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "25.24%",
+   "1.7201",
+   "1.5041"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "16.33%",
+   "0.11701",
+   "0.047918"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 33.40% / low 1.43%",
+   "0.83287",
+   "0.76972"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "28.15%",
+   "3.0065",
+   "0.81079"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.16999",
+   "0.0029881"
+  ]
+ ],
+ "160M + A|all|later|err": [
+  [
+   "MUST — Idea 1, B surprise",
+   "7.79%",
+   "10.676",
+   "9.1329"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "9.51%",
+   "0.81679",
+   "0.77696"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "11.12%",
+   "261.46",
+   "1.6295e+09"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "13.97%",
+   "0.070848",
+   "0.026226"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "9.71%",
+   "1.6745",
+   "1.5186"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "10.93%",
+   "0.084145",
+   "0.051605"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 8.56% / low 2.47%",
+   "0.80377",
+   "0.77497"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "16.06%",
+   "1.9456",
+   "0.82871"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.12345",
+   "-0.01398"
+  ]
+ ],
+ "160M + A|all|strict|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.85%",
+   "11.475",
+   "9.6584"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "13.64%",
+   "0.79648",
+   "0.77176"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "12.47%",
+   "43.998",
+   "9.5451e+08"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "13.92%",
+   "0.09209",
+   "0.033238"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "11.71%",
+   "1.6137",
+   "1.5148"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.03%",
+   "0.097864",
+   "0.051273"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.64% / low 4.06%",
+   "0.78899",
+   "0.77146"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "17.54%",
+   "2.0694",
+   "0.84178"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.11062",
+   "0.0068201"
+  ]
+ ],
+ "160M + A|all|legacy|peak": [
+  [
+   "MUST — Idea 1, B surprise",
+   "8.45%",
+   "11.342",
+   "9.6032"
+  ],
+  [
+   "MUST — Idea 2, Prefix similarity",
+   "13.43%",
+   "0.79885",
+   "0.77488"
+  ],
+  [
+   "MUST — Idea 3A, One-step perplexity rise · one-step forecast",
+   "12.16%",
+   "42261",
+   "8.3708e+08"
+  ],
+  [
+   "MUST — Idea 3B, Prompt sensitivity · A-only",
+   "14.65%",
+   "0.12142",
+   "0.040604"
+  ],
+  [
+   "MUST — Idea 4, Local dependency",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5A, First failure timing",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 5B, Altered-cue NLL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 6, Falling perplexity · A-only",
+   "12.43%",
+   "1.6213",
+   "1.5108"
+  ],
+  [
+   "MUST — Idea 7, Local perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 8, Post-B local perturbation",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 9, Skip perturbation · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 10, Local minus skip · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 11, One-step entropy rise · one-step forecast",
+   "13.13%",
+   "0.074437",
+   "0.045297"
+  ],
+  [
+   "MUST — Idea 12, Representation crowding · A-only",
+   "High 12.35% / low 3.91%",
+   "0.79194",
+   "0.77467"
+  ],
+  [
+   "MUST — Idea 13, Weight perturbation KL · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 14, Geometric branching",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 15, Feed-forward overlap",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 16, In-context KL",
+   "17.87%",
+   "2.1613",
+   "0.88237"
+  ],
+  [
+   "MUST — Idea 17, Single-head dependence · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 18, Key versus query dependence",
+   "N/A",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 19, Alternative tokenization · A-only",
+   "Pending",
+   "Pending",
+   "Pending"
+  ],
+  [
+   "MUST — Idea 20, Independent repair gain",
+   "N/A",
+   "0.099023",
+   "0.00030816"
+  ]
+ ]
+}

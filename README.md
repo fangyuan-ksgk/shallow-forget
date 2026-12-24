@@ -2,7 +2,40 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report6/results.csv) · [Latest PDF](report/report7/Shallow-Forget-KL-Top3.pdf) · [All 22 ideas PDF](report/report6/Shallow-Forget-22-Ideas.pdf) · [Excel](report/report6/Shallow-Forget-22-Ideas.xlsx) · [Data and scripts](report/report6/)**
+**[Report 8](report/report8/) · [Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report8/results.csv) · [Latest PDF](report/report8/Shallow-Forget-First-Lost.pdf) · [Original KL table](report/report6/results.csv) · [Excel](report/report8/Shallow-Forget-First-Lost.xlsx) · [Data and scripts](report/report8/METHODS.md)**
+
+## Report 8 · First lost token, all 22 ideas
+
+A lost key is the first greedy mismatch after B on a previously exact A answer. The KL peak is a separate diagnostic. In 125 lost CNN/DailyMail observations these positions coincide 47 times. Repairing the first error beats peak repair by 11.54 percentage points on the same 14 unsupervised tokens, while restoring 10 whole answers versus 11 for peak repair.
+
+[All 22 rows](report/report8/results.csv) · [Same 125 with KL labels](report/report8/matched_peak.csv) · [Pre-B confidence and first errors](report/report8/confidence.png) · [Prefix matching on DialogSum](report/report8/branching.png) · [Code and checks](report/report8/METHODS.md)
+
+Six class-incremental runs include 384 A observations. Of 128 originally exact, 125 failed after B. Top-1 is conditional on eligibility. N/A marks a diagnostic. [Denominators and position controls](report/report8/coverage.csv).
+
+| Idea and metric | 1. Predictability (Top-1) | 2. Key-token mean | 3. Non-key-token mean |
+| --- | ---: | ---: | ---: |
+| MUST — Idea 1, B surprise | 8.80% | 11.331 | 9.5704 |
+| MUST — Idea 2, Prefix similarity | 44.80% | 0.8863 | 0.79524 |
+| MUST — Idea 3A, One-step perplexity rise · one-step forecast | 24.80% | 0.90099 | 0.18307 |
+| MUST — Idea 3B, Prompt sensitivity · A-only | 29.60% | 0.15191 | 0.022691 |
+| MUST — Idea 4, Local dependency | N/A | 0.93085 | 0.93309 |
+| MUST — Idea 5A, First failure timing | N/A | -21.928 | -25.436 |
+| MUST — Idea 5B, Altered-cue NLL · A-only | 22.40% | 8.0821 | 3.3608 |
+| MUST — Idea 6, Falling perplexity · A-only | 29.27% | 1.7967 | 1.472 |
+| MUST — Idea 7, Local perturbation · A-only | 14.29% | 1.8841e+13 | 1.4786e+16 |
+| MUST — Idea 8, Post-B local perturbation | N/A | 6.1293e+13 | 1.1056e+21 |
+| MUST — Idea 9, Skip perturbation · A-only | 13.56% | 0.075527 | 0.13413 |
+| MUST — Idea 10, Local minus skip · A-only | 14.29% | 1.8841e+13 | 1.4786e+16 |
+| MUST — Idea 11, One-step entropy rise · one-step forecast | 22.40% | 0.19487 | 0.052471 |
+| MUST — Idea 12, Representation crowding · A-only | High 44.80% / low 0.00% | 0.8881 | 0.81161 |
+| MUST — Idea 13, Weight perturbation KL · A-only | 24.00% | 0.0029091 | 0.00095322 |
+| MUST — Idea 14, Geometric branching | 24.00% | 2.3209 | 1.7348 |
+| MUST — Idea 15, Feed-forward overlap | 50.40% | 0.41792 | 0.2459 |
+| MUST — Idea 16, In-context KL | 36.00% | 3.0518 | 0.59702 |
+| MUST — Idea 17, Single-head dependence · A-only | 18.40% | 1.4533 | 0.6192 |
+| MUST — Idea 18, Key versus query dependence | N/A | 0 | 0.093714 |
+| MUST — Idea 19, Alternative tokenization · A-only | 0.82% | 10.011 | 12.609 |
+| MUST — Idea 20, Independent repair gain | N/A | 0.2192 | 0.019449 |
 
 ## Report 7 · Share of KL at the three largest positions
 
@@ -12,34 +45,7 @@ The top three positions account for 66.69% of KL on average across 384 CNN/Daily
 
 ## Report 6 · All 22 results in requested order
 
-CNN/DailyMail class-incremental learning, Pythia-160M, six runs and 384 old article observations. The largest full-vocabulary KL at the same correct prefix defines the key. Top-1 is computed on eligible keys. The five retrospective measures have both means and no prediction score.
-
-| Idea and metric | 1. Predictability (Top-1) | 2. Key-token mean | 3. Non-key-token mean |
-| --- | ---: | ---: | ---: |
-| MUST — Idea 1, B surprise | 9.11% | 11.694 | 9.726 |
-| MUST — Idea 2, Prefix similarity | 12.50% | 0.86162 | 0.83075 |
-| MUST — Idea 3A, One-step perplexity rise · one-step forecast | 16.67% | -22351 | -2705.7 |
-| MUST — Idea 3B, Prompt sensitivity · A-only | 26.56% | 0.59831 | 0.23182 |
-| MUST — Idea 4, Local dependency | N/A | 0.68971 | 0.64877 |
-| MUST — Idea 5A, First failure timing | N/A | -16.982 | -19.468 |
-| MUST — Idea 5B, Altered-cue NLL · A-only | 12.76% | 6.8749 | 3.8697 |
-| MUST — Idea 6, Falling perplexity · A-only | 16.01% | 1.7451 | 1.4631 |
-| MUST — Idea 7, Local perturbation · A-only | 10.80% | 8.131e+16 | 4.338e+19 |
-| MUST — Idea 8, Post-B local perturbation | N/A | 2.5577e+19 | 3.7238e+20 |
-| MUST — Idea 9, Skip perturbation · A-only | 7.95% | 0.08 | 0.090143 |
-| MUST — Idea 10, Local minus skip · A-only | 10.80% | 8.131e+16 | 4.338e+19 |
-| MUST — Idea 11, One-step entropy rise · one-step forecast | 11.72% | 0.094662 | 0.063624 |
-| MUST — Idea 12, Representation crowding · A-only | High 12.50% / low 3.39% | 0.87097 | 0.84824 |
-| MUST — Idea 13, Weight perturbation KL · A-only | 20.57% | 0.013698 | 0.0048546 |
-| MUST — Idea 14, Geometric branching | 10.16% | 2.0424 | 1.8283 |
-| MUST — Idea 15, Feed-forward overlap | 14.84% | 0.32893 | 0.274 |
-| MUST — Idea 16, In-context KL | 20.83% | 2.2151 | 0.89476 |
-| MUST — Idea 17, Single-head dependence · A-only | 15.89% | 2.4008 | 1.148 |
-| MUST — Idea 18, Key versus query dependence | N/A | 0.095506 | 0.074019 |
-| MUST — Idea 19, Alternative tokenization · A-only | 5.21% | 9.9076 | 11.618 |
-| MUST — Idea 20, Independent repair gain | N/A | 0.055035 | 0.013808 |
-
-[Eligibility and denominators](report/report6/coverage.csv) · [Peaks outside position 1](report/report6/later.csv) · [Separate four-source replication with 8 measured and 14 pending rows](report/report6/transfer.csv)
+The historical [22-row KL table](report/report6/) remains available in its original order.
 
 ## Start a review
 

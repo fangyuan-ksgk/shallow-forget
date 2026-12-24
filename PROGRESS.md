@@ -1,5 +1,13 @@
 # Shallow Forget · Current review brief
 
+## Report 8 · First lost token, all 22 ideas
+
+A lost key is the first greedy mismatch after B on a previously exact A answer. The KL peak is a separate diagnostic. In 125 lost CNN/DailyMail observations these positions coincide 47 times. Repairing the first error beats peak repair by 11.54 percentage points on the same 14 unsupervised tokens, while restoring 10 whole answers versus 11 for peak repair.
+
+[All 22 rows](report/report8/results.csv) · [Same 125 with KL labels](report/report8/matched_peak.csv) · [Pre-B confidence and first errors](report/report8/confidence.png) · [Prefix matching on DialogSum](report/report8/branching.png) · [Code and checks](report/report8/METHODS.md)
+
+For first versus later mistakes, low pre-B confidence in the correct opening token ranks well within source and seed (AUC 0.682, changing to 0.651 with a new B batch). The DialogSum prefix branching statistic peaks at slot 5. On the 76 old items where changing B flips the slot-5 KL label, the joint scorer selects the correct B only 38 times. A new test should randomize the length of the shared prefix while holding content and budget fixed.
+
 ## Report 7 · Share of KL at the three largest positions
 
 [Figures and definitions](report/report7/) · [PDF with the full idea table](report/report7/Shallow-Forget-KL-Top3.pdf) · [All ranks](report/report7/ranks.csv)

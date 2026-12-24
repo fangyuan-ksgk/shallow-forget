@@ -1,0 +1,23 @@
+Idea and metric,1. Predictability (Top-1),2. Key-token mean,3. Non-key-token mean
+"MUST — Idea 1, B surprise",8.00%,10.938,9.9682
+"MUST — Idea 2, Prefix similarity",46.95%,0.906,0.82678
+"MUST — Idea 3A, One-step perplexity rise · one-step forecast",21.89%,1.3337,1.1448
+"MUST — Idea 3B, Prompt sensitivity · A-only",22.53%,0.20519,0.05939
+"MUST — Idea 4, Local dependency",N/A,Pending,Pending
+"MUST — Idea 5A, First failure timing",N/A,Pending,Pending
+"MUST — Idea 5B, Altered-cue NLL · A-only",Pending,Pending,Pending
+"MUST — Idea 6, Falling perplexity · A-only",30.04%,1.7811,1.5229
+"MUST — Idea 7, Local perturbation · A-only",Pending,Pending,Pending
+"MUST — Idea 8, Post-B local perturbation",N/A,Pending,Pending
+"MUST — Idea 9, Skip perturbation · A-only",Pending,Pending,Pending
+"MUST — Idea 10, Local minus skip · A-only",Pending,Pending,Pending
+"MUST — Idea 11, One-step entropy rise · one-step forecast",18.11%,0.17004,0.065606
+"MUST — Idea 12, Representation crowding · A-only",High 46.95% / low 1.47%,0.89635,0.8295
+"MUST — Idea 13, Weight perturbation KL · A-only",Pending,Pending,Pending
+"MUST — Idea 14, Geometric branching",Pending,Pending,Pending
+"MUST — Idea 15, Feed-forward overlap",Pending,Pending,Pending
+"MUST — Idea 16, In-context KL",24.42%,2.3679,0.83388
+"MUST — Idea 17, Single-head dependence · A-only",Pending,Pending,Pending
+"MUST — Idea 18, Key versus query dependence",N/A,Pending,Pending
+"MUST — Idea 19, Alternative tokenization · A-only",Pending,Pending,Pending
+"MUST — Idea 20, Independent repair gain",N/A,0.19719,0.0097684

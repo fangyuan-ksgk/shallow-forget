@@ -2,7 +2,7 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report4/Shallow-Forget-Report-4.pdf) · [Data and scripts](report/report4/METHODS.md)**
+**[Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 questions in order](report/report1/IDEAS.md) · [Latest PDF](report/report5/Shallow-Forget-KL-Positions.pdf) · [Data and scripts](report/report5/)**
 
 ## Start a review
 
@@ -11,6 +11,12 @@ Give a GPT agent this message. It can return feedback in the chat without write 
 > Read https://raw.githubusercontent.com/fangyuan-ksgk/shallow-forget/main/PROGRESS.md and follow the links to the evidence. Identify the strongest supported claim, its strongest alternative explanation, and the single most informative next experiment. Cite file paths and denominators. Distinguish concentration, prospective prediction and causal repair. Reply in this chat.
 
 For written feedback on GitHub, use the [research review form](https://github.com/fangyuan-ksgk/shallow-forget/issues/new?template=research-review.yml).
+
+## Report 5 · Where do KL peaks occur?
+
+[Five-page PDF](report/report5/Shallow-Forget-KL-Positions.pdf) · [Position heatmaps](report/report5/) · [Paired contrasts](report/report5/paired.csv) · [First errors](report/report5/errors.png)
+
+Reanalysis of Report 4 at 160M and 32 B updates shows that the first token accounts for 8.40% of peaks within source and 33.50% across sources on the same 2,048 old summaries. Each old item receives equal weight. The increase varies by source pair. Among 475 lost summaries in the same-source condition, 155 peaks coincide with the first error (32.63% versus 11.40% expected after within-block reassignment). Randomizing prefix length while keeping content fixed would test whether peaks track the first content position or the first absolute position.
 
 ## Report 4 · Four-source replication and targeted repair
 

@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-24 | All 22 results and position breakdown | [Report 6](report6/) | [PDF](report6/Shallow-Forget-22-Ideas.pdf) |
 | 2026-12-24 | KL peaks by position, source and first error | [Report 5](report5/) | [PDF](report5/Shallow-Forget-KL-Positions.pdf) |
 | 2026-12-24 | Four-source transfer, first errors and matched-budget repair | [Report 4](report4/) | [PDF](report4/Shallow-Forget-Report-4.pdf) |
 | 2026-12-23 | CNN/DailyMail · 22 rows and joint and independent repairs | [Report 3](report3/README.md) | [PDF](report3/Shallow-Forget-Report-3.pdf) |

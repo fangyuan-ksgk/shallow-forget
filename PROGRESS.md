@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 6 · All 22 rows and a position check
+
+[Full results](report/report6/) · [PDF](report/report6/Shallow-Forget-22-Ideas.pdf) · [Workbook](report/report6/Shallow-Forget-22-Ideas.xlsx)
+
+All 22 CNN/DailyMail class-incremental rows were verified against 6,144 token records. When the true peak was outside position 1, prefix similarity hit 6/330 and prompt sensitivity hit 80/330. The original predictions were held fixed. The separate four-source replication includes eight measured ideas. Fourteen remain pending there.
+
 ## Report 5 · Where do KL peaks occur?
 
 [Five-page PDF](report/report5/Shallow-Forget-KL-Positions.pdf) · [Position heatmaps](report/report5/) · [Paired contrasts](report/report5/paired.csv) · [First errors](report/report5/errors.png)

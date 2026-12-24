@@ -157,8 +157,18 @@ head(
 title(149, "三来源主实验  /  Pythia-160M，8 个种子，72 个 B 分支")
 acc = data("accuracy")
 grid_table = acc.query("study=='grid' and group=='learned'").set_index(["arm", "method"])
-xs = [50, 438, 597, 786, 969]
-row(193, xs, ["干预方法", "同来源 A", "同来源 B", "跨来源 A", "跨来源 B"], True)
+# A/B are evaluation sets. The two training settings each span both sets.
+box(36, 164, 278, 58, ink)
+txt(50, 198, "干预方法", 13, white, True)
+for left, color, label in [
+    (314, teal, "Same-domain   /   A 与 B 同来源"),
+    (654, navy, "Cross-domain   /   A 与 B 跨来源"),
+]:
+    box(left, 164, 340, 30, color)
+    txt(left + 170, 184, label, 13, white, True, "c")
+    box(left, 194, 340, 28, pale)
+    for offset, metric in [(85, "A acc · 旧摘要"), (255, "B acc · 新摘要")]:
+        txt(left + offset, 213, metric, 12, color, True, "c")
 for i, (key, name) in enumerate(
     [
         ("none", "修复前，完全自由生成"),
@@ -170,24 +180,26 @@ for i, (key, name) in enumerate(
         ("dense", "用完整 A 更新一次参数"),
     ]
 ):
-    row(
-        235 + i * 41,
-        xs,
-        [name]
-        + [f"{grid_table.loc[(a,key),'acc_'+m]:.2%}" for a in ["own", "cross"] for m in ["A", "B"]],
-        i=i,
-    )
+    y = 246 + i * 38
+    if i % 2:
+        box(36, y - 23, 958, 35, pale)
+    txt(50, y, name, 13, ink, True)
+    for left, arm in [(314, "own"), (654, "cross")]:
+        for offset, split in [(85, "A"), (255, "B")]:
+            value = grid_table.loc[(arm, key), "acc_" + split]
+            txt(left + offset, y, f"{value:.2%}", 13, ink, False, "c")
+rule(654, 194, 654, 486)
 txt(
     39,
     523,
-    "A 只统计学 B 前全对的 356 条。同一条 A 有两个跨来源 B，因此跨来源计 712 次。B 按全部训练摘要计，同来源 1,536 次，跨来源 3,072 次。",
+    "按数据集来源区分训练设置。同来源如 SAMSum → SAMSum，跨来源如 SAMSum → PubMed。两种设置下 A 和 B 的样本都不重叠。",
     12,
     grey,
 )
 txt(
     39,
     557,
-    "只在 A 解码时给提示，B 的权重和输入都没变。参数更新后，两组都不再给提示。随机位置排除首错。三种更新从同一组 B 权重分别开始。",
+    "同来源设置下，A 和 B 分别评估 356 和 1,536 次。跨来源设置下分别评估 712 和 3,072 次。解码提示只给 A，参数更新后均不给提示。",
     12,
     grey,
 )
@@ -214,7 +226,7 @@ title(149, "方案一  /  一旦答错就立刻纠正，最多可纠正 k 次")
 bud = data("budget").query("study=='grid' and group=='learned'").set_index(["arm", "k"])
 xs = [49, 308, 434, 572, 708, 831, 967]
 row(190, xs, ["A 整段正确率", "0 次", "1 次", "2 次", "4 次", "8 次", "14 次"], True)
-for i, (arm, name) in enumerate([("own", "同来源 B"), ("cross", "跨来源 B")]):
+for i, (arm, name) in enumerate([("own", "同来源设置"), ("cross", "跨来源设置")]):
     row(230 + 39 * i, xs, [name] + [pc(bud.loc[(arm, k), "acc"]) for k in [0, 1, 2, 4, 8, 14]], i=i)
 txt(
     38,
@@ -318,8 +330,8 @@ head(
     f"三组新数据交叉训练。每条旧答案在同一模型起点上分别学习同来源和两个跨来源的 B。共 {int(z.n.iloc[0])} 条原本全对的旧答案，主结果为 32 步。",
 )
 title(150, "01    首次答错时只补回一个正确 token，继续自由生成")
-legend(650, 150, teal, "同来源 B")
-legend(830, 150, rust, "跨来源 B")
+legend(650, 150, teal, "同来源设置")
+legend(830, 150, rust, "跨来源设置")
 txt(975, 190, "跨来源减同来源，百分点", 11.5, grey, False, "r")
 blocks(
     z,

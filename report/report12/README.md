@@ -4,17 +4,30 @@
 
 ## 修复前后的 A 和 B 准确率
 
-A 是训练 B 之前已能完全写对的旧摘要，B 是新学的摘要。各有 16 个目标 token，全对才得 1 分。三来源训练 B 32 步后，A 按 356 个同来源、712 个跨来源案例统计，B 按 1,536 和 3,072 个案例统计。提示只给 A。参数修复后 A、B 都不给提示。
+**Same-domain 和 Cross-domain 表示训练设置。** 本实验用数据集来源区分两种设置。先学 A，再学 B。两批样本不重叠。
 
-| 方法 | 同来源 A | 同来源 B | 跨来源 A | 跨来源 B |
-|---|---:|---:|---:|---:|
-| 修复前 | 6.18% | 2.28% | 3.37% | 2.21% |
-| 固定给第 1 位 | 9.27% | 2.28% | 6.32% | 2.21% |
-| 只纠正首次错误 | 17.70% | 2.28% | 15.31% | 2.21% |
-| 错一次纠正一次，直到结束 | 100% | 2.28% | 100% | 2.21% |
-| 首错位置更新一次参数 | 14.04% | 2.28% | 11.66% | 2.21% |
-| 随机位置更新一次参数 | 7.58% | 2.02% | 5.34% | 2.21% |
-| 用完整 A 更新一次参数 | 16.29% | 2.28% | 16.85% | 2.18% |
+- **Same-domain** 表示 A 和 B 来自同一数据集，例如 SAMSum → SAMSum。
+- **Cross-domain** 表示 A 和 B 来自不同数据集，例如 SAMSum → PubMed。
+
+**A acc** 衡量旧摘要的保留效果，**B acc** 衡量新摘要的学习效果。训练 B 32 步后，分别测试 A 和 B。每条摘要的 16 个 token 全对才计 1 分。
+
+<table>
+<thead>
+<tr><th rowspan="2">干预方法</th><th colspan="2">Same-domain<br>A 与 B 同来源</th><th colspan="2">Cross-domain<br>A 与 B 跨来源</th></tr>
+<tr><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th><th>A acc<br>旧摘要</th><th>B acc<br>新摘要</th></tr>
+</thead>
+<tbody>
+<tr><td>修复前</td><td align="right">6.18%</td><td align="right">2.28%</td><td align="right">3.37%</td><td align="right">2.21%</td></tr>
+<tr><td>固定给第 1 位</td><td align="right">9.27%</td><td align="right">2.28%</td><td align="right">6.32%</td><td align="right">2.21%</td></tr>
+<tr><td>只纠正首次错误</td><td align="right">17.70%</td><td align="right">2.28%</td><td align="right">15.31%</td><td align="right">2.21%</td></tr>
+<tr><td>错一次纠正一次，直到结束</td><td align="right">100%</td><td align="right">2.28%</td><td align="right">100%</td><td align="right">2.21%</td></tr>
+<tr><td>首错位置更新一次参数</td><td align="right">14.04%</td><td align="right">2.28%</td><td align="right">11.66%</td><td align="right">2.21%</td></tr>
+<tr><td>随机位置更新一次参数</td><td align="right">7.58%</td><td align="right">2.02%</td><td align="right">5.34%</td><td align="right">2.21%</td></tr>
+<tr><td>用完整 A 更新一次参数</td><td align="right">16.29%</td><td align="right">2.28%</td><td align="right">16.85%</td><td align="right">2.18%</td></tr>
+</tbody>
+</table>
+
+A 只统计学 B 之前已能完全写对的 356 条旧摘要。同来源设置下，A 和 B 分别评估 356 和 1,536 次。跨来源设置下，每条 A 分别搭配两个新来源，A 和 B 分别评估 712 和 3,072 次。解码提示只给 A。参数修复后 A、B 都不给提示。
 
 [准确率和原始计数](accuracy.csv) 同时给出全部 A 和原先学会的 A。A 准确率包括仍然记得的答案，下文救回率只在已忘的答案中计算。B 完整背出率很低，给正确上下文时的单步准确率约 60% 至 62%。
 

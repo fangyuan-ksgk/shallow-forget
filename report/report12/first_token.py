@@ -69,3 +69,74 @@ for (study, t, arm, m), a in x.groupby(["study", "step", "arm", "method"]):
         )
     )
 pd.DataFrame(rows).to_csv(D / "first_token.csv", index=False, float_format="%.9g")
+
+from analyze import weights, bounds
+
+c, w = weights(8)
+draws = np.vstack([np.ones(8), c])
+rows = []
+for (study, t), g in x.groupby(["study", "step"]):
+    left, right = ("back", "front") if study == "format" else ("own", "cross")
+
+    def report(metric, l, r):
+        lo, hi = bounds((r - l)[1:], w)
+        rows.append(
+            dict(
+                study=study,
+                step=t,
+                metric=metric,
+                left=l[0],
+                right=r[0],
+                delta=r[0] - l[0],
+                low=lo,
+                high=hi,
+            )
+        )
+
+    def stats(q):
+        def count(v):
+            return draws @ v.groupby(q.seed).sum().reindex(sorted(g.seed.unique()), fill_value=0).values
+
+        base = count(q.base)
+        before = count(q.base * q.at1)
+        recovered = count(q.base - q.wrong)
+        n = count(q.at1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return dict(
+                share=before / base,
+                conditional=recovered / before,
+                restored=recovered / base,
+                other=(recovered - n) / (base - n),
+                conditional_other=(recovered - n) / (before - n),
+                rescued=count(q.rescued) / count(q.lost),
+                opening=count(q.at1) / count(q.base * 0 + 1),
+            )
+
+    def arm(a, m):
+        return g[(g.arm == a) & (g.method == m)].copy()
+
+    u = arm(left, "first_token")
+    v = arm(right, "first_token")
+    l, r = stats(u), stats(v)
+    for f in l:
+        report(f, l[f], r[f])
+    ll, rr = [stats(arm(armname, "first_error"))["restored"] for armname in (left, right)]
+    report("first_error_restored", ll, rr)
+    report("fixed_minus_adaptive", l["restored"] - ll, r["restored"] - rr)
+    # Symmetric accounting identity for a difference of products.
+    rate = (l["conditional"] + r["conditional"]) / 2
+    share = (l["share"] + r["share"]) / 2
+    report("share_component", l["share"] * rate, r["share"] * rate)
+    report("rate_component", l["conditional"] * share, r["conditional"] * share)
+    assert np.isclose((r["restored"] - l["restored"])[0], rows[-1]["delta"] + rows[-2]["delta"])
+    both = u.merge(v, on=["source", "seed", "item"], suffixes=("_l", "_r"))
+    both = both[both.at1_l & both.at1_r]
+    if len(both):
+
+        def on_pair(suffix):
+            q = both.rename(columns={k: k[:-2] for k in both if k.endswith(suffix)})
+            return stats(q)["conditional"]
+
+        report("both_open", on_pair("_l"), on_pair("_r"))
+        rows[-1]["pairs"] = len(both)
+pd.DataFrame(rows).to_csv(D / "opening.csv", index=False, float_format="%.9g")

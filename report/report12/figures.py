@@ -73,7 +73,7 @@ def head(i, s, title, sub):
         11,
         grey,
     )
-    txt(994, 734, f"{i:02d}    /    07", 11, teal, True, "r")
+    txt(994, 734, f"{p.getPageNumber():02d}    /    10", 11, teal, True, "r")
 
 
 def band(title, desc):
@@ -147,6 +147,169 @@ def foot(i, k):
     p.showPage()
 
 
+z = stats()
+head(
+    0,
+    "A / B ACCURACY",
+    "修复前后，A 和 B 的整段准确率是多少？",
+    "A 是先学会的旧摘要，B 是后学的新摘要。训练 B 32 步后，每条答案的 16 位都正确才计 1 分。给提示的行按提示后的完整输出计分。",
+)
+title(149, "三来源主实验  /  Pythia-160M，8 个种子，72 个 B 分支")
+acc = data("accuracy")
+grid_table = acc.query("study=='grid' and group=='learned'").set_index(["arm", "method"])
+xs = [50, 438, 597, 786, 969]
+row(193, xs, ["干预方法", "同来源 A", "同来源 B", "跨来源 A", "跨来源 B"], True)
+for i, (key, name) in enumerate(
+    [
+        ("none", "修复前，完全自由生成"),
+        ("slot1", "解码时给第 1 位"),
+        ("error", "解码时纠正首个错误"),
+        ("every", "解码时每次出错都纠正"),
+        ("key", "用首错位置更新一次参数"),
+        ("random", "用随机位置更新一次参数"),
+        ("dense", "用完整 A 更新一次参数"),
+    ]
+):
+    row(
+        235 + i * 41,
+        xs,
+        [name]
+        + [f"{grid_table.loc[(a,key),'acc_'+m]:.2%}" for a in ["own", "cross"] for m in ["A", "B"]],
+        i=i,
+    )
+txt(
+    39,
+    523,
+    "A 只统计学 B 前全对的 356 条。同一条 A 有两个跨来源 B，因此跨来源计 712 次。B 按全部训练摘要计，同来源 1,536 次，跨来源 3,072 次。",
+    12,
+    grey,
+)
+txt(
+    39,
+    557,
+    "只在 A 解码时给提示，B 的权重和输入都没变。参数更新后，两组都不再给提示。随机位置排除首错。三种更新从同一组 B 权重分别开始。",
+    12,
+    grey,
+)
+txt(
+    39,
+    591,
+    "B 的逐字全对率约 2%。如果每一步都给正确上下文，修复前 B 的单步准确率为 60.4% 和 61.6%。不能从整段指标判断 B 已充分学会。",
+    12,
+    grey,
+)
+band(
+    "只靠一次干预，旧答案的整段准确率仍不足 18%。",
+    "逐次给答案可达到 100%，这依赖参考答案。下一页给出需要纠正多少位，以及撤掉提示后的独立复现结果。",
+)
+foot(0, "")
+z = stats()
+head(
+    0,
+    "COST OF COMPLETE RECOVERY",
+    "要让每条 A 都写对，需要多少帮助？",
+    "上半页检查主实验中的每一次解码错误。下半页从同一个 B 检查点重新训练 A，并在没有提示时分别测 A 和 B。",
+)
+title(149, "方案一  /  一旦答错就立刻纠正，最多可纠正 k 次")
+bud = data("budget").query("study=='grid' and group=='learned'").set_index(["arm", "k"])
+xs = [49, 308, 434, 572, 708, 831, 967]
+row(190, xs, ["A 整段正确率", "0 次", "1 次", "2 次", "4 次", "8 次", "14 次"], True)
+for i, (arm, name) in enumerate([("own", "同来源 B"), ("cross", "跨来源 B")]):
+    row(230 + 39 * i, xs, [name] + [pc(bud.loc[(arm, k), "acc"]) for k in [0, 1, 2, 4, 8, 14]], i=i)
+txt(
+    38,
+    310,
+    "在遗忘案例中，同来源平均纠正 3.65 次、最多 9 次，跨来源平均 3.98 次、最多 14 次。若只给连续前缀，即使给到第 15 位，也仍有答案会错。",
+    12.4,
+    grey,
+)
+title(364, "方案二  /  撤掉提示后复测，第一个种子的 9 个分支")
+pilot = (
+    acc.query("study=='pilot' and group=='all'")
+    .groupby("method")[["n_A", "correct_A", "n_B", "correct_B", "tf_B"]]
+    .sum()
+)
+xs = [50, 512, 716, 969]
+row(
+    407,
+    xs,
+    ["各方法从同一批检查点单独开始", "全部 A 全对率", "全部 B 全对率", "B 正确上下文单步准确率"],
+    True,
+)
+for i, (m, name) in enumerate(
+    [
+        ("none", "修复前"),
+        ("fixed_update", "固定首位更新一步"),
+        ("key", "首错位置更新一步"),
+        ("replay", "完整 A 反复训练，直到全部答对"),
+    ]
+):
+    q = pilot.loc[m]
+    z = acc.query("study=='pilot' and group=='all' and method==@m")
+    row(
+        447 + i * 39,
+        xs,
+        [
+            name,
+            f"{int(q.correct_A)}/144  ({pc(q.correct_A/q.n_A)})",
+            f"{int(q.correct_B)}/576  ({pc(q.correct_B/q.n_B)})",
+            pc(np.average(z.tf_B, weights=z.n_B)),
+        ],
+        i=i,
+    )
+band(
+    "小规模重学实验按每个分支的 16 条 A 全对停止，B 没有参加重学。",
+    "每组重学 3 到 17 步。48 条 A 各配三种 B，共 144 次测试。只有一个种子，训练集达到停止条件不能保证新样本同样表现。",
+)
+foot(0, "")
+z = stats()
+head(
+    0,
+    "OPENING EFFECT",
+    "为什么固定补首位，对跨来源的帮助更大？",
+    "把净找回原错误的比例拆成两项。第一项是首位答错的答案占全部错误 token 的份额，第二项是这批答案里有多少错误可以找回。",
+)
+title(153, "三来源主实验  /  训练 B 32 步，只在解码时提供首位")
+op = data("opening").query("study=='grid' and step==32").set_index("metric")
+xs = [48, 543, 684, 965]
+row(196, xs, ["衡量对象", "同来源", "跨来源", "差值与 95% 区间，百分点"], True)
+for i, (m, name) in enumerate(
+    [
+        ("opening", "首位就答错的答案比例"),
+        ("share", "这些答案贡献的原错误份额"),
+        ("conditional", "只看这些答案，能找回的错误比例"),
+        ("restored", "全部答案净找回比例，等于上两项相乘"),
+        ("other", "去掉首位本身后的净找回比例"),
+        ("both_open", "限同一条 A 在两边都首位出错的 208 对"),
+        ("first_error_restored", "改为纠正首错，全部答案净找回比例"),
+    ]
+):
+    q = op.loc[m]
+    row(
+        238 + i * 42,
+        xs,
+        [name, pc(q.left), pc(q.right), f"{q.delta*100:+.1f}  [{q.low*100:+.1f}, {q.high*100:+.1f}]"],
+        i=i,
+    )
+txt(
+    38,
+    548,
+    "按两种替换顺序取平均，错误份额变化贡献 +6.6 个百分点，条件恢复率变化贡献 -0.5 个百分点。两项合计 +6.1 个百分点。",
+    13,
+    grey,
+)
+txt(
+    38,
+    584,
+    "另 110 条 SAMSum 答案里，固定补首位的净找回比例从 10.6% 增至 26.5%。只看首位答错的样本，差异区间仍包含零。",
+    13,
+    grey,
+)
+band(
+    "跨来源有更多错误集中在首位就偏离的答案上，固定补首位更常有机会起作用。",
+    "条件分析按结果筛选，只能描述差异来源。8 个种子配对重抽，未做多重校正。下页开始保留原报告的完整分析。",
+)
+foot(0, "")
 z = stats()
 head(
     1,
@@ -473,6 +636,17 @@ foot(7, "")
 p.save()
 with pymupdf.open(file) as f:
     for i, name in enumerate(
-        ["main", "depth", "repair", "replication", "time", "marker", "first_token"]
+        [
+            "accuracy",
+            "cost",
+            "opening",
+            "main",
+            "depth",
+            "repair",
+            "replication",
+            "time",
+            "marker",
+            "first_token",
+        ]
     ):
         f[i].get_pixmap(matrix=pymupdf.Matrix(1.45, 1.45)).save(D / (name + ".png"))

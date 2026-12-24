@@ -7,4 +7,5 @@ python style.py
 python analyze.py
 python verify.py
 python first_token.py
+python accuracy.py
 python figures.py

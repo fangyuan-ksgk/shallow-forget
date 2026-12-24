@@ -1,0 +1,2761 @@
+task,model,steps,source,group,n,lower,upper,count
+class,160M,80,cnn,all,384,0,5,0
+class,160M,80,cnn,all,384,5,10,0
+class,160M,80,cnn,all,384,10,15,0
+class,160M,80,cnn,all,384,15,20,0
+class,160M,80,cnn,all,384,20,25,0
+class,160M,80,cnn,all,384,25,30,0
+class,160M,80,cnn,all,384,30,35,5
+class,160M,80,cnn,all,384,35,40,19
+class,160M,80,cnn,all,384,40,45,19
+class,160M,80,cnn,all,384,45,50,40
+class,160M,80,cnn,all,384,50,55,32
+class,160M,80,cnn,all,384,55,60,35
+class,160M,80,cnn,all,384,60,65,31
+class,160M,80,cnn,all,384,65,70,33
+class,160M,80,cnn,all,384,70,75,33
+class,160M,80,cnn,all,384,75,80,38
+class,160M,80,cnn,all,384,80,85,32
+class,160M,80,cnn,all,384,85,90,22
+class,160M,80,cnn,all,384,90,95,21
+class,160M,80,cnn,all,384,95,100,24
+class,160M,80,cnn,mastered,128,0,5,0
+class,160M,80,cnn,mastered,128,5,10,0
+class,160M,80,cnn,mastered,128,10,15,0
+class,160M,80,cnn,mastered,128,15,20,0
+class,160M,80,cnn,mastered,128,20,25,0
+class,160M,80,cnn,mastered,128,25,30,0
+class,160M,80,cnn,mastered,128,30,35,0
+class,160M,80,cnn,mastered,128,35,40,1
+class,160M,80,cnn,mastered,128,40,45,0
+class,160M,80,cnn,mastered,128,45,50,1
+class,160M,80,cnn,mastered,128,50,55,2
+class,160M,80,cnn,mastered,128,55,60,5
+class,160M,80,cnn,mastered,128,60,65,7
+class,160M,80,cnn,mastered,128,65,70,10
+class,160M,80,cnn,mastered,128,70,75,16
+class,160M,80,cnn,mastered,128,75,80,14
+class,160M,80,cnn,mastered,128,80,85,18
+class,160M,80,cnn,mastered,128,85,90,20
+class,160M,80,cnn,mastered,128,90,95,16
+class,160M,80,cnn,mastered,128,95,100,18
+class,160M,80,cnn,lost,125,0,5,0
+class,160M,80,cnn,lost,125,5,10,0
+class,160M,80,cnn,lost,125,10,15,0
+class,160M,80,cnn,lost,125,15,20,0
+class,160M,80,cnn,lost,125,20,25,0
+class,160M,80,cnn,lost,125,25,30,0
+class,160M,80,cnn,lost,125,30,35,0
+class,160M,80,cnn,lost,125,35,40,1
+class,160M,80,cnn,lost,125,40,45,0
+class,160M,80,cnn,lost,125,45,50,1
+class,160M,80,cnn,lost,125,50,55,2
+class,160M,80,cnn,lost,125,55,60,5
+class,160M,80,cnn,lost,125,60,65,6
+class,160M,80,cnn,lost,125,65,70,10
+class,160M,80,cnn,lost,125,70,75,15
+class,160M,80,cnn,lost,125,75,80,14
+class,160M,80,cnn,lost,125,80,85,18
+class,160M,80,cnn,lost,125,85,90,19
+class,160M,80,cnn,lost,125,90,95,16
+class,160M,80,cnn,lost,125,95,100,18
+summary,160M,8,all,all,2048,0,5,0
+summary,160M,8,all,all,2048,5,10,0
+summary,160M,8,all,all,2048,10,15,0
+summary,160M,8,all,all,2048,15,20,0
+summary,160M,8,all,all,2048,20,25,0
+summary,160M,8,all,all,2048,25,30,1
+summary,160M,8,all,all,2048,30,35,22
+summary,160M,8,all,all,2048,35,40,123
+summary,160M,8,all,all,2048,40,45,225
+summary,160M,8,all,all,2048,45,50,270
+summary,160M,8,all,all,2048,50,55,317
+summary,160M,8,all,all,2048,55,60,246
+summary,160M,8,all,all,2048,60,65,239
+summary,160M,8,all,all,2048,65,70,178
+summary,160M,8,all,all,2048,70,75,159
+summary,160M,8,all,all,2048,75,80,134
+summary,160M,8,all,all,2048,80,85,68
+summary,160M,8,all,all,2048,85,90,45
+summary,160M,8,all,all,2048,90,95,16
+summary,160M,8,all,all,2048,95,100,5
+summary,160M,8,all,mastered,488,0,5,0
+summary,160M,8,all,mastered,488,5,10,0
+summary,160M,8,all,mastered,488,10,15,0
+summary,160M,8,all,mastered,488,15,20,0
+summary,160M,8,all,mastered,488,20,25,0
+summary,160M,8,all,mastered,488,25,30,0
+summary,160M,8,all,mastered,488,30,35,0
+summary,160M,8,all,mastered,488,35,40,6
+summary,160M,8,all,mastered,488,40,45,21
+summary,160M,8,all,mastered,488,45,50,43
+summary,160M,8,all,mastered,488,50,55,66
+summary,160M,8,all,mastered,488,55,60,55
+summary,160M,8,all,mastered,488,60,65,75
+summary,160M,8,all,mastered,488,65,70,49
+summary,160M,8,all,mastered,488,70,75,60
+summary,160M,8,all,mastered,488,75,80,49
+summary,160M,8,all,mastered,488,80,85,27
+summary,160M,8,all,mastered,488,85,90,26
+summary,160M,8,all,mastered,488,90,95,6
+summary,160M,8,all,mastered,488,95,100,5
+summary,160M,8,all,lost,446,0,5,0
+summary,160M,8,all,lost,446,5,10,0
+summary,160M,8,all,lost,446,10,15,0
+summary,160M,8,all,lost,446,15,20,0
+summary,160M,8,all,lost,446,20,25,0
+summary,160M,8,all,lost,446,25,30,0
+summary,160M,8,all,lost,446,30,35,0
+summary,160M,8,all,lost,446,35,40,5
+summary,160M,8,all,lost,446,40,45,21
+summary,160M,8,all,lost,446,45,50,41
+summary,160M,8,all,lost,446,50,55,61
+summary,160M,8,all,lost,446,55,60,53
+summary,160M,8,all,lost,446,60,65,69
+summary,160M,8,all,lost,446,65,70,46
+summary,160M,8,all,lost,446,70,75,52
+summary,160M,8,all,lost,446,75,80,41
+summary,160M,8,all,lost,446,80,85,23
+summary,160M,8,all,lost,446,85,90,23
+summary,160M,8,all,lost,446,90,95,6
+summary,160M,8,all,lost,446,95,100,5
+summary,160M,8,cnn,all,512,0,5,0
+summary,160M,8,cnn,all,512,5,10,0
+summary,160M,8,cnn,all,512,10,15,0
+summary,160M,8,cnn,all,512,15,20,0
+summary,160M,8,cnn,all,512,20,25,0
+summary,160M,8,cnn,all,512,25,30,0
+summary,160M,8,cnn,all,512,30,35,3
+summary,160M,8,cnn,all,512,35,40,30
+summary,160M,8,cnn,all,512,40,45,54
+summary,160M,8,cnn,all,512,45,50,77
+summary,160M,8,cnn,all,512,50,55,80
+summary,160M,8,cnn,all,512,55,60,61
+summary,160M,8,cnn,all,512,60,65,60
+summary,160M,8,cnn,all,512,65,70,45
+summary,160M,8,cnn,all,512,70,75,40
+summary,160M,8,cnn,all,512,75,80,36
+summary,160M,8,cnn,all,512,80,85,12
+summary,160M,8,cnn,all,512,85,90,9
+summary,160M,8,cnn,all,512,90,95,3
+summary,160M,8,cnn,all,512,95,100,2
+summary,160M,8,cnn,mastered,136,0,5,0
+summary,160M,8,cnn,mastered,136,5,10,0
+summary,160M,8,cnn,mastered,136,10,15,0
+summary,160M,8,cnn,mastered,136,15,20,0
+summary,160M,8,cnn,mastered,136,20,25,0
+summary,160M,8,cnn,mastered,136,25,30,0
+summary,160M,8,cnn,mastered,136,30,35,0
+summary,160M,8,cnn,mastered,136,35,40,0
+summary,160M,8,cnn,mastered,136,40,45,1
+summary,160M,8,cnn,mastered,136,45,50,10
+summary,160M,8,cnn,mastered,136,50,55,16
+summary,160M,8,cnn,mastered,136,55,60,19
+summary,160M,8,cnn,mastered,136,60,65,20
+summary,160M,8,cnn,mastered,136,65,70,17
+summary,160M,8,cnn,mastered,136,70,75,16
+summary,160M,8,cnn,mastered,136,75,80,21
+summary,160M,8,cnn,mastered,136,80,85,8
+summary,160M,8,cnn,mastered,136,85,90,6
+summary,160M,8,cnn,mastered,136,90,95,0
+summary,160M,8,cnn,mastered,136,95,100,2
+summary,160M,8,cnn,lost,116,0,5,0
+summary,160M,8,cnn,lost,116,5,10,0
+summary,160M,8,cnn,lost,116,10,15,0
+summary,160M,8,cnn,lost,116,15,20,0
+summary,160M,8,cnn,lost,116,20,25,0
+summary,160M,8,cnn,lost,116,25,30,0
+summary,160M,8,cnn,lost,116,30,35,0
+summary,160M,8,cnn,lost,116,35,40,0
+summary,160M,8,cnn,lost,116,40,45,1
+summary,160M,8,cnn,lost,116,45,50,9
+summary,160M,8,cnn,lost,116,50,55,14
+summary,160M,8,cnn,lost,116,55,60,18
+summary,160M,8,cnn,lost,116,60,65,16
+summary,160M,8,cnn,lost,116,65,70,16
+summary,160M,8,cnn,lost,116,70,75,11
+summary,160M,8,cnn,lost,116,75,80,17
+summary,160M,8,cnn,lost,116,80,85,6
+summary,160M,8,cnn,lost,116,85,90,6
+summary,160M,8,cnn,lost,116,90,95,0
+summary,160M,8,cnn,lost,116,95,100,2
+summary,160M,8,xsum,all,512,0,5,0
+summary,160M,8,xsum,all,512,5,10,0
+summary,160M,8,xsum,all,512,10,15,0
+summary,160M,8,xsum,all,512,15,20,0
+summary,160M,8,xsum,all,512,20,25,0
+summary,160M,8,xsum,all,512,25,30,0
+summary,160M,8,xsum,all,512,30,35,4
+summary,160M,8,xsum,all,512,35,40,27
+summary,160M,8,xsum,all,512,40,45,50
+summary,160M,8,xsum,all,512,45,50,68
+summary,160M,8,xsum,all,512,50,55,71
+summary,160M,8,xsum,all,512,55,60,66
+summary,160M,8,xsum,all,512,60,65,49
+summary,160M,8,xsum,all,512,65,70,45
+summary,160M,8,xsum,all,512,70,75,44
+summary,160M,8,xsum,all,512,75,80,42
+summary,160M,8,xsum,all,512,80,85,16
+summary,160M,8,xsum,all,512,85,90,21
+summary,160M,8,xsum,all,512,90,95,7
+summary,160M,8,xsum,all,512,95,100,2
+summary,160M,8,xsum,mastered,203,0,5,0
+summary,160M,8,xsum,mastered,203,5,10,0
+summary,160M,8,xsum,mastered,203,10,15,0
+summary,160M,8,xsum,mastered,203,15,20,0
+summary,160M,8,xsum,mastered,203,20,25,0
+summary,160M,8,xsum,mastered,203,25,30,0
+summary,160M,8,xsum,mastered,203,30,35,0
+summary,160M,8,xsum,mastered,203,35,40,4
+summary,160M,8,xsum,mastered,203,40,45,11
+summary,160M,8,xsum,mastered,203,45,50,14
+summary,160M,8,xsum,mastered,203,50,55,24
+summary,160M,8,xsum,mastered,203,55,60,20
+summary,160M,8,xsum,mastered,203,60,65,22
+summary,160M,8,xsum,mastered,203,65,70,21
+summary,160M,8,xsum,mastered,203,70,75,31
+summary,160M,8,xsum,mastered,203,75,80,21
+summary,160M,8,xsum,mastered,203,80,85,13
+summary,160M,8,xsum,mastered,203,85,90,15
+summary,160M,8,xsum,mastered,203,90,95,5
+summary,160M,8,xsum,mastered,203,95,100,2
+summary,160M,8,xsum,lost,184,0,5,0
+summary,160M,8,xsum,lost,184,5,10,0
+summary,160M,8,xsum,lost,184,10,15,0
+summary,160M,8,xsum,lost,184,15,20,0
+summary,160M,8,xsum,lost,184,20,25,0
+summary,160M,8,xsum,lost,184,25,30,0
+summary,160M,8,xsum,lost,184,30,35,0
+summary,160M,8,xsum,lost,184,35,40,3
+summary,160M,8,xsum,lost,184,40,45,11
+summary,160M,8,xsum,lost,184,45,50,14
+summary,160M,8,xsum,lost,184,50,55,22
+summary,160M,8,xsum,lost,184,55,60,19
+summary,160M,8,xsum,lost,184,60,65,20
+summary,160M,8,xsum,lost,184,65,70,19
+summary,160M,8,xsum,lost,184,70,75,28
+summary,160M,8,xsum,lost,184,75,80,18
+summary,160M,8,xsum,lost,184,80,85,11
+summary,160M,8,xsum,lost,184,85,90,12
+summary,160M,8,xsum,lost,184,90,95,5
+summary,160M,8,xsum,lost,184,95,100,2
+summary,160M,8,dialog,all,512,0,5,0
+summary,160M,8,dialog,all,512,5,10,0
+summary,160M,8,dialog,all,512,10,15,0
+summary,160M,8,dialog,all,512,15,20,0
+summary,160M,8,dialog,all,512,20,25,0
+summary,160M,8,dialog,all,512,25,30,0
+summary,160M,8,dialog,all,512,30,35,2
+summary,160M,8,dialog,all,512,35,40,6
+summary,160M,8,dialog,all,512,40,45,8
+summary,160M,8,dialog,all,512,45,50,37
+summary,160M,8,dialog,all,512,50,55,60
+summary,160M,8,dialog,all,512,55,60,68
+summary,160M,8,dialog,all,512,60,65,90
+summary,160M,8,dialog,all,512,65,70,69
+summary,160M,8,dialog,all,512,70,75,64
+summary,160M,8,dialog,all,512,75,80,51
+summary,160M,8,dialog,all,512,80,85,37
+summary,160M,8,dialog,all,512,85,90,13
+summary,160M,8,dialog,all,512,90,95,6
+summary,160M,8,dialog,all,512,95,100,1
+summary,160M,8,dialog,mastered,55,0,5,0
+summary,160M,8,dialog,mastered,55,5,10,0
+summary,160M,8,dialog,mastered,55,10,15,0
+summary,160M,8,dialog,mastered,55,15,20,0
+summary,160M,8,dialog,mastered,55,20,25,0
+summary,160M,8,dialog,mastered,55,25,30,0
+summary,160M,8,dialog,mastered,55,30,35,0
+summary,160M,8,dialog,mastered,55,35,40,0
+summary,160M,8,dialog,mastered,55,40,45,0
+summary,160M,8,dialog,mastered,55,45,50,4
+summary,160M,8,dialog,mastered,55,50,55,4
+summary,160M,8,dialog,mastered,55,55,60,6
+summary,160M,8,dialog,mastered,55,60,65,12
+summary,160M,8,dialog,mastered,55,65,70,5
+summary,160M,8,dialog,mastered,55,70,75,11
+summary,160M,8,dialog,mastered,55,75,80,4
+summary,160M,8,dialog,mastered,55,80,85,4
+summary,160M,8,dialog,mastered,55,85,90,3
+summary,160M,8,dialog,mastered,55,90,95,1
+summary,160M,8,dialog,mastered,55,95,100,1
+summary,160M,8,dialog,lost,53,0,5,0
+summary,160M,8,dialog,lost,53,5,10,0
+summary,160M,8,dialog,lost,53,10,15,0
+summary,160M,8,dialog,lost,53,15,20,0
+summary,160M,8,dialog,lost,53,20,25,0
+summary,160M,8,dialog,lost,53,25,30,0
+summary,160M,8,dialog,lost,53,30,35,0
+summary,160M,8,dialog,lost,53,35,40,0
+summary,160M,8,dialog,lost,53,40,45,0
+summary,160M,8,dialog,lost,53,45,50,3
+summary,160M,8,dialog,lost,53,50,55,4
+summary,160M,8,dialog,lost,53,55,60,6
+summary,160M,8,dialog,lost,53,60,65,12
+summary,160M,8,dialog,lost,53,65,70,5
+summary,160M,8,dialog,lost,53,70,75,11
+summary,160M,8,dialog,lost,53,75,80,3
+summary,160M,8,dialog,lost,53,80,85,4
+summary,160M,8,dialog,lost,53,85,90,3
+summary,160M,8,dialog,lost,53,90,95,1
+summary,160M,8,dialog,lost,53,95,100,1
+summary,160M,8,arxiv,all,512,0,5,0
+summary,160M,8,arxiv,all,512,5,10,0
+summary,160M,8,arxiv,all,512,10,15,0
+summary,160M,8,arxiv,all,512,15,20,0
+summary,160M,8,arxiv,all,512,20,25,0
+summary,160M,8,arxiv,all,512,25,30,1
+summary,160M,8,arxiv,all,512,30,35,13
+summary,160M,8,arxiv,all,512,35,40,60
+summary,160M,8,arxiv,all,512,40,45,113
+summary,160M,8,arxiv,all,512,45,50,88
+summary,160M,8,arxiv,all,512,50,55,106
+summary,160M,8,arxiv,all,512,55,60,51
+summary,160M,8,arxiv,all,512,60,65,40
+summary,160M,8,arxiv,all,512,65,70,19
+summary,160M,8,arxiv,all,512,70,75,11
+summary,160M,8,arxiv,all,512,75,80,5
+summary,160M,8,arxiv,all,512,80,85,3
+summary,160M,8,arxiv,all,512,85,90,2
+summary,160M,8,arxiv,all,512,90,95,0
+summary,160M,8,arxiv,all,512,95,100,0
+summary,160M,8,arxiv,mastered,94,0,5,0
+summary,160M,8,arxiv,mastered,94,5,10,0
+summary,160M,8,arxiv,mastered,94,10,15,0
+summary,160M,8,arxiv,mastered,94,15,20,0
+summary,160M,8,arxiv,mastered,94,20,25,0
+summary,160M,8,arxiv,mastered,94,25,30,0
+summary,160M,8,arxiv,mastered,94,30,35,0
+summary,160M,8,arxiv,mastered,94,35,40,2
+summary,160M,8,arxiv,mastered,94,40,45,9
+summary,160M,8,arxiv,mastered,94,45,50,15
+summary,160M,8,arxiv,mastered,94,50,55,22
+summary,160M,8,arxiv,mastered,94,55,60,10
+summary,160M,8,arxiv,mastered,94,60,65,21
+summary,160M,8,arxiv,mastered,94,65,70,6
+summary,160M,8,arxiv,mastered,94,70,75,2
+summary,160M,8,arxiv,mastered,94,75,80,3
+summary,160M,8,arxiv,mastered,94,80,85,2
+summary,160M,8,arxiv,mastered,94,85,90,2
+summary,160M,8,arxiv,mastered,94,90,95,0
+summary,160M,8,arxiv,mastered,94,95,100,0
+summary,160M,8,arxiv,lost,93,0,5,0
+summary,160M,8,arxiv,lost,93,5,10,0
+summary,160M,8,arxiv,lost,93,10,15,0
+summary,160M,8,arxiv,lost,93,15,20,0
+summary,160M,8,arxiv,lost,93,20,25,0
+summary,160M,8,arxiv,lost,93,25,30,0
+summary,160M,8,arxiv,lost,93,30,35,0
+summary,160M,8,arxiv,lost,93,35,40,2
+summary,160M,8,arxiv,lost,93,40,45,9
+summary,160M,8,arxiv,lost,93,45,50,15
+summary,160M,8,arxiv,lost,93,50,55,21
+summary,160M,8,arxiv,lost,93,55,60,10
+summary,160M,8,arxiv,lost,93,60,65,21
+summary,160M,8,arxiv,lost,93,65,70,6
+summary,160M,8,arxiv,lost,93,70,75,2
+summary,160M,8,arxiv,lost,93,75,80,3
+summary,160M,8,arxiv,lost,93,80,85,2
+summary,160M,8,arxiv,lost,93,85,90,2
+summary,160M,8,arxiv,lost,93,90,95,0
+summary,160M,8,arxiv,lost,93,95,100,0
+summary,160M,32,all,all,2048,0,5,0
+summary,160M,32,all,all,2048,5,10,0
+summary,160M,32,all,all,2048,10,15,0
+summary,160M,32,all,all,2048,15,20,0
+summary,160M,32,all,all,2048,20,25,0
+summary,160M,32,all,all,2048,25,30,2
+summary,160M,32,all,all,2048,30,35,25
+summary,160M,32,all,all,2048,35,40,96
+summary,160M,32,all,all,2048,40,45,179
+summary,160M,32,all,all,2048,45,50,260
+summary,160M,32,all,all,2048,50,55,292
+summary,160M,32,all,all,2048,55,60,276
+summary,160M,32,all,all,2048,60,65,230
+summary,160M,32,all,all,2048,65,70,228
+summary,160M,32,all,all,2048,70,75,169
+summary,160M,32,all,all,2048,75,80,150
+summary,160M,32,all,all,2048,80,85,76
+summary,160M,32,all,all,2048,85,90,41
+summary,160M,32,all,all,2048,90,95,21
+summary,160M,32,all,all,2048,95,100,3
+summary,160M,32,all,mastered,488,0,5,0
+summary,160M,32,all,mastered,488,5,10,0
+summary,160M,32,all,mastered,488,10,15,0
+summary,160M,32,all,mastered,488,15,20,0
+summary,160M,32,all,mastered,488,20,25,0
+summary,160M,32,all,mastered,488,25,30,0
+summary,160M,32,all,mastered,488,30,35,0
+summary,160M,32,all,mastered,488,35,40,3
+summary,160M,32,all,mastered,488,40,45,10
+summary,160M,32,all,mastered,488,45,50,39
+summary,160M,32,all,mastered,488,50,55,58
+summary,160M,32,all,mastered,488,55,60,71
+summary,160M,32,all,mastered,488,60,65,62
+summary,160M,32,all,mastered,488,65,70,75
+summary,160M,32,all,mastered,488,70,75,63
+summary,160M,32,all,mastered,488,75,80,53
+summary,160M,32,all,mastered,488,80,85,24
+summary,160M,32,all,mastered,488,85,90,18
+summary,160M,32,all,mastered,488,90,95,11
+summary,160M,32,all,mastered,488,95,100,1
+summary,160M,32,all,lost,475,0,5,0
+summary,160M,32,all,lost,475,5,10,0
+summary,160M,32,all,lost,475,10,15,0
+summary,160M,32,all,lost,475,15,20,0
+summary,160M,32,all,lost,475,20,25,0
+summary,160M,32,all,lost,475,25,30,0
+summary,160M,32,all,lost,475,30,35,0
+summary,160M,32,all,lost,475,35,40,3
+summary,160M,32,all,lost,475,40,45,10
+summary,160M,32,all,lost,475,45,50,37
+summary,160M,32,all,lost,475,50,55,58
+summary,160M,32,all,lost,475,55,60,69
+summary,160M,32,all,lost,475,60,65,59
+summary,160M,32,all,lost,475,65,70,73
+summary,160M,32,all,lost,475,70,75,61
+summary,160M,32,all,lost,475,75,80,52
+summary,160M,32,all,lost,475,80,85,24
+summary,160M,32,all,lost,475,85,90,17
+summary,160M,32,all,lost,475,90,95,11
+summary,160M,32,all,lost,475,95,100,1
+summary,160M,32,cnn,all,512,0,5,0
+summary,160M,32,cnn,all,512,5,10,0
+summary,160M,32,cnn,all,512,10,15,0
+summary,160M,32,cnn,all,512,15,20,0
+summary,160M,32,cnn,all,512,20,25,0
+summary,160M,32,cnn,all,512,25,30,0
+summary,160M,32,cnn,all,512,30,35,5
+summary,160M,32,cnn,all,512,35,40,20
+summary,160M,32,cnn,all,512,40,45,57
+summary,160M,32,cnn,all,512,45,50,66
+summary,160M,32,cnn,all,512,50,55,78
+summary,160M,32,cnn,all,512,55,60,60
+summary,160M,32,cnn,all,512,60,65,48
+summary,160M,32,cnn,all,512,65,70,44
+summary,160M,32,cnn,all,512,70,75,49
+summary,160M,32,cnn,all,512,75,80,42
+summary,160M,32,cnn,all,512,80,85,13
+summary,160M,32,cnn,all,512,85,90,20
+summary,160M,32,cnn,all,512,90,95,8
+summary,160M,32,cnn,all,512,95,100,2
+summary,160M,32,cnn,mastered,136,0,5,0
+summary,160M,32,cnn,mastered,136,5,10,0
+summary,160M,32,cnn,mastered,136,10,15,0
+summary,160M,32,cnn,mastered,136,15,20,0
+summary,160M,32,cnn,mastered,136,20,25,0
+summary,160M,32,cnn,mastered,136,25,30,0
+summary,160M,32,cnn,mastered,136,30,35,0
+summary,160M,32,cnn,mastered,136,35,40,0
+summary,160M,32,cnn,mastered,136,40,45,3
+summary,160M,32,cnn,mastered,136,45,50,10
+summary,160M,32,cnn,mastered,136,50,55,9
+summary,160M,32,cnn,mastered,136,55,60,15
+summary,160M,32,cnn,mastered,136,60,65,11
+summary,160M,32,cnn,mastered,136,65,70,18
+summary,160M,32,cnn,mastered,136,70,75,18
+summary,160M,32,cnn,mastered,136,75,80,24
+summary,160M,32,cnn,mastered,136,80,85,7
+summary,160M,32,cnn,mastered,136,85,90,15
+summary,160M,32,cnn,mastered,136,90,95,5
+summary,160M,32,cnn,mastered,136,95,100,1
+summary,160M,32,cnn,lost,129,0,5,0
+summary,160M,32,cnn,lost,129,5,10,0
+summary,160M,32,cnn,lost,129,10,15,0
+summary,160M,32,cnn,lost,129,15,20,0
+summary,160M,32,cnn,lost,129,20,25,0
+summary,160M,32,cnn,lost,129,25,30,0
+summary,160M,32,cnn,lost,129,30,35,0
+summary,160M,32,cnn,lost,129,35,40,0
+summary,160M,32,cnn,lost,129,40,45,3
+summary,160M,32,cnn,lost,129,45,50,9
+summary,160M,32,cnn,lost,129,50,55,9
+summary,160M,32,cnn,lost,129,55,60,15
+summary,160M,32,cnn,lost,129,60,65,8
+summary,160M,32,cnn,lost,129,65,70,17
+summary,160M,32,cnn,lost,129,70,75,17
+summary,160M,32,cnn,lost,129,75,80,24
+summary,160M,32,cnn,lost,129,80,85,7
+summary,160M,32,cnn,lost,129,85,90,14
+summary,160M,32,cnn,lost,129,90,95,5
+summary,160M,32,cnn,lost,129,95,100,1
+summary,160M,32,xsum,all,512,0,5,0
+summary,160M,32,xsum,all,512,5,10,0
+summary,160M,32,xsum,all,512,10,15,0
+summary,160M,32,xsum,all,512,15,20,0
+summary,160M,32,xsum,all,512,20,25,0
+summary,160M,32,xsum,all,512,25,30,1
+summary,160M,32,xsum,all,512,30,35,2
+summary,160M,32,xsum,all,512,35,40,18
+summary,160M,32,xsum,all,512,40,45,36
+summary,160M,32,xsum,all,512,45,50,71
+summary,160M,32,xsum,all,512,50,55,75
+summary,160M,32,xsum,all,512,55,60,78
+summary,160M,32,xsum,all,512,60,65,65
+summary,160M,32,xsum,all,512,65,70,59
+summary,160M,32,xsum,all,512,70,75,43
+summary,160M,32,xsum,all,512,75,80,37
+summary,160M,32,xsum,all,512,80,85,18
+summary,160M,32,xsum,all,512,85,90,4
+summary,160M,32,xsum,all,512,90,95,5
+summary,160M,32,xsum,all,512,95,100,0
+summary,160M,32,xsum,mastered,203,0,5,0
+summary,160M,32,xsum,mastered,203,5,10,0
+summary,160M,32,xsum,mastered,203,10,15,0
+summary,160M,32,xsum,mastered,203,15,20,0
+summary,160M,32,xsum,mastered,203,20,25,0
+summary,160M,32,xsum,mastered,203,25,30,0
+summary,160M,32,xsum,mastered,203,30,35,0
+summary,160M,32,xsum,mastered,203,35,40,3
+summary,160M,32,xsum,mastered,203,40,45,5
+summary,160M,32,xsum,mastered,203,45,50,13
+summary,160M,32,xsum,mastered,203,50,55,22
+summary,160M,32,xsum,mastered,203,55,60,31
+summary,160M,32,xsum,mastered,203,60,65,32
+summary,160M,32,xsum,mastered,203,65,70,31
+summary,160M,32,xsum,mastered,203,70,75,25
+summary,160M,32,xsum,mastered,203,75,80,22
+summary,160M,32,xsum,mastered,203,80,85,12
+summary,160M,32,xsum,mastered,203,85,90,2
+summary,160M,32,xsum,mastered,203,90,95,5
+summary,160M,32,xsum,mastered,203,95,100,0
+summary,160M,32,xsum,lost,198,0,5,0
+summary,160M,32,xsum,lost,198,5,10,0
+summary,160M,32,xsum,lost,198,10,15,0
+summary,160M,32,xsum,lost,198,15,20,0
+summary,160M,32,xsum,lost,198,20,25,0
+summary,160M,32,xsum,lost,198,25,30,0
+summary,160M,32,xsum,lost,198,30,35,0
+summary,160M,32,xsum,lost,198,35,40,3
+summary,160M,32,xsum,lost,198,40,45,5
+summary,160M,32,xsum,lost,198,45,50,12
+summary,160M,32,xsum,lost,198,50,55,22
+summary,160M,32,xsum,lost,198,55,60,29
+summary,160M,32,xsum,lost,198,60,65,32
+summary,160M,32,xsum,lost,198,65,70,30
+summary,160M,32,xsum,lost,198,70,75,25
+summary,160M,32,xsum,lost,198,75,80,21
+summary,160M,32,xsum,lost,198,80,85,12
+summary,160M,32,xsum,lost,198,85,90,2
+summary,160M,32,xsum,lost,198,90,95,5
+summary,160M,32,xsum,lost,198,95,100,0
+summary,160M,32,dialog,all,512,0,5,0
+summary,160M,32,dialog,all,512,5,10,0
+summary,160M,32,dialog,all,512,10,15,0
+summary,160M,32,dialog,all,512,15,20,0
+summary,160M,32,dialog,all,512,20,25,0
+summary,160M,32,dialog,all,512,25,30,0
+summary,160M,32,dialog,all,512,30,35,5
+summary,160M,32,dialog,all,512,35,40,13
+summary,160M,32,dialog,all,512,40,45,16
+summary,160M,32,dialog,all,512,45,50,27
+summary,160M,32,dialog,all,512,50,55,51
+summary,160M,32,dialog,all,512,55,60,52
+summary,160M,32,dialog,all,512,60,65,61
+summary,160M,32,dialog,all,512,65,70,96
+summary,160M,32,dialog,all,512,70,75,61
+summary,160M,32,dialog,all,512,75,80,61
+summary,160M,32,dialog,all,512,80,85,43
+summary,160M,32,dialog,all,512,85,90,17
+summary,160M,32,dialog,all,512,90,95,8
+summary,160M,32,dialog,all,512,95,100,1
+summary,160M,32,dialog,mastered,55,0,5,0
+summary,160M,32,dialog,mastered,55,5,10,0
+summary,160M,32,dialog,mastered,55,10,15,0
+summary,160M,32,dialog,mastered,55,15,20,0
+summary,160M,32,dialog,mastered,55,20,25,0
+summary,160M,32,dialog,mastered,55,25,30,0
+summary,160M,32,dialog,mastered,55,30,35,0
+summary,160M,32,dialog,mastered,55,35,40,0
+summary,160M,32,dialog,mastered,55,40,45,0
+summary,160M,32,dialog,mastered,55,45,50,3
+summary,160M,32,dialog,mastered,55,50,55,5
+summary,160M,32,dialog,mastered,55,55,60,5
+summary,160M,32,dialog,mastered,55,60,65,8
+summary,160M,32,dialog,mastered,55,65,70,14
+summary,160M,32,dialog,mastered,55,70,75,11
+summary,160M,32,dialog,mastered,55,75,80,4
+summary,160M,32,dialog,mastered,55,80,85,3
+summary,160M,32,dialog,mastered,55,85,90,1
+summary,160M,32,dialog,mastered,55,90,95,1
+summary,160M,32,dialog,mastered,55,95,100,0
+summary,160M,32,dialog,lost,54,0,5,0
+summary,160M,32,dialog,lost,54,5,10,0
+summary,160M,32,dialog,lost,54,10,15,0
+summary,160M,32,dialog,lost,54,15,20,0
+summary,160M,32,dialog,lost,54,20,25,0
+summary,160M,32,dialog,lost,54,25,30,0
+summary,160M,32,dialog,lost,54,30,35,0
+summary,160M,32,dialog,lost,54,35,40,0
+summary,160M,32,dialog,lost,54,40,45,0
+summary,160M,32,dialog,lost,54,45,50,3
+summary,160M,32,dialog,lost,54,50,55,5
+summary,160M,32,dialog,lost,54,55,60,5
+summary,160M,32,dialog,lost,54,60,65,8
+summary,160M,32,dialog,lost,54,65,70,14
+summary,160M,32,dialog,lost,54,70,75,10
+summary,160M,32,dialog,lost,54,75,80,4
+summary,160M,32,dialog,lost,54,80,85,3
+summary,160M,32,dialog,lost,54,85,90,1
+summary,160M,32,dialog,lost,54,90,95,1
+summary,160M,32,dialog,lost,54,95,100,0
+summary,160M,32,arxiv,all,512,0,5,0
+summary,160M,32,arxiv,all,512,5,10,0
+summary,160M,32,arxiv,all,512,10,15,0
+summary,160M,32,arxiv,all,512,15,20,0
+summary,160M,32,arxiv,all,512,20,25,0
+summary,160M,32,arxiv,all,512,25,30,1
+summary,160M,32,arxiv,all,512,30,35,13
+summary,160M,32,arxiv,all,512,35,40,45
+summary,160M,32,arxiv,all,512,40,45,70
+summary,160M,32,arxiv,all,512,45,50,96
+summary,160M,32,arxiv,all,512,50,55,88
+summary,160M,32,arxiv,all,512,55,60,86
+summary,160M,32,arxiv,all,512,60,65,56
+summary,160M,32,arxiv,all,512,65,70,29
+summary,160M,32,arxiv,all,512,70,75,16
+summary,160M,32,arxiv,all,512,75,80,10
+summary,160M,32,arxiv,all,512,80,85,2
+summary,160M,32,arxiv,all,512,85,90,0
+summary,160M,32,arxiv,all,512,90,95,0
+summary,160M,32,arxiv,all,512,95,100,0
+summary,160M,32,arxiv,mastered,94,0,5,0
+summary,160M,32,arxiv,mastered,94,5,10,0
+summary,160M,32,arxiv,mastered,94,10,15,0
+summary,160M,32,arxiv,mastered,94,15,20,0
+summary,160M,32,arxiv,mastered,94,20,25,0
+summary,160M,32,arxiv,mastered,94,25,30,0
+summary,160M,32,arxiv,mastered,94,30,35,0
+summary,160M,32,arxiv,mastered,94,35,40,0
+summary,160M,32,arxiv,mastered,94,40,45,2
+summary,160M,32,arxiv,mastered,94,45,50,13
+summary,160M,32,arxiv,mastered,94,50,55,22
+summary,160M,32,arxiv,mastered,94,55,60,20
+summary,160M,32,arxiv,mastered,94,60,65,11
+summary,160M,32,arxiv,mastered,94,65,70,12
+summary,160M,32,arxiv,mastered,94,70,75,9
+summary,160M,32,arxiv,mastered,94,75,80,3
+summary,160M,32,arxiv,mastered,94,80,85,2
+summary,160M,32,arxiv,mastered,94,85,90,0
+summary,160M,32,arxiv,mastered,94,90,95,0
+summary,160M,32,arxiv,mastered,94,95,100,0
+summary,160M,32,arxiv,lost,94,0,5,0
+summary,160M,32,arxiv,lost,94,5,10,0
+summary,160M,32,arxiv,lost,94,10,15,0
+summary,160M,32,arxiv,lost,94,15,20,0
+summary,160M,32,arxiv,lost,94,20,25,0
+summary,160M,32,arxiv,lost,94,25,30,0
+summary,160M,32,arxiv,lost,94,30,35,0
+summary,160M,32,arxiv,lost,94,35,40,0
+summary,160M,32,arxiv,lost,94,40,45,2
+summary,160M,32,arxiv,lost,94,45,50,13
+summary,160M,32,arxiv,lost,94,50,55,22
+summary,160M,32,arxiv,lost,94,55,60,20
+summary,160M,32,arxiv,lost,94,60,65,11
+summary,160M,32,arxiv,lost,94,65,70,12
+summary,160M,32,arxiv,lost,94,70,75,9
+summary,160M,32,arxiv,lost,94,75,80,3
+summary,160M,32,arxiv,lost,94,80,85,2
+summary,160M,32,arxiv,lost,94,85,90,0
+summary,160M,32,arxiv,lost,94,90,95,0
+summary,160M,32,arxiv,lost,94,95,100,0
+summary,160M,80,all,all,2048,0,5,0
+summary,160M,80,all,all,2048,5,10,0
+summary,160M,80,all,all,2048,10,15,0
+summary,160M,80,all,all,2048,15,20,0
+summary,160M,80,all,all,2048,20,25,0
+summary,160M,80,all,all,2048,25,30,0
+summary,160M,80,all,all,2048,30,35,22
+summary,160M,80,all,all,2048,35,40,89
+summary,160M,80,all,all,2048,40,45,167
+summary,160M,80,all,all,2048,45,50,251
+summary,160M,80,all,all,2048,50,55,299
+summary,160M,80,all,all,2048,55,60,231
+summary,160M,80,all,all,2048,60,65,205
+summary,160M,80,all,all,2048,65,70,200
+summary,160M,80,all,all,2048,70,75,192
+summary,160M,80,all,all,2048,75,80,151
+summary,160M,80,all,all,2048,80,85,108
+summary,160M,80,all,all,2048,85,90,81
+summary,160M,80,all,all,2048,90,95,37
+summary,160M,80,all,all,2048,95,100,15
+summary,160M,80,all,mastered,488,0,5,0
+summary,160M,80,all,mastered,488,5,10,0
+summary,160M,80,all,mastered,488,10,15,0
+summary,160M,80,all,mastered,488,15,20,0
+summary,160M,80,all,mastered,488,20,25,0
+summary,160M,80,all,mastered,488,25,30,0
+summary,160M,80,all,mastered,488,30,35,0
+summary,160M,80,all,mastered,488,35,40,3
+summary,160M,80,all,mastered,488,40,45,10
+summary,160M,80,all,mastered,488,45,50,34
+summary,160M,80,all,mastered,488,50,55,47
+summary,160M,80,all,mastered,488,55,60,55
+summary,160M,80,all,mastered,488,60,65,56
+summary,160M,80,all,mastered,488,65,70,58
+summary,160M,80,all,mastered,488,70,75,66
+summary,160M,80,all,mastered,488,75,80,50
+summary,160M,80,all,mastered,488,80,85,48
+summary,160M,80,all,mastered,488,85,90,35
+summary,160M,80,all,mastered,488,90,95,19
+summary,160M,80,all,mastered,488,95,100,7
+summary,160M,80,all,lost,480,0,5,0
+summary,160M,80,all,lost,480,5,10,0
+summary,160M,80,all,lost,480,10,15,0
+summary,160M,80,all,lost,480,15,20,0
+summary,160M,80,all,lost,480,20,25,0
+summary,160M,80,all,lost,480,25,30,0
+summary,160M,80,all,lost,480,30,35,0
+summary,160M,80,all,lost,480,35,40,3
+summary,160M,80,all,lost,480,40,45,10
+summary,160M,80,all,lost,480,45,50,34
+summary,160M,80,all,lost,480,50,55,47
+summary,160M,80,all,lost,480,55,60,55
+summary,160M,80,all,lost,480,60,65,55
+summary,160M,80,all,lost,480,65,70,56
+summary,160M,80,all,lost,480,70,75,64
+summary,160M,80,all,lost,480,75,80,49
+summary,160M,80,all,lost,480,80,85,47
+summary,160M,80,all,lost,480,85,90,35
+summary,160M,80,all,lost,480,90,95,18
+summary,160M,80,all,lost,480,95,100,7
+summary,160M,80,cnn,all,512,0,5,0
+summary,160M,80,cnn,all,512,5,10,0
+summary,160M,80,cnn,all,512,10,15,0
+summary,160M,80,cnn,all,512,15,20,0
+summary,160M,80,cnn,all,512,20,25,0
+summary,160M,80,cnn,all,512,25,30,0
+summary,160M,80,cnn,all,512,30,35,7
+summary,160M,80,cnn,all,512,35,40,29
+summary,160M,80,cnn,all,512,40,45,49
+summary,160M,80,cnn,all,512,45,50,71
+summary,160M,80,cnn,all,512,50,55,77
+summary,160M,80,cnn,all,512,55,60,51
+summary,160M,80,cnn,all,512,60,65,40
+summary,160M,80,cnn,all,512,65,70,46
+summary,160M,80,cnn,all,512,70,75,42
+summary,160M,80,cnn,all,512,75,80,37
+summary,160M,80,cnn,all,512,80,85,29
+summary,160M,80,cnn,all,512,85,90,17
+summary,160M,80,cnn,all,512,90,95,11
+summary,160M,80,cnn,all,512,95,100,6
+summary,160M,80,cnn,mastered,136,0,5,0
+summary,160M,80,cnn,mastered,136,5,10,0
+summary,160M,80,cnn,mastered,136,10,15,0
+summary,160M,80,cnn,mastered,136,15,20,0
+summary,160M,80,cnn,mastered,136,20,25,0
+summary,160M,80,cnn,mastered,136,25,30,0
+summary,160M,80,cnn,mastered,136,30,35,0
+summary,160M,80,cnn,mastered,136,35,40,0
+summary,160M,80,cnn,mastered,136,40,45,2
+summary,160M,80,cnn,mastered,136,45,50,8
+summary,160M,80,cnn,mastered,136,50,55,11
+summary,160M,80,cnn,mastered,136,55,60,10
+summary,160M,80,cnn,mastered,136,60,65,11
+summary,160M,80,cnn,mastered,136,65,70,12
+summary,160M,80,cnn,mastered,136,70,75,21
+summary,160M,80,cnn,mastered,136,75,80,18
+summary,160M,80,cnn,mastered,136,80,85,17
+summary,160M,80,cnn,mastered,136,85,90,15
+summary,160M,80,cnn,mastered,136,90,95,9
+summary,160M,80,cnn,mastered,136,95,100,2
+summary,160M,80,cnn,lost,132,0,5,0
+summary,160M,80,cnn,lost,132,5,10,0
+summary,160M,80,cnn,lost,132,10,15,0
+summary,160M,80,cnn,lost,132,15,20,0
+summary,160M,80,cnn,lost,132,20,25,0
+summary,160M,80,cnn,lost,132,25,30,0
+summary,160M,80,cnn,lost,132,30,35,0
+summary,160M,80,cnn,lost,132,35,40,0
+summary,160M,80,cnn,lost,132,40,45,2
+summary,160M,80,cnn,lost,132,45,50,8
+summary,160M,80,cnn,lost,132,50,55,11
+summary,160M,80,cnn,lost,132,55,60,10
+summary,160M,80,cnn,lost,132,60,65,10
+summary,160M,80,cnn,lost,132,65,70,12
+summary,160M,80,cnn,lost,132,70,75,20
+summary,160M,80,cnn,lost,132,75,80,18
+summary,160M,80,cnn,lost,132,80,85,16
+summary,160M,80,cnn,lost,132,85,90,15
+summary,160M,80,cnn,lost,132,90,95,8
+summary,160M,80,cnn,lost,132,95,100,2
+summary,160M,80,xsum,all,512,0,5,0
+summary,160M,80,xsum,all,512,5,10,0
+summary,160M,80,xsum,all,512,10,15,0
+summary,160M,80,xsum,all,512,15,20,0
+summary,160M,80,xsum,all,512,20,25,0
+summary,160M,80,xsum,all,512,25,30,0
+summary,160M,80,xsum,all,512,30,35,7
+summary,160M,80,xsum,all,512,35,40,19
+summary,160M,80,xsum,all,512,40,45,38
+summary,160M,80,xsum,all,512,45,50,76
+summary,160M,80,xsum,all,512,50,55,86
+summary,160M,80,xsum,all,512,55,60,58
+summary,160M,80,xsum,all,512,60,65,45
+summary,160M,80,xsum,all,512,65,70,46
+summary,160M,80,xsum,all,512,70,75,47
+summary,160M,80,xsum,all,512,75,80,25
+summary,160M,80,xsum,all,512,80,85,28
+summary,160M,80,xsum,all,512,85,90,20
+summary,160M,80,xsum,all,512,90,95,12
+summary,160M,80,xsum,all,512,95,100,5
+summary,160M,80,xsum,mastered,203,0,5,0
+summary,160M,80,xsum,mastered,203,5,10,0
+summary,160M,80,xsum,mastered,203,10,15,0
+summary,160M,80,xsum,mastered,203,15,20,0
+summary,160M,80,xsum,mastered,203,20,25,0
+summary,160M,80,xsum,mastered,203,25,30,0
+summary,160M,80,xsum,mastered,203,30,35,0
+summary,160M,80,xsum,mastered,203,35,40,2
+summary,160M,80,xsum,mastered,203,40,45,5
+summary,160M,80,xsum,mastered,203,45,50,19
+summary,160M,80,xsum,mastered,203,50,55,19
+summary,160M,80,xsum,mastered,203,55,60,24
+summary,160M,80,xsum,mastered,203,60,65,24
+summary,160M,80,xsum,mastered,203,65,70,24
+summary,160M,80,xsum,mastered,203,70,75,24
+summary,160M,80,xsum,mastered,203,75,80,18
+summary,160M,80,xsum,mastered,203,80,85,19
+summary,160M,80,xsum,mastered,203,85,90,12
+summary,160M,80,xsum,mastered,203,90,95,9
+summary,160M,80,xsum,mastered,203,95,100,4
+summary,160M,80,xsum,lost,199,0,5,0
+summary,160M,80,xsum,lost,199,5,10,0
+summary,160M,80,xsum,lost,199,10,15,0
+summary,160M,80,xsum,lost,199,15,20,0
+summary,160M,80,xsum,lost,199,20,25,0
+summary,160M,80,xsum,lost,199,25,30,0
+summary,160M,80,xsum,lost,199,30,35,0
+summary,160M,80,xsum,lost,199,35,40,2
+summary,160M,80,xsum,lost,199,40,45,5
+summary,160M,80,xsum,lost,199,45,50,19
+summary,160M,80,xsum,lost,199,50,55,19
+summary,160M,80,xsum,lost,199,55,60,24
+summary,160M,80,xsum,lost,199,60,65,24
+summary,160M,80,xsum,lost,199,65,70,22
+summary,160M,80,xsum,lost,199,70,75,23
+summary,160M,80,xsum,lost,199,75,80,17
+summary,160M,80,xsum,lost,199,80,85,19
+summary,160M,80,xsum,lost,199,85,90,12
+summary,160M,80,xsum,lost,199,90,95,9
+summary,160M,80,xsum,lost,199,95,100,4
+summary,160M,80,dialog,all,512,0,5,0
+summary,160M,80,dialog,all,512,5,10,0
+summary,160M,80,dialog,all,512,10,15,0
+summary,160M,80,dialog,all,512,15,20,0
+summary,160M,80,dialog,all,512,20,25,0
+summary,160M,80,dialog,all,512,25,30,0
+summary,160M,80,dialog,all,512,30,35,0
+summary,160M,80,dialog,all,512,35,40,12
+summary,160M,80,dialog,all,512,40,45,16
+summary,160M,80,dialog,all,512,45,50,29
+summary,160M,80,dialog,all,512,50,55,39
+summary,160M,80,dialog,all,512,55,60,58
+summary,160M,80,dialog,all,512,60,65,54
+summary,160M,80,dialog,all,512,65,70,62
+summary,160M,80,dialog,all,512,70,75,69
+summary,160M,80,dialog,all,512,75,80,75
+summary,160M,80,dialog,all,512,80,85,39
+summary,160M,80,dialog,all,512,85,90,41
+summary,160M,80,dialog,all,512,90,95,14
+summary,160M,80,dialog,all,512,95,100,4
+summary,160M,80,dialog,mastered,55,0,5,0
+summary,160M,80,dialog,mastered,55,5,10,0
+summary,160M,80,dialog,mastered,55,10,15,0
+summary,160M,80,dialog,mastered,55,15,20,0
+summary,160M,80,dialog,mastered,55,20,25,0
+summary,160M,80,dialog,mastered,55,25,30,0
+summary,160M,80,dialog,mastered,55,30,35,0
+summary,160M,80,dialog,mastered,55,35,40,0
+summary,160M,80,dialog,mastered,55,40,45,0
+summary,160M,80,dialog,mastered,55,45,50,0
+summary,160M,80,dialog,mastered,55,50,55,1
+summary,160M,80,dialog,mastered,55,55,60,6
+summary,160M,80,dialog,mastered,55,60,65,6
+summary,160M,80,dialog,mastered,55,65,70,10
+summary,160M,80,dialog,mastered,55,70,75,11
+summary,160M,80,dialog,mastered,55,75,80,7
+summary,160M,80,dialog,mastered,55,80,85,7
+summary,160M,80,dialog,mastered,55,85,90,5
+summary,160M,80,dialog,mastered,55,90,95,1
+summary,160M,80,dialog,mastered,55,95,100,1
+summary,160M,80,dialog,lost,55,0,5,0
+summary,160M,80,dialog,lost,55,5,10,0
+summary,160M,80,dialog,lost,55,10,15,0
+summary,160M,80,dialog,lost,55,15,20,0
+summary,160M,80,dialog,lost,55,20,25,0
+summary,160M,80,dialog,lost,55,25,30,0
+summary,160M,80,dialog,lost,55,30,35,0
+summary,160M,80,dialog,lost,55,35,40,0
+summary,160M,80,dialog,lost,55,40,45,0
+summary,160M,80,dialog,lost,55,45,50,0
+summary,160M,80,dialog,lost,55,50,55,1
+summary,160M,80,dialog,lost,55,55,60,6
+summary,160M,80,dialog,lost,55,60,65,6
+summary,160M,80,dialog,lost,55,65,70,10
+summary,160M,80,dialog,lost,55,70,75,11
+summary,160M,80,dialog,lost,55,75,80,7
+summary,160M,80,dialog,lost,55,80,85,7
+summary,160M,80,dialog,lost,55,85,90,5
+summary,160M,80,dialog,lost,55,90,95,1
+summary,160M,80,dialog,lost,55,95,100,1
+summary,160M,80,arxiv,all,512,0,5,0
+summary,160M,80,arxiv,all,512,5,10,0
+summary,160M,80,arxiv,all,512,10,15,0
+summary,160M,80,arxiv,all,512,15,20,0
+summary,160M,80,arxiv,all,512,20,25,0
+summary,160M,80,arxiv,all,512,25,30,0
+summary,160M,80,arxiv,all,512,30,35,8
+summary,160M,80,arxiv,all,512,35,40,29
+summary,160M,80,arxiv,all,512,40,45,64
+summary,160M,80,arxiv,all,512,45,50,75
+summary,160M,80,arxiv,all,512,50,55,97
+summary,160M,80,arxiv,all,512,55,60,64
+summary,160M,80,arxiv,all,512,60,65,66
+summary,160M,80,arxiv,all,512,65,70,46
+summary,160M,80,arxiv,all,512,70,75,34
+summary,160M,80,arxiv,all,512,75,80,14
+summary,160M,80,arxiv,all,512,80,85,12
+summary,160M,80,arxiv,all,512,85,90,3
+summary,160M,80,arxiv,all,512,90,95,0
+summary,160M,80,arxiv,all,512,95,100,0
+summary,160M,80,arxiv,mastered,94,0,5,0
+summary,160M,80,arxiv,mastered,94,5,10,0
+summary,160M,80,arxiv,mastered,94,10,15,0
+summary,160M,80,arxiv,mastered,94,15,20,0
+summary,160M,80,arxiv,mastered,94,20,25,0
+summary,160M,80,arxiv,mastered,94,25,30,0
+summary,160M,80,arxiv,mastered,94,30,35,0
+summary,160M,80,arxiv,mastered,94,35,40,1
+summary,160M,80,arxiv,mastered,94,40,45,3
+summary,160M,80,arxiv,mastered,94,45,50,7
+summary,160M,80,arxiv,mastered,94,50,55,16
+summary,160M,80,arxiv,mastered,94,55,60,15
+summary,160M,80,arxiv,mastered,94,60,65,15
+summary,160M,80,arxiv,mastered,94,65,70,12
+summary,160M,80,arxiv,mastered,94,70,75,10
+summary,160M,80,arxiv,mastered,94,75,80,7
+summary,160M,80,arxiv,mastered,94,80,85,5
+summary,160M,80,arxiv,mastered,94,85,90,3
+summary,160M,80,arxiv,mastered,94,90,95,0
+summary,160M,80,arxiv,mastered,94,95,100,0
+summary,160M,80,arxiv,lost,94,0,5,0
+summary,160M,80,arxiv,lost,94,5,10,0
+summary,160M,80,arxiv,lost,94,10,15,0
+summary,160M,80,arxiv,lost,94,15,20,0
+summary,160M,80,arxiv,lost,94,20,25,0
+summary,160M,80,arxiv,lost,94,25,30,0
+summary,160M,80,arxiv,lost,94,30,35,0
+summary,160M,80,arxiv,lost,94,35,40,1
+summary,160M,80,arxiv,lost,94,40,45,3
+summary,160M,80,arxiv,lost,94,45,50,7
+summary,160M,80,arxiv,lost,94,50,55,16
+summary,160M,80,arxiv,lost,94,55,60,15
+summary,160M,80,arxiv,lost,94,60,65,15
+summary,160M,80,arxiv,lost,94,65,70,12
+summary,160M,80,arxiv,lost,94,70,75,10
+summary,160M,80,arxiv,lost,94,75,80,7
+summary,160M,80,arxiv,lost,94,80,85,5
+summary,160M,80,arxiv,lost,94,85,90,3
+summary,160M,80,arxiv,lost,94,90,95,0
+summary,160M,80,arxiv,lost,94,95,100,0
+summary,70M,8,all,all,2048,0,5,0
+summary,70M,8,all,all,2048,5,10,0
+summary,70M,8,all,all,2048,10,15,0
+summary,70M,8,all,all,2048,15,20,0
+summary,70M,8,all,all,2048,20,25,0
+summary,70M,8,all,all,2048,25,30,0
+summary,70M,8,all,all,2048,30,35,11
+summary,70M,8,all,all,2048,35,40,56
+summary,70M,8,all,all,2048,40,45,142
+summary,70M,8,all,all,2048,45,50,237
+summary,70M,8,all,all,2048,50,55,257
+summary,70M,8,all,all,2048,55,60,314
+summary,70M,8,all,all,2048,60,65,297
+summary,70M,8,all,all,2048,65,70,232
+summary,70M,8,all,all,2048,70,75,173
+summary,70M,8,all,all,2048,75,80,135
+summary,70M,8,all,all,2048,80,85,97
+summary,70M,8,all,all,2048,85,90,59
+summary,70M,8,all,all,2048,90,95,33
+summary,70M,8,all,all,2048,95,100,5
+summary,70M,8,all,mastered,532,0,5,0
+summary,70M,8,all,mastered,532,5,10,0
+summary,70M,8,all,mastered,532,10,15,0
+summary,70M,8,all,mastered,532,15,20,0
+summary,70M,8,all,mastered,532,20,25,0
+summary,70M,8,all,mastered,532,25,30,0
+summary,70M,8,all,mastered,532,30,35,0
+summary,70M,8,all,mastered,532,35,40,5
+summary,70M,8,all,mastered,532,40,45,12
+summary,70M,8,all,mastered,532,45,50,42
+summary,70M,8,all,mastered,532,50,55,59
+summary,70M,8,all,mastered,532,55,60,83
+summary,70M,8,all,mastered,532,60,65,79
+summary,70M,8,all,mastered,532,65,70,82
+summary,70M,8,all,mastered,532,70,75,59
+summary,70M,8,all,mastered,532,75,80,34
+summary,70M,8,all,mastered,532,80,85,40
+summary,70M,8,all,mastered,532,85,90,20
+summary,70M,8,all,mastered,532,90,95,16
+summary,70M,8,all,mastered,532,95,100,1
+summary,70M,8,all,lost,469,0,5,0
+summary,70M,8,all,lost,469,5,10,0
+summary,70M,8,all,lost,469,10,15,0
+summary,70M,8,all,lost,469,15,20,0
+summary,70M,8,all,lost,469,20,25,0
+summary,70M,8,all,lost,469,25,30,0
+summary,70M,8,all,lost,469,30,35,0
+summary,70M,8,all,lost,469,35,40,4
+summary,70M,8,all,lost,469,40,45,12
+summary,70M,8,all,lost,469,45,50,41
+summary,70M,8,all,lost,469,50,55,54
+summary,70M,8,all,lost,469,55,60,71
+summary,70M,8,all,lost,469,60,65,72
+summary,70M,8,all,lost,469,65,70,74
+summary,70M,8,all,lost,469,70,75,47
+summary,70M,8,all,lost,469,75,80,29
+summary,70M,8,all,lost,469,80,85,33
+summary,70M,8,all,lost,469,85,90,19
+summary,70M,8,all,lost,469,90,95,13
+summary,70M,8,all,lost,469,95,100,0
+summary,70M,8,cnn,all,512,0,5,0
+summary,70M,8,cnn,all,512,5,10,0
+summary,70M,8,cnn,all,512,10,15,0
+summary,70M,8,cnn,all,512,15,20,0
+summary,70M,8,cnn,all,512,20,25,0
+summary,70M,8,cnn,all,512,25,30,0
+summary,70M,8,cnn,all,512,30,35,4
+summary,70M,8,cnn,all,512,35,40,19
+summary,70M,8,cnn,all,512,40,45,36
+summary,70M,8,cnn,all,512,45,50,51
+summary,70M,8,cnn,all,512,50,55,51
+summary,70M,8,cnn,all,512,55,60,68
+summary,70M,8,cnn,all,512,60,65,75
+summary,70M,8,cnn,all,512,65,70,57
+summary,70M,8,cnn,all,512,70,75,51
+summary,70M,8,cnn,all,512,75,80,35
+summary,70M,8,cnn,all,512,80,85,32
+summary,70M,8,cnn,all,512,85,90,18
+summary,70M,8,cnn,all,512,90,95,13
+summary,70M,8,cnn,all,512,95,100,2
+summary,70M,8,cnn,mastered,155,0,5,0
+summary,70M,8,cnn,mastered,155,5,10,0
+summary,70M,8,cnn,mastered,155,10,15,0
+summary,70M,8,cnn,mastered,155,15,20,0
+summary,70M,8,cnn,mastered,155,20,25,0
+summary,70M,8,cnn,mastered,155,25,30,0
+summary,70M,8,cnn,mastered,155,30,35,0
+summary,70M,8,cnn,mastered,155,35,40,2
+summary,70M,8,cnn,mastered,155,40,45,2
+summary,70M,8,cnn,mastered,155,45,50,4
+summary,70M,8,cnn,mastered,155,50,55,14
+summary,70M,8,cnn,mastered,155,55,60,22
+summary,70M,8,cnn,mastered,155,60,65,18
+summary,70M,8,cnn,mastered,155,65,70,24
+summary,70M,8,cnn,mastered,155,70,75,23
+summary,70M,8,cnn,mastered,155,75,80,7
+summary,70M,8,cnn,mastered,155,80,85,19
+summary,70M,8,cnn,mastered,155,85,90,10
+summary,70M,8,cnn,mastered,155,90,95,9
+summary,70M,8,cnn,mastered,155,95,100,1
+summary,70M,8,cnn,lost,133,0,5,0
+summary,70M,8,cnn,lost,133,5,10,0
+summary,70M,8,cnn,lost,133,10,15,0
+summary,70M,8,cnn,lost,133,15,20,0
+summary,70M,8,cnn,lost,133,20,25,0
+summary,70M,8,cnn,lost,133,25,30,0
+summary,70M,8,cnn,lost,133,30,35,0
+summary,70M,8,cnn,lost,133,35,40,1
+summary,70M,8,cnn,lost,133,40,45,2
+summary,70M,8,cnn,lost,133,45,50,4
+summary,70M,8,cnn,lost,133,50,55,14
+summary,70M,8,cnn,lost,133,55,60,18
+summary,70M,8,cnn,lost,133,60,65,18
+summary,70M,8,cnn,lost,133,65,70,22
+summary,70M,8,cnn,lost,133,70,75,18
+summary,70M,8,cnn,lost,133,75,80,6
+summary,70M,8,cnn,lost,133,80,85,14
+summary,70M,8,cnn,lost,133,85,90,9
+summary,70M,8,cnn,lost,133,90,95,7
+summary,70M,8,cnn,lost,133,95,100,0
+summary,70M,8,xsum,all,512,0,5,0
+summary,70M,8,xsum,all,512,5,10,0
+summary,70M,8,xsum,all,512,10,15,0
+summary,70M,8,xsum,all,512,15,20,0
+summary,70M,8,xsum,all,512,20,25,0
+summary,70M,8,xsum,all,512,25,30,0
+summary,70M,8,xsum,all,512,30,35,0
+summary,70M,8,xsum,all,512,35,40,6
+summary,70M,8,xsum,all,512,40,45,22
+summary,70M,8,xsum,all,512,45,50,60
+summary,70M,8,xsum,all,512,50,55,67
+summary,70M,8,xsum,all,512,55,60,84
+summary,70M,8,xsum,all,512,60,65,88
+summary,70M,8,xsum,all,512,65,70,67
+summary,70M,8,xsum,all,512,70,75,41
+summary,70M,8,xsum,all,512,75,80,34
+summary,70M,8,xsum,all,512,80,85,23
+summary,70M,8,xsum,all,512,85,90,14
+summary,70M,8,xsum,all,512,90,95,6
+summary,70M,8,xsum,all,512,95,100,0
+summary,70M,8,xsum,mastered,244,0,5,0
+summary,70M,8,xsum,mastered,244,5,10,0
+summary,70M,8,xsum,mastered,244,10,15,0
+summary,70M,8,xsum,mastered,244,15,20,0
+summary,70M,8,xsum,mastered,244,20,25,0
+summary,70M,8,xsum,mastered,244,25,30,0
+summary,70M,8,xsum,mastered,244,30,35,0
+summary,70M,8,xsum,mastered,244,35,40,1
+summary,70M,8,xsum,mastered,244,40,45,6
+summary,70M,8,xsum,mastered,244,45,50,24
+summary,70M,8,xsum,mastered,244,50,55,34
+summary,70M,8,xsum,mastered,244,55,60,30
+summary,70M,8,xsum,mastered,244,60,65,45
+summary,70M,8,xsum,mastered,244,65,70,37
+summary,70M,8,xsum,mastered,244,70,75,23
+summary,70M,8,xsum,mastered,244,75,80,19
+summary,70M,8,xsum,mastered,244,80,85,12
+summary,70M,8,xsum,mastered,244,85,90,9
+summary,70M,8,xsum,mastered,244,90,95,4
+summary,70M,8,xsum,mastered,244,95,100,0
+summary,70M,8,xsum,lost,207,0,5,0
+summary,70M,8,xsum,lost,207,5,10,0
+summary,70M,8,xsum,lost,207,10,15,0
+summary,70M,8,xsum,lost,207,15,20,0
+summary,70M,8,xsum,lost,207,20,25,0
+summary,70M,8,xsum,lost,207,25,30,0
+summary,70M,8,xsum,lost,207,30,35,0
+summary,70M,8,xsum,lost,207,35,40,1
+summary,70M,8,xsum,lost,207,40,45,6
+summary,70M,8,xsum,lost,207,45,50,23
+summary,70M,8,xsum,lost,207,50,55,29
+summary,70M,8,xsum,lost,207,55,60,23
+summary,70M,8,xsum,lost,207,60,65,39
+summary,70M,8,xsum,lost,207,65,70,31
+summary,70M,8,xsum,lost,207,70,75,17
+summary,70M,8,xsum,lost,207,75,80,16
+summary,70M,8,xsum,lost,207,80,85,10
+summary,70M,8,xsum,lost,207,85,90,9
+summary,70M,8,xsum,lost,207,90,95,3
+summary,70M,8,xsum,lost,207,95,100,0
+summary,70M,8,dialog,all,512,0,5,0
+summary,70M,8,dialog,all,512,5,10,0
+summary,70M,8,dialog,all,512,10,15,0
+summary,70M,8,dialog,all,512,15,20,0
+summary,70M,8,dialog,all,512,20,25,0
+summary,70M,8,dialog,all,512,25,30,0
+summary,70M,8,dialog,all,512,30,35,0
+summary,70M,8,dialog,all,512,35,40,4
+summary,70M,8,dialog,all,512,40,45,9
+summary,70M,8,dialog,all,512,45,50,26
+summary,70M,8,dialog,all,512,50,55,46
+summary,70M,8,dialog,all,512,55,60,78
+summary,70M,8,dialog,all,512,60,65,79
+summary,70M,8,dialog,all,512,65,70,68
+summary,70M,8,dialog,all,512,70,75,66
+summary,70M,8,dialog,all,512,75,80,55
+summary,70M,8,dialog,all,512,80,85,39
+summary,70M,8,dialog,all,512,85,90,26
+summary,70M,8,dialog,all,512,90,95,14
+summary,70M,8,dialog,all,512,95,100,2
+summary,70M,8,dialog,mastered,46,0,5,0
+summary,70M,8,dialog,mastered,46,5,10,0
+summary,70M,8,dialog,mastered,46,10,15,0
+summary,70M,8,dialog,mastered,46,15,20,0
+summary,70M,8,dialog,mastered,46,20,25,0
+summary,70M,8,dialog,mastered,46,25,30,0
+summary,70M,8,dialog,mastered,46,30,35,0
+summary,70M,8,dialog,mastered,46,35,40,0
+summary,70M,8,dialog,mastered,46,40,45,0
+summary,70M,8,dialog,mastered,46,45,50,0
+summary,70M,8,dialog,mastered,46,50,55,3
+summary,70M,8,dialog,mastered,46,55,60,8
+summary,70M,8,dialog,mastered,46,60,65,4
+summary,70M,8,dialog,mastered,46,65,70,11
+summary,70M,8,dialog,mastered,46,70,75,7
+summary,70M,8,dialog,mastered,46,75,80,2
+summary,70M,8,dialog,mastered,46,80,85,7
+summary,70M,8,dialog,mastered,46,85,90,1
+summary,70M,8,dialog,mastered,46,90,95,3
+summary,70M,8,dialog,mastered,46,95,100,0
+summary,70M,8,dialog,lost,44,0,5,0
+summary,70M,8,dialog,lost,44,5,10,0
+summary,70M,8,dialog,lost,44,10,15,0
+summary,70M,8,dialog,lost,44,15,20,0
+summary,70M,8,dialog,lost,44,20,25,0
+summary,70M,8,dialog,lost,44,25,30,0
+summary,70M,8,dialog,lost,44,30,35,0
+summary,70M,8,dialog,lost,44,35,40,0
+summary,70M,8,dialog,lost,44,40,45,0
+summary,70M,8,dialog,lost,44,45,50,0
+summary,70M,8,dialog,lost,44,50,55,3
+summary,70M,8,dialog,lost,44,55,60,7
+summary,70M,8,dialog,lost,44,60,65,4
+summary,70M,8,dialog,lost,44,65,70,11
+summary,70M,8,dialog,lost,44,70,75,6
+summary,70M,8,dialog,lost,44,75,80,2
+summary,70M,8,dialog,lost,44,80,85,7
+summary,70M,8,dialog,lost,44,85,90,1
+summary,70M,8,dialog,lost,44,90,95,3
+summary,70M,8,dialog,lost,44,95,100,0
+summary,70M,8,arxiv,all,512,0,5,0
+summary,70M,8,arxiv,all,512,5,10,0
+summary,70M,8,arxiv,all,512,10,15,0
+summary,70M,8,arxiv,all,512,15,20,0
+summary,70M,8,arxiv,all,512,20,25,0
+summary,70M,8,arxiv,all,512,25,30,0
+summary,70M,8,arxiv,all,512,30,35,7
+summary,70M,8,arxiv,all,512,35,40,27
+summary,70M,8,arxiv,all,512,40,45,75
+summary,70M,8,arxiv,all,512,45,50,100
+summary,70M,8,arxiv,all,512,50,55,93
+summary,70M,8,arxiv,all,512,55,60,84
+summary,70M,8,arxiv,all,512,60,65,55
+summary,70M,8,arxiv,all,512,65,70,40
+summary,70M,8,arxiv,all,512,70,75,15
+summary,70M,8,arxiv,all,512,75,80,11
+summary,70M,8,arxiv,all,512,80,85,3
+summary,70M,8,arxiv,all,512,85,90,1
+summary,70M,8,arxiv,all,512,90,95,0
+summary,70M,8,arxiv,all,512,95,100,1
+summary,70M,8,arxiv,mastered,87,0,5,0
+summary,70M,8,arxiv,mastered,87,5,10,0
+summary,70M,8,arxiv,mastered,87,10,15,0
+summary,70M,8,arxiv,mastered,87,15,20,0
+summary,70M,8,arxiv,mastered,87,20,25,0
+summary,70M,8,arxiv,mastered,87,25,30,0
+summary,70M,8,arxiv,mastered,87,30,35,0
+summary,70M,8,arxiv,mastered,87,35,40,2
+summary,70M,8,arxiv,mastered,87,40,45,4
+summary,70M,8,arxiv,mastered,87,45,50,14
+summary,70M,8,arxiv,mastered,87,50,55,8
+summary,70M,8,arxiv,mastered,87,55,60,23
+summary,70M,8,arxiv,mastered,87,60,65,12
+summary,70M,8,arxiv,mastered,87,65,70,10
+summary,70M,8,arxiv,mastered,87,70,75,6
+summary,70M,8,arxiv,mastered,87,75,80,6
+summary,70M,8,arxiv,mastered,87,80,85,2
+summary,70M,8,arxiv,mastered,87,85,90,0
+summary,70M,8,arxiv,mastered,87,90,95,0
+summary,70M,8,arxiv,mastered,87,95,100,0
+summary,70M,8,arxiv,lost,85,0,5,0
+summary,70M,8,arxiv,lost,85,5,10,0
+summary,70M,8,arxiv,lost,85,10,15,0
+summary,70M,8,arxiv,lost,85,15,20,0
+summary,70M,8,arxiv,lost,85,20,25,0
+summary,70M,8,arxiv,lost,85,25,30,0
+summary,70M,8,arxiv,lost,85,30,35,0
+summary,70M,8,arxiv,lost,85,35,40,2
+summary,70M,8,arxiv,lost,85,40,45,4
+summary,70M,8,arxiv,lost,85,45,50,14
+summary,70M,8,arxiv,lost,85,50,55,8
+summary,70M,8,arxiv,lost,85,55,60,23
+summary,70M,8,arxiv,lost,85,60,65,11
+summary,70M,8,arxiv,lost,85,65,70,10
+summary,70M,8,arxiv,lost,85,70,75,6
+summary,70M,8,arxiv,lost,85,75,80,5
+summary,70M,8,arxiv,lost,85,80,85,2
+summary,70M,8,arxiv,lost,85,85,90,0
+summary,70M,8,arxiv,lost,85,90,95,0
+summary,70M,8,arxiv,lost,85,95,100,0
+summary,70M,32,all,all,2048,0,5,0
+summary,70M,32,all,all,2048,5,10,0
+summary,70M,32,all,all,2048,10,15,0
+summary,70M,32,all,all,2048,15,20,0
+summary,70M,32,all,all,2048,20,25,0
+summary,70M,32,all,all,2048,25,30,5
+summary,70M,32,all,all,2048,30,35,16
+summary,70M,32,all,all,2048,35,40,73
+summary,70M,32,all,all,2048,40,45,172
+summary,70M,32,all,all,2048,45,50,278
+summary,70M,32,all,all,2048,50,55,304
+summary,70M,32,all,all,2048,55,60,312
+summary,70M,32,all,all,2048,60,65,245
+summary,70M,32,all,all,2048,65,70,225
+summary,70M,32,all,all,2048,70,75,165
+summary,70M,32,all,all,2048,75,80,115
+summary,70M,32,all,all,2048,80,85,80
+summary,70M,32,all,all,2048,85,90,39
+summary,70M,32,all,all,2048,90,95,17
+summary,70M,32,all,all,2048,95,100,2
+summary,70M,32,all,mastered,532,0,5,0
+summary,70M,32,all,mastered,532,5,10,0
+summary,70M,32,all,mastered,532,10,15,0
+summary,70M,32,all,mastered,532,15,20,0
+summary,70M,32,all,mastered,532,20,25,0
+summary,70M,32,all,mastered,532,25,30,0
+summary,70M,32,all,mastered,532,30,35,0
+summary,70M,32,all,mastered,532,35,40,6
+summary,70M,32,all,mastered,532,40,45,29
+summary,70M,32,all,mastered,532,45,50,53
+summary,70M,32,all,mastered,532,50,55,78
+summary,70M,32,all,mastered,532,55,60,97
+summary,70M,32,all,mastered,532,60,65,74
+summary,70M,32,all,mastered,532,65,70,80
+summary,70M,32,all,mastered,532,70,75,49
+summary,70M,32,all,mastered,532,75,80,33
+summary,70M,32,all,mastered,532,80,85,15
+summary,70M,32,all,mastered,532,85,90,11
+summary,70M,32,all,mastered,532,90,95,7
+summary,70M,32,all,mastered,532,95,100,0
+summary,70M,32,all,lost,515,0,5,0
+summary,70M,32,all,lost,515,5,10,0
+summary,70M,32,all,lost,515,10,15,0
+summary,70M,32,all,lost,515,15,20,0
+summary,70M,32,all,lost,515,20,25,0
+summary,70M,32,all,lost,515,25,30,0
+summary,70M,32,all,lost,515,30,35,0
+summary,70M,32,all,lost,515,35,40,5
+summary,70M,32,all,lost,515,40,45,28
+summary,70M,32,all,lost,515,45,50,50
+summary,70M,32,all,lost,515,50,55,77
+summary,70M,32,all,lost,515,55,60,95
+summary,70M,32,all,lost,515,60,65,70
+summary,70M,32,all,lost,515,65,70,79
+summary,70M,32,all,lost,515,70,75,48
+summary,70M,32,all,lost,515,75,80,32
+summary,70M,32,all,lost,515,80,85,15
+summary,70M,32,all,lost,515,85,90,11
+summary,70M,32,all,lost,515,90,95,5
+summary,70M,32,all,lost,515,95,100,0
+summary,70M,32,cnn,all,512,0,5,0
+summary,70M,32,cnn,all,512,5,10,0
+summary,70M,32,cnn,all,512,10,15,0
+summary,70M,32,cnn,all,512,15,20,0
+summary,70M,32,cnn,all,512,20,25,0
+summary,70M,32,cnn,all,512,25,30,5
+summary,70M,32,cnn,all,512,30,35,8
+summary,70M,32,cnn,all,512,35,40,21
+summary,70M,32,cnn,all,512,40,45,46
+summary,70M,32,cnn,all,512,45,50,65
+summary,70M,32,cnn,all,512,50,55,70
+summary,70M,32,cnn,all,512,55,60,81
+summary,70M,32,cnn,all,512,60,65,50
+summary,70M,32,cnn,all,512,65,70,61
+summary,70M,32,cnn,all,512,70,75,37
+summary,70M,32,cnn,all,512,75,80,26
+summary,70M,32,cnn,all,512,80,85,28
+summary,70M,32,cnn,all,512,85,90,7
+summary,70M,32,cnn,all,512,90,95,7
+summary,70M,32,cnn,all,512,95,100,0
+summary,70M,32,cnn,mastered,155,0,5,0
+summary,70M,32,cnn,mastered,155,5,10,0
+summary,70M,32,cnn,mastered,155,10,15,0
+summary,70M,32,cnn,mastered,155,15,20,0
+summary,70M,32,cnn,mastered,155,20,25,0
+summary,70M,32,cnn,mastered,155,25,30,0
+summary,70M,32,cnn,mastered,155,30,35,0
+summary,70M,32,cnn,mastered,155,35,40,0
+summary,70M,32,cnn,mastered,155,40,45,5
+summary,70M,32,cnn,mastered,155,45,50,12
+summary,70M,32,cnn,mastered,155,50,55,19
+summary,70M,32,cnn,mastered,155,55,60,27
+summary,70M,32,cnn,mastered,155,60,65,18
+summary,70M,32,cnn,mastered,155,65,70,27
+summary,70M,32,cnn,mastered,155,70,75,20
+summary,70M,32,cnn,mastered,155,75,80,10
+summary,70M,32,cnn,mastered,155,80,85,10
+summary,70M,32,cnn,mastered,155,85,90,3
+summary,70M,32,cnn,mastered,155,90,95,4
+summary,70M,32,cnn,mastered,155,95,100,0
+summary,70M,32,cnn,lost,152,0,5,0
+summary,70M,32,cnn,lost,152,5,10,0
+summary,70M,32,cnn,lost,152,10,15,0
+summary,70M,32,cnn,lost,152,15,20,0
+summary,70M,32,cnn,lost,152,20,25,0
+summary,70M,32,cnn,lost,152,25,30,0
+summary,70M,32,cnn,lost,152,30,35,0
+summary,70M,32,cnn,lost,152,35,40,0
+summary,70M,32,cnn,lost,152,40,45,5
+summary,70M,32,cnn,lost,152,45,50,12
+summary,70M,32,cnn,lost,152,50,55,19
+summary,70M,32,cnn,lost,152,55,60,27
+summary,70M,32,cnn,lost,152,60,65,18
+summary,70M,32,cnn,lost,152,65,70,27
+summary,70M,32,cnn,lost,152,70,75,20
+summary,70M,32,cnn,lost,152,75,80,9
+summary,70M,32,cnn,lost,152,80,85,10
+summary,70M,32,cnn,lost,152,85,90,3
+summary,70M,32,cnn,lost,152,90,95,2
+summary,70M,32,cnn,lost,152,95,100,0
+summary,70M,32,xsum,all,512,0,5,0
+summary,70M,32,xsum,all,512,5,10,0
+summary,70M,32,xsum,all,512,10,15,0
+summary,70M,32,xsum,all,512,15,20,0
+summary,70M,32,xsum,all,512,20,25,0
+summary,70M,32,xsum,all,512,25,30,0
+summary,70M,32,xsum,all,512,30,35,0
+summary,70M,32,xsum,all,512,35,40,13
+summary,70M,32,xsum,all,512,40,45,32
+summary,70M,32,xsum,all,512,45,50,64
+summary,70M,32,xsum,all,512,50,55,95
+summary,70M,32,xsum,all,512,55,60,87
+summary,70M,32,xsum,all,512,60,65,73
+summary,70M,32,xsum,all,512,65,70,65
+summary,70M,32,xsum,all,512,70,75,39
+summary,70M,32,xsum,all,512,75,80,24
+summary,70M,32,xsum,all,512,80,85,10
+summary,70M,32,xsum,all,512,85,90,7
+summary,70M,32,xsum,all,512,90,95,3
+summary,70M,32,xsum,all,512,95,100,0
+summary,70M,32,xsum,mastered,244,0,5,0
+summary,70M,32,xsum,mastered,244,5,10,0
+summary,70M,32,xsum,mastered,244,10,15,0
+summary,70M,32,xsum,mastered,244,15,20,0
+summary,70M,32,xsum,mastered,244,20,25,0
+summary,70M,32,xsum,mastered,244,25,30,0
+summary,70M,32,xsum,mastered,244,30,35,0
+summary,70M,32,xsum,mastered,244,35,40,3
+summary,70M,32,xsum,mastered,244,40,45,11
+summary,70M,32,xsum,mastered,244,45,50,31
+summary,70M,32,xsum,mastered,244,50,55,34
+summary,70M,32,xsum,mastered,244,55,60,45
+summary,70M,32,xsum,mastered,244,60,65,40
+summary,70M,32,xsum,mastered,244,65,70,39
+summary,70M,32,xsum,mastered,244,70,75,21
+summary,70M,32,xsum,mastered,244,75,80,10
+summary,70M,32,xsum,mastered,244,80,85,3
+summary,70M,32,xsum,mastered,244,85,90,4
+summary,70M,32,xsum,mastered,244,90,95,3
+summary,70M,32,xsum,mastered,244,95,100,0
+summary,70M,32,xsum,lost,230,0,5,0
+summary,70M,32,xsum,lost,230,5,10,0
+summary,70M,32,xsum,lost,230,10,15,0
+summary,70M,32,xsum,lost,230,15,20,0
+summary,70M,32,xsum,lost,230,20,25,0
+summary,70M,32,xsum,lost,230,25,30,0
+summary,70M,32,xsum,lost,230,30,35,0
+summary,70M,32,xsum,lost,230,35,40,2
+summary,70M,32,xsum,lost,230,40,45,10
+summary,70M,32,xsum,lost,230,45,50,28
+summary,70M,32,xsum,lost,230,50,55,33
+summary,70M,32,xsum,lost,230,55,60,43
+summary,70M,32,xsum,lost,230,60,65,36
+summary,70M,32,xsum,lost,230,65,70,38
+summary,70M,32,xsum,lost,230,70,75,20
+summary,70M,32,xsum,lost,230,75,80,10
+summary,70M,32,xsum,lost,230,80,85,3
+summary,70M,32,xsum,lost,230,85,90,4
+summary,70M,32,xsum,lost,230,90,95,3
+summary,70M,32,xsum,lost,230,95,100,0
+summary,70M,32,dialog,all,512,0,5,0
+summary,70M,32,dialog,all,512,5,10,0
+summary,70M,32,dialog,all,512,10,15,0
+summary,70M,32,dialog,all,512,15,20,0
+summary,70M,32,dialog,all,512,20,25,0
+summary,70M,32,dialog,all,512,25,30,0
+summary,70M,32,dialog,all,512,30,35,0
+summary,70M,32,dialog,all,512,35,40,1
+summary,70M,32,dialog,all,512,40,45,10
+summary,70M,32,dialog,all,512,45,50,30
+summary,70M,32,dialog,all,512,50,55,41
+summary,70M,32,dialog,all,512,55,60,60
+summary,70M,32,dialog,all,512,60,65,80
+summary,70M,32,dialog,all,512,65,70,81
+summary,70M,32,dialog,all,512,70,75,76
+summary,70M,32,dialog,all,512,75,80,59
+summary,70M,32,dialog,all,512,80,85,42
+summary,70M,32,dialog,all,512,85,90,24
+summary,70M,32,dialog,all,512,90,95,7
+summary,70M,32,dialog,all,512,95,100,1
+summary,70M,32,dialog,mastered,46,0,5,0
+summary,70M,32,dialog,mastered,46,5,10,0
+summary,70M,32,dialog,mastered,46,10,15,0
+summary,70M,32,dialog,mastered,46,15,20,0
+summary,70M,32,dialog,mastered,46,20,25,0
+summary,70M,32,dialog,mastered,46,25,30,0
+summary,70M,32,dialog,mastered,46,30,35,0
+summary,70M,32,dialog,mastered,46,35,40,0
+summary,70M,32,dialog,mastered,46,40,45,0
+summary,70M,32,dialog,mastered,46,45,50,0
+summary,70M,32,dialog,mastered,46,50,55,4
+summary,70M,32,dialog,mastered,46,55,60,5
+summary,70M,32,dialog,mastered,46,60,65,9
+summary,70M,32,dialog,mastered,46,65,70,7
+summary,70M,32,dialog,mastered,46,70,75,6
+summary,70M,32,dialog,mastered,46,75,80,10
+summary,70M,32,dialog,mastered,46,80,85,2
+summary,70M,32,dialog,mastered,46,85,90,3
+summary,70M,32,dialog,mastered,46,90,95,0
+summary,70M,32,dialog,mastered,46,95,100,0
+summary,70M,32,dialog,lost,46,0,5,0
+summary,70M,32,dialog,lost,46,5,10,0
+summary,70M,32,dialog,lost,46,10,15,0
+summary,70M,32,dialog,lost,46,15,20,0
+summary,70M,32,dialog,lost,46,20,25,0
+summary,70M,32,dialog,lost,46,25,30,0
+summary,70M,32,dialog,lost,46,30,35,0
+summary,70M,32,dialog,lost,46,35,40,0
+summary,70M,32,dialog,lost,46,40,45,0
+summary,70M,32,dialog,lost,46,45,50,0
+summary,70M,32,dialog,lost,46,50,55,4
+summary,70M,32,dialog,lost,46,55,60,5
+summary,70M,32,dialog,lost,46,60,65,9
+summary,70M,32,dialog,lost,46,65,70,7
+summary,70M,32,dialog,lost,46,70,75,6
+summary,70M,32,dialog,lost,46,75,80,10
+summary,70M,32,dialog,lost,46,80,85,2
+summary,70M,32,dialog,lost,46,85,90,3
+summary,70M,32,dialog,lost,46,90,95,0
+summary,70M,32,dialog,lost,46,95,100,0
+summary,70M,32,arxiv,all,512,0,5,0
+summary,70M,32,arxiv,all,512,5,10,0
+summary,70M,32,arxiv,all,512,10,15,0
+summary,70M,32,arxiv,all,512,15,20,0
+summary,70M,32,arxiv,all,512,20,25,0
+summary,70M,32,arxiv,all,512,25,30,0
+summary,70M,32,arxiv,all,512,30,35,8
+summary,70M,32,arxiv,all,512,35,40,38
+summary,70M,32,arxiv,all,512,40,45,84
+summary,70M,32,arxiv,all,512,45,50,119
+summary,70M,32,arxiv,all,512,50,55,98
+summary,70M,32,arxiv,all,512,55,60,84
+summary,70M,32,arxiv,all,512,60,65,42
+summary,70M,32,arxiv,all,512,65,70,18
+summary,70M,32,arxiv,all,512,70,75,13
+summary,70M,32,arxiv,all,512,75,80,6
+summary,70M,32,arxiv,all,512,80,85,0
+summary,70M,32,arxiv,all,512,85,90,1
+summary,70M,32,arxiv,all,512,90,95,0
+summary,70M,32,arxiv,all,512,95,100,1
+summary,70M,32,arxiv,mastered,87,0,5,0
+summary,70M,32,arxiv,mastered,87,5,10,0
+summary,70M,32,arxiv,mastered,87,10,15,0
+summary,70M,32,arxiv,mastered,87,15,20,0
+summary,70M,32,arxiv,mastered,87,20,25,0
+summary,70M,32,arxiv,mastered,87,25,30,0
+summary,70M,32,arxiv,mastered,87,30,35,0
+summary,70M,32,arxiv,mastered,87,35,40,3
+summary,70M,32,arxiv,mastered,87,40,45,13
+summary,70M,32,arxiv,mastered,87,45,50,10
+summary,70M,32,arxiv,mastered,87,50,55,21
+summary,70M,32,arxiv,mastered,87,55,60,20
+summary,70M,32,arxiv,mastered,87,60,65,7
+summary,70M,32,arxiv,mastered,87,65,70,7
+summary,70M,32,arxiv,mastered,87,70,75,2
+summary,70M,32,arxiv,mastered,87,75,80,3
+summary,70M,32,arxiv,mastered,87,80,85,0
+summary,70M,32,arxiv,mastered,87,85,90,1
+summary,70M,32,arxiv,mastered,87,90,95,0
+summary,70M,32,arxiv,mastered,87,95,100,0
+summary,70M,32,arxiv,lost,87,0,5,0
+summary,70M,32,arxiv,lost,87,5,10,0
+summary,70M,32,arxiv,lost,87,10,15,0
+summary,70M,32,arxiv,lost,87,15,20,0
+summary,70M,32,arxiv,lost,87,20,25,0
+summary,70M,32,arxiv,lost,87,25,30,0
+summary,70M,32,arxiv,lost,87,30,35,0
+summary,70M,32,arxiv,lost,87,35,40,3
+summary,70M,32,arxiv,lost,87,40,45,13
+summary,70M,32,arxiv,lost,87,45,50,10
+summary,70M,32,arxiv,lost,87,50,55,21
+summary,70M,32,arxiv,lost,87,55,60,20
+summary,70M,32,arxiv,lost,87,60,65,7
+summary,70M,32,arxiv,lost,87,65,70,7
+summary,70M,32,arxiv,lost,87,70,75,2
+summary,70M,32,arxiv,lost,87,75,80,3
+summary,70M,32,arxiv,lost,87,80,85,0
+summary,70M,32,arxiv,lost,87,85,90,1
+summary,70M,32,arxiv,lost,87,90,95,0
+summary,70M,32,arxiv,lost,87,95,100,0
+summary,70M,80,all,all,2048,0,5,0
+summary,70M,80,all,all,2048,5,10,0
+summary,70M,80,all,all,2048,10,15,0
+summary,70M,80,all,all,2048,15,20,0
+summary,70M,80,all,all,2048,20,25,0
+summary,70M,80,all,all,2048,25,30,2
+summary,70M,80,all,all,2048,30,35,15
+summary,70M,80,all,all,2048,35,40,68
+summary,70M,80,all,all,2048,40,45,146
+summary,70M,80,all,all,2048,45,50,217
+summary,70M,80,all,all,2048,50,55,248
+summary,70M,80,all,all,2048,55,60,299
+summary,70M,80,all,all,2048,60,65,267
+summary,70M,80,all,all,2048,65,70,245
+summary,70M,80,all,all,2048,70,75,190
+summary,70M,80,all,all,2048,75,80,141
+summary,70M,80,all,all,2048,80,85,92
+summary,70M,80,all,all,2048,85,90,82
+summary,70M,80,all,all,2048,90,95,28
+summary,70M,80,all,all,2048,95,100,8
+summary,70M,80,all,mastered,532,0,5,0
+summary,70M,80,all,mastered,532,5,10,0
+summary,70M,80,all,mastered,532,10,15,0
+summary,70M,80,all,mastered,532,15,20,0
+summary,70M,80,all,mastered,532,20,25,0
+summary,70M,80,all,mastered,532,25,30,0
+summary,70M,80,all,mastered,532,30,35,0
+summary,70M,80,all,mastered,532,35,40,4
+summary,70M,80,all,mastered,532,40,45,18
+summary,70M,80,all,mastered,532,45,50,37
+summary,70M,80,all,mastered,532,50,55,64
+summary,70M,80,all,mastered,532,55,60,83
+summary,70M,80,all,mastered,532,60,65,76
+summary,70M,80,all,mastered,532,65,70,79
+summary,70M,80,all,mastered,532,70,75,59
+summary,70M,80,all,mastered,532,75,80,42
+summary,70M,80,all,mastered,532,80,85,36
+summary,70M,80,all,mastered,532,85,90,24
+summary,70M,80,all,mastered,532,90,95,7
+summary,70M,80,all,mastered,532,95,100,3
+summary,70M,80,all,lost,528,0,5,0
+summary,70M,80,all,lost,528,5,10,0
+summary,70M,80,all,lost,528,10,15,0
+summary,70M,80,all,lost,528,15,20,0
+summary,70M,80,all,lost,528,20,25,0
+summary,70M,80,all,lost,528,25,30,0
+summary,70M,80,all,lost,528,30,35,0
+summary,70M,80,all,lost,528,35,40,4
+summary,70M,80,all,lost,528,40,45,18
+summary,70M,80,all,lost,528,45,50,36
+summary,70M,80,all,lost,528,50,55,64
+summary,70M,80,all,lost,528,55,60,83
+summary,70M,80,all,lost,528,60,65,76
+summary,70M,80,all,lost,528,65,70,79
+summary,70M,80,all,lost,528,70,75,58
+summary,70M,80,all,lost,528,75,80,41
+summary,70M,80,all,lost,528,80,85,35
+summary,70M,80,all,lost,528,85,90,24
+summary,70M,80,all,lost,528,90,95,7
+summary,70M,80,all,lost,528,95,100,3
+summary,70M,80,cnn,all,512,0,5,0
+summary,70M,80,cnn,all,512,5,10,0
+summary,70M,80,cnn,all,512,10,15,0
+summary,70M,80,cnn,all,512,15,20,0
+summary,70M,80,cnn,all,512,20,25,0
+summary,70M,80,cnn,all,512,25,30,2
+summary,70M,80,cnn,all,512,30,35,10
+summary,70M,80,cnn,all,512,35,40,34
+summary,70M,80,cnn,all,512,40,45,32
+summary,70M,80,cnn,all,512,45,50,55
+summary,70M,80,cnn,all,512,50,55,52
+summary,70M,80,cnn,all,512,55,60,64
+summary,70M,80,cnn,all,512,60,65,55
+summary,70M,80,cnn,all,512,65,70,56
+summary,70M,80,cnn,all,512,70,75,45
+summary,70M,80,cnn,all,512,75,80,44
+summary,70M,80,cnn,all,512,80,85,28
+summary,70M,80,cnn,all,512,85,90,24
+summary,70M,80,cnn,all,512,90,95,10
+summary,70M,80,cnn,all,512,95,100,1
+summary,70M,80,cnn,mastered,155,0,5,0
+summary,70M,80,cnn,mastered,155,5,10,0
+summary,70M,80,cnn,mastered,155,10,15,0
+summary,70M,80,cnn,mastered,155,15,20,0
+summary,70M,80,cnn,mastered,155,20,25,0
+summary,70M,80,cnn,mastered,155,25,30,0
+summary,70M,80,cnn,mastered,155,30,35,0
+summary,70M,80,cnn,mastered,155,35,40,1
+summary,70M,80,cnn,mastered,155,40,45,2
+summary,70M,80,cnn,mastered,155,45,50,11
+summary,70M,80,cnn,mastered,155,50,55,14
+summary,70M,80,cnn,mastered,155,55,60,18
+summary,70M,80,cnn,mastered,155,60,65,20
+summary,70M,80,cnn,mastered,155,65,70,21
+summary,70M,80,cnn,mastered,155,70,75,18
+summary,70M,80,cnn,mastered,155,75,80,18
+summary,70M,80,cnn,mastered,155,80,85,17
+summary,70M,80,cnn,mastered,155,85,90,11
+summary,70M,80,cnn,mastered,155,90,95,3
+summary,70M,80,cnn,mastered,155,95,100,1
+summary,70M,80,cnn,lost,152,0,5,0
+summary,70M,80,cnn,lost,152,5,10,0
+summary,70M,80,cnn,lost,152,10,15,0
+summary,70M,80,cnn,lost,152,15,20,0
+summary,70M,80,cnn,lost,152,20,25,0
+summary,70M,80,cnn,lost,152,25,30,0
+summary,70M,80,cnn,lost,152,30,35,0
+summary,70M,80,cnn,lost,152,35,40,1
+summary,70M,80,cnn,lost,152,40,45,2
+summary,70M,80,cnn,lost,152,45,50,11
+summary,70M,80,cnn,lost,152,50,55,14
+summary,70M,80,cnn,lost,152,55,60,18
+summary,70M,80,cnn,lost,152,60,65,20
+summary,70M,80,cnn,lost,152,65,70,21
+summary,70M,80,cnn,lost,152,70,75,17
+summary,70M,80,cnn,lost,152,75,80,17
+summary,70M,80,cnn,lost,152,80,85,16
+summary,70M,80,cnn,lost,152,85,90,11
+summary,70M,80,cnn,lost,152,90,95,3
+summary,70M,80,cnn,lost,152,95,100,1
+summary,70M,80,xsum,all,512,0,5,0
+summary,70M,80,xsum,all,512,5,10,0
+summary,70M,80,xsum,all,512,10,15,0
+summary,70M,80,xsum,all,512,15,20,0
+summary,70M,80,xsum,all,512,20,25,0
+summary,70M,80,xsum,all,512,25,30,0
+summary,70M,80,xsum,all,512,30,35,2
+summary,70M,80,xsum,all,512,35,40,5
+summary,70M,80,xsum,all,512,40,45,22
+summary,70M,80,xsum,all,512,45,50,47
+summary,70M,80,xsum,all,512,50,55,71
+summary,70M,80,xsum,all,512,55,60,101
+summary,70M,80,xsum,all,512,60,65,90
+summary,70M,80,xsum,all,512,65,70,68
+summary,70M,80,xsum,all,512,70,75,48
+summary,70M,80,xsum,all,512,75,80,23
+summary,70M,80,xsum,all,512,80,85,15
+summary,70M,80,xsum,all,512,85,90,17
+summary,70M,80,xsum,all,512,90,95,2
+summary,70M,80,xsum,all,512,95,100,1
+summary,70M,80,xsum,mastered,244,0,5,0
+summary,70M,80,xsum,mastered,244,5,10,0
+summary,70M,80,xsum,mastered,244,10,15,0
+summary,70M,80,xsum,mastered,244,15,20,0
+summary,70M,80,xsum,mastered,244,20,25,0
+summary,70M,80,xsum,mastered,244,25,30,0
+summary,70M,80,xsum,mastered,244,30,35,0
+summary,70M,80,xsum,mastered,244,35,40,0
+summary,70M,80,xsum,mastered,244,40,45,8
+summary,70M,80,xsum,mastered,244,45,50,17
+summary,70M,80,xsum,mastered,244,50,55,31
+summary,70M,80,xsum,mastered,244,55,60,45
+summary,70M,80,xsum,mastered,244,60,65,44
+summary,70M,80,xsum,mastered,244,65,70,37
+summary,70M,80,xsum,mastered,244,70,75,27
+summary,70M,80,xsum,mastered,244,75,80,13
+summary,70M,80,xsum,mastered,244,80,85,12
+summary,70M,80,xsum,mastered,244,85,90,8
+summary,70M,80,xsum,mastered,244,90,95,1
+summary,70M,80,xsum,mastered,244,95,100,1
+summary,70M,80,xsum,lost,243,0,5,0
+summary,70M,80,xsum,lost,243,5,10,0
+summary,70M,80,xsum,lost,243,10,15,0
+summary,70M,80,xsum,lost,243,15,20,0
+summary,70M,80,xsum,lost,243,20,25,0
+summary,70M,80,xsum,lost,243,25,30,0
+summary,70M,80,xsum,lost,243,30,35,0
+summary,70M,80,xsum,lost,243,35,40,0
+summary,70M,80,xsum,lost,243,40,45,8
+summary,70M,80,xsum,lost,243,45,50,16
+summary,70M,80,xsum,lost,243,50,55,31
+summary,70M,80,xsum,lost,243,55,60,45
+summary,70M,80,xsum,lost,243,60,65,44
+summary,70M,80,xsum,lost,243,65,70,37
+summary,70M,80,xsum,lost,243,70,75,27
+summary,70M,80,xsum,lost,243,75,80,13
+summary,70M,80,xsum,lost,243,80,85,12
+summary,70M,80,xsum,lost,243,85,90,8
+summary,70M,80,xsum,lost,243,90,95,1
+summary,70M,80,xsum,lost,243,95,100,1
+summary,70M,80,dialog,all,512,0,5,0
+summary,70M,80,dialog,all,512,5,10,0
+summary,70M,80,dialog,all,512,10,15,0
+summary,70M,80,dialog,all,512,15,20,0
+summary,70M,80,dialog,all,512,20,25,0
+summary,70M,80,dialog,all,512,25,30,0
+summary,70M,80,dialog,all,512,30,35,0
+summary,70M,80,dialog,all,512,35,40,3
+summary,70M,80,dialog,all,512,40,45,10
+summary,70M,80,dialog,all,512,45,50,21
+summary,70M,80,dialog,all,512,50,55,25
+summary,70M,80,dialog,all,512,55,60,54
+summary,70M,80,dialog,all,512,60,65,62
+summary,70M,80,dialog,all,512,65,70,87
+summary,70M,80,dialog,all,512,70,75,83
+summary,70M,80,dialog,all,512,75,80,59
+summary,70M,80,dialog,all,512,80,85,46
+summary,70M,80,dialog,all,512,85,90,41
+summary,70M,80,dialog,all,512,90,95,15
+summary,70M,80,dialog,all,512,95,100,6
+summary,70M,80,dialog,mastered,46,0,5,0
+summary,70M,80,dialog,mastered,46,5,10,0
+summary,70M,80,dialog,mastered,46,10,15,0
+summary,70M,80,dialog,mastered,46,15,20,0
+summary,70M,80,dialog,mastered,46,20,25,0
+summary,70M,80,dialog,mastered,46,25,30,0
+summary,70M,80,dialog,mastered,46,30,35,0
+summary,70M,80,dialog,mastered,46,35,40,0
+summary,70M,80,dialog,mastered,46,40,45,0
+summary,70M,80,dialog,mastered,46,45,50,0
+summary,70M,80,dialog,mastered,46,50,55,0
+summary,70M,80,dialog,mastered,46,55,60,3
+summary,70M,80,dialog,mastered,46,60,65,5
+summary,70M,80,dialog,mastered,46,65,70,8
+summary,70M,80,dialog,mastered,46,70,75,10
+summary,70M,80,dialog,mastered,46,75,80,5
+summary,70M,80,dialog,mastered,46,80,85,6
+summary,70M,80,dialog,mastered,46,85,90,5
+summary,70M,80,dialog,mastered,46,90,95,3
+summary,70M,80,dialog,mastered,46,95,100,1
+summary,70M,80,dialog,lost,46,0,5,0
+summary,70M,80,dialog,lost,46,5,10,0
+summary,70M,80,dialog,lost,46,10,15,0
+summary,70M,80,dialog,lost,46,15,20,0
+summary,70M,80,dialog,lost,46,20,25,0
+summary,70M,80,dialog,lost,46,25,30,0
+summary,70M,80,dialog,lost,46,30,35,0
+summary,70M,80,dialog,lost,46,35,40,0
+summary,70M,80,dialog,lost,46,40,45,0
+summary,70M,80,dialog,lost,46,45,50,0
+summary,70M,80,dialog,lost,46,50,55,0
+summary,70M,80,dialog,lost,46,55,60,3
+summary,70M,80,dialog,lost,46,60,65,5
+summary,70M,80,dialog,lost,46,65,70,8
+summary,70M,80,dialog,lost,46,70,75,10
+summary,70M,80,dialog,lost,46,75,80,5
+summary,70M,80,dialog,lost,46,80,85,6
+summary,70M,80,dialog,lost,46,85,90,5
+summary,70M,80,dialog,lost,46,90,95,3
+summary,70M,80,dialog,lost,46,95,100,1
+summary,70M,80,arxiv,all,512,0,5,0
+summary,70M,80,arxiv,all,512,5,10,0
+summary,70M,80,arxiv,all,512,10,15,0
+summary,70M,80,arxiv,all,512,15,20,0
+summary,70M,80,arxiv,all,512,20,25,0
+summary,70M,80,arxiv,all,512,25,30,0
+summary,70M,80,arxiv,all,512,30,35,3
+summary,70M,80,arxiv,all,512,35,40,26
+summary,70M,80,arxiv,all,512,40,45,82
+summary,70M,80,arxiv,all,512,45,50,94
+summary,70M,80,arxiv,all,512,50,55,100
+summary,70M,80,arxiv,all,512,55,60,80
+summary,70M,80,arxiv,all,512,60,65,60
+summary,70M,80,arxiv,all,512,65,70,34
+summary,70M,80,arxiv,all,512,70,75,14
+summary,70M,80,arxiv,all,512,75,80,15
+summary,70M,80,arxiv,all,512,80,85,3
+summary,70M,80,arxiv,all,512,85,90,0
+summary,70M,80,arxiv,all,512,90,95,1
+summary,70M,80,arxiv,all,512,95,100,0
+summary,70M,80,arxiv,mastered,87,0,5,0
+summary,70M,80,arxiv,mastered,87,5,10,0
+summary,70M,80,arxiv,mastered,87,10,15,0
+summary,70M,80,arxiv,mastered,87,15,20,0
+summary,70M,80,arxiv,mastered,87,20,25,0
+summary,70M,80,arxiv,mastered,87,25,30,0
+summary,70M,80,arxiv,mastered,87,30,35,0
+summary,70M,80,arxiv,mastered,87,35,40,3
+summary,70M,80,arxiv,mastered,87,40,45,8
+summary,70M,80,arxiv,mastered,87,45,50,9
+summary,70M,80,arxiv,mastered,87,50,55,19
+summary,70M,80,arxiv,mastered,87,55,60,17
+summary,70M,80,arxiv,mastered,87,60,65,7
+summary,70M,80,arxiv,mastered,87,65,70,13
+summary,70M,80,arxiv,mastered,87,70,75,4
+summary,70M,80,arxiv,mastered,87,75,80,6
+summary,70M,80,arxiv,mastered,87,80,85,1
+summary,70M,80,arxiv,mastered,87,85,90,0
+summary,70M,80,arxiv,mastered,87,90,95,0
+summary,70M,80,arxiv,mastered,87,95,100,0
+summary,70M,80,arxiv,lost,87,0,5,0
+summary,70M,80,arxiv,lost,87,5,10,0
+summary,70M,80,arxiv,lost,87,10,15,0
+summary,70M,80,arxiv,lost,87,15,20,0
+summary,70M,80,arxiv,lost,87,20,25,0
+summary,70M,80,arxiv,lost,87,25,30,0
+summary,70M,80,arxiv,lost,87,30,35,0
+summary,70M,80,arxiv,lost,87,35,40,3
+summary,70M,80,arxiv,lost,87,40,45,8
+summary,70M,80,arxiv,lost,87,45,50,9
+summary,70M,80,arxiv,lost,87,50,55,19
+summary,70M,80,arxiv,lost,87,55,60,17
+summary,70M,80,arxiv,lost,87,60,65,7
+summary,70M,80,arxiv,lost,87,65,70,13
+summary,70M,80,arxiv,lost,87,70,75,4
+summary,70M,80,arxiv,lost,87,75,80,6
+summary,70M,80,arxiv,lost,87,80,85,1
+summary,70M,80,arxiv,lost,87,85,90,0
+summary,70M,80,arxiv,lost,87,90,95,0
+summary,70M,80,arxiv,lost,87,95,100,0
+summary,160M + A,8,all,all,2048,0,5,0
+summary,160M + A,8,all,all,2048,5,10,0
+summary,160M + A,8,all,all,2048,10,15,0
+summary,160M + A,8,all,all,2048,15,20,0
+summary,160M + A,8,all,all,2048,20,25,0
+summary,160M + A,8,all,all,2048,25,30,0
+summary,160M + A,8,all,all,2048,30,35,1
+summary,160M + A,8,all,all,2048,35,40,5
+summary,160M + A,8,all,all,2048,40,45,25
+summary,160M + A,8,all,all,2048,45,50,79
+summary,160M + A,8,all,all,2048,50,55,120
+summary,160M + A,8,all,all,2048,55,60,162
+summary,160M + A,8,all,all,2048,60,65,187
+summary,160M + A,8,all,all,2048,65,70,231
+summary,160M + A,8,all,all,2048,70,75,225
+summary,160M + A,8,all,all,2048,75,80,243
+summary,160M + A,8,all,all,2048,80,85,228
+summary,160M + A,8,all,all,2048,85,90,235
+summary,160M + A,8,all,all,2048,90,95,203
+summary,160M + A,8,all,all,2048,95,100,104
+summary,160M + A,8,all,mastered,1855,0,5,0
+summary,160M + A,8,all,mastered,1855,5,10,0
+summary,160M + A,8,all,mastered,1855,10,15,0
+summary,160M + A,8,all,mastered,1855,15,20,0
+summary,160M + A,8,all,mastered,1855,20,25,0
+summary,160M + A,8,all,mastered,1855,25,30,0
+summary,160M + A,8,all,mastered,1855,30,35,1
+summary,160M + A,8,all,mastered,1855,35,40,3
+summary,160M + A,8,all,mastered,1855,40,45,21
+summary,160M + A,8,all,mastered,1855,45,50,70
+summary,160M + A,8,all,mastered,1855,50,55,106
+summary,160M + A,8,all,mastered,1855,55,60,141
+summary,160M + A,8,all,mastered,1855,60,65,163
+summary,160M + A,8,all,mastered,1855,65,70,213
+summary,160M + A,8,all,mastered,1855,70,75,202
+summary,160M + A,8,all,mastered,1855,75,80,221
+summary,160M + A,8,all,mastered,1855,80,85,202
+summary,160M + A,8,all,mastered,1855,85,90,220
+summary,160M + A,8,all,mastered,1855,90,95,191
+summary,160M + A,8,all,mastered,1855,95,100,101
+summary,160M + A,8,all,lost,1615,0,5,0
+summary,160M + A,8,all,lost,1615,5,10,0
+summary,160M + A,8,all,lost,1615,10,15,0
+summary,160M + A,8,all,lost,1615,15,20,0
+summary,160M + A,8,all,lost,1615,20,25,0
+summary,160M + A,8,all,lost,1615,25,30,0
+summary,160M + A,8,all,lost,1615,30,35,1
+summary,160M + A,8,all,lost,1615,35,40,3
+summary,160M + A,8,all,lost,1615,40,45,20
+summary,160M + A,8,all,lost,1615,45,50,68
+summary,160M + A,8,all,lost,1615,50,55,98
+summary,160M + A,8,all,lost,1615,55,60,131
+summary,160M + A,8,all,lost,1615,60,65,143
+summary,160M + A,8,all,lost,1615,65,70,189
+summary,160M + A,8,all,lost,1615,70,75,161
+summary,160M + A,8,all,lost,1615,75,80,191
+summary,160M + A,8,all,lost,1615,80,85,173
+summary,160M + A,8,all,lost,1615,85,90,181
+summary,160M + A,8,all,lost,1615,90,95,164
+summary,160M + A,8,all,lost,1615,95,100,92
+summary,160M + A,8,cnn,all,512,0,5,0
+summary,160M + A,8,cnn,all,512,5,10,0
+summary,160M + A,8,cnn,all,512,10,15,0
+summary,160M + A,8,cnn,all,512,15,20,0
+summary,160M + A,8,cnn,all,512,20,25,0
+summary,160M + A,8,cnn,all,512,25,30,0
+summary,160M + A,8,cnn,all,512,30,35,0
+summary,160M + A,8,cnn,all,512,35,40,0
+summary,160M + A,8,cnn,all,512,40,45,5
+summary,160M + A,8,cnn,all,512,45,50,7
+summary,160M + A,8,cnn,all,512,50,55,10
+summary,160M + A,8,cnn,all,512,55,60,26
+summary,160M + A,8,cnn,all,512,60,65,44
+summary,160M + A,8,cnn,all,512,65,70,63
+summary,160M + A,8,cnn,all,512,70,75,68
+summary,160M + A,8,cnn,all,512,75,80,83
+summary,160M + A,8,cnn,all,512,80,85,69
+summary,160M + A,8,cnn,all,512,85,90,64
+summary,160M + A,8,cnn,all,512,90,95,57
+summary,160M + A,8,cnn,all,512,95,100,16
+summary,160M + A,8,cnn,mastered,474,0,5,0
+summary,160M + A,8,cnn,mastered,474,5,10,0
+summary,160M + A,8,cnn,mastered,474,10,15,0
+summary,160M + A,8,cnn,mastered,474,15,20,0
+summary,160M + A,8,cnn,mastered,474,20,25,0
+summary,160M + A,8,cnn,mastered,474,25,30,0
+summary,160M + A,8,cnn,mastered,474,30,35,0
+summary,160M + A,8,cnn,mastered,474,35,40,0
+summary,160M + A,8,cnn,mastered,474,40,45,5
+summary,160M + A,8,cnn,mastered,474,45,50,6
+summary,160M + A,8,cnn,mastered,474,50,55,7
+summary,160M + A,8,cnn,mastered,474,55,60,19
+summary,160M + A,8,cnn,mastered,474,60,65,38
+summary,160M + A,8,cnn,mastered,474,65,70,60
+summary,160M + A,8,cnn,mastered,474,70,75,64
+summary,160M + A,8,cnn,mastered,474,75,80,78
+summary,160M + A,8,cnn,mastered,474,80,85,65
+summary,160M + A,8,cnn,mastered,474,85,90,61
+summary,160M + A,8,cnn,mastered,474,90,95,55
+summary,160M + A,8,cnn,mastered,474,95,100,16
+summary,160M + A,8,cnn,lost,418,0,5,0
+summary,160M + A,8,cnn,lost,418,5,10,0
+summary,160M + A,8,cnn,lost,418,10,15,0
+summary,160M + A,8,cnn,lost,418,15,20,0
+summary,160M + A,8,cnn,lost,418,20,25,0
+summary,160M + A,8,cnn,lost,418,25,30,0
+summary,160M + A,8,cnn,lost,418,30,35,0
+summary,160M + A,8,cnn,lost,418,35,40,0
+summary,160M + A,8,cnn,lost,418,40,45,4
+summary,160M + A,8,cnn,lost,418,45,50,6
+summary,160M + A,8,cnn,lost,418,50,55,5
+summary,160M + A,8,cnn,lost,418,55,60,14
+summary,160M + A,8,cnn,lost,418,60,65,26
+summary,160M + A,8,cnn,lost,418,65,70,59
+summary,160M + A,8,cnn,lost,418,70,75,51
+summary,160M + A,8,cnn,lost,418,75,80,68
+summary,160M + A,8,cnn,lost,418,80,85,59
+summary,160M + A,8,cnn,lost,418,85,90,57
+summary,160M + A,8,cnn,lost,418,90,95,54
+summary,160M + A,8,cnn,lost,418,95,100,15
+summary,160M + A,8,xsum,all,512,0,5,0
+summary,160M + A,8,xsum,all,512,5,10,0
+summary,160M + A,8,xsum,all,512,10,15,0
+summary,160M + A,8,xsum,all,512,15,20,0
+summary,160M + A,8,xsum,all,512,20,25,0
+summary,160M + A,8,xsum,all,512,25,30,0
+summary,160M + A,8,xsum,all,512,30,35,1
+summary,160M + A,8,xsum,all,512,35,40,4
+summary,160M + A,8,xsum,all,512,40,45,15
+summary,160M + A,8,xsum,all,512,45,50,56
+summary,160M + A,8,xsum,all,512,50,55,77
+summary,160M + A,8,xsum,all,512,55,60,83
+summary,160M + A,8,xsum,all,512,60,65,68
+summary,160M + A,8,xsum,all,512,65,70,61
+summary,160M + A,8,xsum,all,512,70,75,44
+summary,160M + A,8,xsum,all,512,75,80,38
+summary,160M + A,8,xsum,all,512,80,85,26
+summary,160M + A,8,xsum,all,512,85,90,22
+summary,160M + A,8,xsum,all,512,90,95,11
+summary,160M + A,8,xsum,all,512,95,100,6
+summary,160M + A,8,xsum,mastered,479,0,5,0
+summary,160M + A,8,xsum,mastered,479,5,10,0
+summary,160M + A,8,xsum,mastered,479,10,15,0
+summary,160M + A,8,xsum,mastered,479,15,20,0
+summary,160M + A,8,xsum,mastered,479,20,25,0
+summary,160M + A,8,xsum,mastered,479,25,30,0
+summary,160M + A,8,xsum,mastered,479,30,35,1
+summary,160M + A,8,xsum,mastered,479,35,40,2
+summary,160M + A,8,xsum,mastered,479,40,45,13
+summary,160M + A,8,xsum,mastered,479,45,50,51
+summary,160M + A,8,xsum,mastered,479,50,55,72
+summary,160M + A,8,xsum,mastered,479,55,60,79
+summary,160M + A,8,xsum,mastered,479,60,65,64
+summary,160M + A,8,xsum,mastered,479,65,70,58
+summary,160M + A,8,xsum,mastered,479,70,75,41
+summary,160M + A,8,xsum,mastered,479,75,80,37
+summary,160M + A,8,xsum,mastered,479,80,85,25
+summary,160M + A,8,xsum,mastered,479,85,90,22
+summary,160M + A,8,xsum,mastered,479,90,95,8
+summary,160M + A,8,xsum,mastered,479,95,100,6
+summary,160M + A,8,xsum,lost,441,0,5,0
+summary,160M + A,8,xsum,lost,441,5,10,0
+summary,160M + A,8,xsum,lost,441,10,15,0
+summary,160M + A,8,xsum,lost,441,15,20,0
+summary,160M + A,8,xsum,lost,441,20,25,0
+summary,160M + A,8,xsum,lost,441,25,30,0
+summary,160M + A,8,xsum,lost,441,30,35,1
+summary,160M + A,8,xsum,lost,441,35,40,2
+summary,160M + A,8,xsum,lost,441,40,45,13
+summary,160M + A,8,xsum,lost,441,45,50,49
+summary,160M + A,8,xsum,lost,441,50,55,69
+summary,160M + A,8,xsum,lost,441,55,60,76
+summary,160M + A,8,xsum,lost,441,60,65,61
+summary,160M + A,8,xsum,lost,441,65,70,53
+summary,160M + A,8,xsum,lost,441,70,75,34
+summary,160M + A,8,xsum,lost,441,75,80,32
+summary,160M + A,8,xsum,lost,441,80,85,21
+summary,160M + A,8,xsum,lost,441,85,90,19
+summary,160M + A,8,xsum,lost,441,90,95,5
+summary,160M + A,8,xsum,lost,441,95,100,6
+summary,160M + A,8,dialog,all,512,0,5,0
+summary,160M + A,8,dialog,all,512,5,10,0
+summary,160M + A,8,dialog,all,512,10,15,0
+summary,160M + A,8,dialog,all,512,15,20,0
+summary,160M + A,8,dialog,all,512,20,25,0
+summary,160M + A,8,dialog,all,512,25,30,0
+summary,160M + A,8,dialog,all,512,30,35,0
+summary,160M + A,8,dialog,all,512,35,40,0
+summary,160M + A,8,dialog,all,512,40,45,1
+summary,160M + A,8,dialog,all,512,45,50,4
+summary,160M + A,8,dialog,all,512,50,55,7
+summary,160M + A,8,dialog,all,512,55,60,10
+summary,160M + A,8,dialog,all,512,60,65,20
+summary,160M + A,8,dialog,all,512,65,70,37
+summary,160M + A,8,dialog,all,512,70,75,55
+summary,160M + A,8,dialog,all,512,75,80,56
+summary,160M + A,8,dialog,all,512,80,85,76
+summary,160M + A,8,dialog,all,512,85,90,94
+summary,160M + A,8,dialog,all,512,90,95,90
+summary,160M + A,8,dialog,all,512,95,100,62
+summary,160M + A,8,dialog,mastered,423,0,5,0
+summary,160M + A,8,dialog,mastered,423,5,10,0
+summary,160M + A,8,dialog,mastered,423,10,15,0
+summary,160M + A,8,dialog,mastered,423,15,20,0
+summary,160M + A,8,dialog,mastered,423,20,25,0
+summary,160M + A,8,dialog,mastered,423,25,30,0
+summary,160M + A,8,dialog,mastered,423,30,35,0
+summary,160M + A,8,dialog,mastered,423,35,40,0
+summary,160M + A,8,dialog,mastered,423,40,45,0
+summary,160M + A,8,dialog,mastered,423,45,50,2
+summary,160M + A,8,dialog,mastered,423,50,55,3
+summary,160M + A,8,dialog,mastered,423,55,60,3
+summary,160M + A,8,dialog,mastered,423,60,65,11
+summary,160M + A,8,dialog,mastered,423,65,70,27
+summary,160M + A,8,dialog,mastered,423,70,75,45
+summary,160M + A,8,dialog,mastered,423,75,80,43
+summary,160M + A,8,dialog,mastered,423,80,85,59
+summary,160M + A,8,dialog,mastered,423,85,90,85
+summary,160M + A,8,dialog,mastered,423,90,95,86
+summary,160M + A,8,dialog,mastered,423,95,100,59
+summary,160M + A,8,dialog,lost,326,0,5,0
+summary,160M + A,8,dialog,lost,326,5,10,0
+summary,160M + A,8,dialog,lost,326,10,15,0
+summary,160M + A,8,dialog,lost,326,15,20,0
+summary,160M + A,8,dialog,lost,326,20,25,0
+summary,160M + A,8,dialog,lost,326,25,30,0
+summary,160M + A,8,dialog,lost,326,30,35,0
+summary,160M + A,8,dialog,lost,326,35,40,0
+summary,160M + A,8,dialog,lost,326,40,45,0
+summary,160M + A,8,dialog,lost,326,45,50,2
+summary,160M + A,8,dialog,lost,326,50,55,1
+summary,160M + A,8,dialog,lost,326,55,60,3
+summary,160M + A,8,dialog,lost,326,60,65,8
+summary,160M + A,8,dialog,lost,326,65,70,20
+summary,160M + A,8,dialog,lost,326,70,75,31
+summary,160M + A,8,dialog,lost,326,75,80,32
+summary,160M + A,8,dialog,lost,326,80,85,49
+summary,160M + A,8,dialog,lost,326,85,90,60
+summary,160M + A,8,dialog,lost,326,90,95,68
+summary,160M + A,8,dialog,lost,326,95,100,52
+summary,160M + A,8,arxiv,all,512,0,5,0
+summary,160M + A,8,arxiv,all,512,5,10,0
+summary,160M + A,8,arxiv,all,512,10,15,0
+summary,160M + A,8,arxiv,all,512,15,20,0
+summary,160M + A,8,arxiv,all,512,20,25,0
+summary,160M + A,8,arxiv,all,512,25,30,0
+summary,160M + A,8,arxiv,all,512,30,35,0
+summary,160M + A,8,arxiv,all,512,35,40,1
+summary,160M + A,8,arxiv,all,512,40,45,4
+summary,160M + A,8,arxiv,all,512,45,50,12
+summary,160M + A,8,arxiv,all,512,50,55,26
+summary,160M + A,8,arxiv,all,512,55,60,43
+summary,160M + A,8,arxiv,all,512,60,65,55
+summary,160M + A,8,arxiv,all,512,65,70,70
+summary,160M + A,8,arxiv,all,512,70,75,58
+summary,160M + A,8,arxiv,all,512,75,80,66
+summary,160M + A,8,arxiv,all,512,80,85,57
+summary,160M + A,8,arxiv,all,512,85,90,55
+summary,160M + A,8,arxiv,all,512,90,95,45
+summary,160M + A,8,arxiv,all,512,95,100,20
+summary,160M + A,8,arxiv,mastered,479,0,5,0
+summary,160M + A,8,arxiv,mastered,479,5,10,0
+summary,160M + A,8,arxiv,mastered,479,10,15,0
+summary,160M + A,8,arxiv,mastered,479,15,20,0
+summary,160M + A,8,arxiv,mastered,479,20,25,0
+summary,160M + A,8,arxiv,mastered,479,25,30,0
+summary,160M + A,8,arxiv,mastered,479,30,35,0
+summary,160M + A,8,arxiv,mastered,479,35,40,1
+summary,160M + A,8,arxiv,mastered,479,40,45,3
+summary,160M + A,8,arxiv,mastered,479,45,50,11
+summary,160M + A,8,arxiv,mastered,479,50,55,24
+summary,160M + A,8,arxiv,mastered,479,55,60,40
+summary,160M + A,8,arxiv,mastered,479,60,65,50
+summary,160M + A,8,arxiv,mastered,479,65,70,68
+summary,160M + A,8,arxiv,mastered,479,70,75,52
+summary,160M + A,8,arxiv,mastered,479,75,80,63
+summary,160M + A,8,arxiv,mastered,479,80,85,53
+summary,160M + A,8,arxiv,mastered,479,85,90,52
+summary,160M + A,8,arxiv,mastered,479,90,95,42
+summary,160M + A,8,arxiv,mastered,479,95,100,20
+summary,160M + A,8,arxiv,lost,430,0,5,0
+summary,160M + A,8,arxiv,lost,430,5,10,0
+summary,160M + A,8,arxiv,lost,430,10,15,0
+summary,160M + A,8,arxiv,lost,430,15,20,0
+summary,160M + A,8,arxiv,lost,430,20,25,0
+summary,160M + A,8,arxiv,lost,430,25,30,0
+summary,160M + A,8,arxiv,lost,430,30,35,0
+summary,160M + A,8,arxiv,lost,430,35,40,1
+summary,160M + A,8,arxiv,lost,430,40,45,3
+summary,160M + A,8,arxiv,lost,430,45,50,11
+summary,160M + A,8,arxiv,lost,430,50,55,23
+summary,160M + A,8,arxiv,lost,430,55,60,38
+summary,160M + A,8,arxiv,lost,430,60,65,48
+summary,160M + A,8,arxiv,lost,430,65,70,57
+summary,160M + A,8,arxiv,lost,430,70,75,45
+summary,160M + A,8,arxiv,lost,430,75,80,59
+summary,160M + A,8,arxiv,lost,430,80,85,44
+summary,160M + A,8,arxiv,lost,430,85,90,45
+summary,160M + A,8,arxiv,lost,430,90,95,37
+summary,160M + A,8,arxiv,lost,430,95,100,19
+summary,160M + A,32,all,all,2048,0,5,0
+summary,160M + A,32,all,all,2048,5,10,0
+summary,160M + A,32,all,all,2048,10,15,0
+summary,160M + A,32,all,all,2048,15,20,0
+summary,160M + A,32,all,all,2048,20,25,0
+summary,160M + A,32,all,all,2048,25,30,0
+summary,160M + A,32,all,all,2048,30,35,2
+summary,160M + A,32,all,all,2048,35,40,22
+summary,160M + A,32,all,all,2048,40,45,62
+summary,160M + A,32,all,all,2048,45,50,122
+summary,160M + A,32,all,all,2048,50,55,165
+summary,160M + A,32,all,all,2048,55,60,202
+summary,160M + A,32,all,all,2048,60,65,266
+summary,160M + A,32,all,all,2048,65,70,264
+summary,160M + A,32,all,all,2048,70,75,246
+summary,160M + A,32,all,all,2048,75,80,218
+summary,160M + A,32,all,all,2048,80,85,185
+summary,160M + A,32,all,all,2048,85,90,157
+summary,160M + A,32,all,all,2048,90,95,101
+summary,160M + A,32,all,all,2048,95,100,36
+summary,160M + A,32,all,mastered,1855,0,5,0
+summary,160M + A,32,all,mastered,1855,5,10,0
+summary,160M + A,32,all,mastered,1855,10,15,0
+summary,160M + A,32,all,mastered,1855,15,20,0
+summary,160M + A,32,all,mastered,1855,20,25,0
+summary,160M + A,32,all,mastered,1855,25,30,0
+summary,160M + A,32,all,mastered,1855,30,35,1
+summary,160M + A,32,all,mastered,1855,35,40,18
+summary,160M + A,32,all,mastered,1855,40,45,51
+summary,160M + A,32,all,mastered,1855,45,50,102
+summary,160M + A,32,all,mastered,1855,50,55,154
+summary,160M + A,32,all,mastered,1855,55,60,177
+summary,160M + A,32,all,mastered,1855,60,65,238
+summary,160M + A,32,all,mastered,1855,65,70,240
+summary,160M + A,32,all,mastered,1855,70,75,231
+summary,160M + A,32,all,mastered,1855,75,80,199
+summary,160M + A,32,all,mastered,1855,80,85,171
+summary,160M + A,32,all,mastered,1855,85,90,147
+summary,160M + A,32,all,mastered,1855,90,95,92
+summary,160M + A,32,all,mastered,1855,95,100,34
+summary,160M + A,32,all,lost,1796,0,5,0
+summary,160M + A,32,all,lost,1796,5,10,0
+summary,160M + A,32,all,lost,1796,10,15,0
+summary,160M + A,32,all,lost,1796,15,20,0
+summary,160M + A,32,all,lost,1796,20,25,0
+summary,160M + A,32,all,lost,1796,25,30,0
+summary,160M + A,32,all,lost,1796,30,35,1
+summary,160M + A,32,all,lost,1796,35,40,18
+summary,160M + A,32,all,lost,1796,40,45,49
+summary,160M + A,32,all,lost,1796,45,50,99
+summary,160M + A,32,all,lost,1796,50,55,151
+summary,160M + A,32,all,lost,1796,55,60,171
+summary,160M + A,32,all,lost,1796,60,65,226
+summary,160M + A,32,all,lost,1796,65,70,235
+summary,160M + A,32,all,lost,1796,70,75,222
+summary,160M + A,32,all,lost,1796,75,80,194
+summary,160M + A,32,all,lost,1796,80,85,161
+summary,160M + A,32,all,lost,1796,85,90,144
+summary,160M + A,32,all,lost,1796,90,95,91
+summary,160M + A,32,all,lost,1796,95,100,34
+summary,160M + A,32,cnn,all,512,0,5,0
+summary,160M + A,32,cnn,all,512,5,10,0
+summary,160M + A,32,cnn,all,512,10,15,0
+summary,160M + A,32,cnn,all,512,15,20,0
+summary,160M + A,32,cnn,all,512,20,25,0
+summary,160M + A,32,cnn,all,512,25,30,0
+summary,160M + A,32,cnn,all,512,30,35,2
+summary,160M + A,32,cnn,all,512,35,40,2
+summary,160M + A,32,cnn,all,512,40,45,14
+summary,160M + A,32,cnn,all,512,45,50,27
+summary,160M + A,32,cnn,all,512,50,55,27
+summary,160M + A,32,cnn,all,512,55,60,48
+summary,160M + A,32,cnn,all,512,60,65,65
+summary,160M + A,32,cnn,all,512,65,70,73
+summary,160M + A,32,cnn,all,512,70,75,60
+summary,160M + A,32,cnn,all,512,75,80,62
+summary,160M + A,32,cnn,all,512,80,85,48
+summary,160M + A,32,cnn,all,512,85,90,47
+summary,160M + A,32,cnn,all,512,90,95,30
+summary,160M + A,32,cnn,all,512,95,100,7
+summary,160M + A,32,cnn,mastered,474,0,5,0
+summary,160M + A,32,cnn,mastered,474,5,10,0
+summary,160M + A,32,cnn,mastered,474,10,15,0
+summary,160M + A,32,cnn,mastered,474,15,20,0
+summary,160M + A,32,cnn,mastered,474,20,25,0
+summary,160M + A,32,cnn,mastered,474,25,30,0
+summary,160M + A,32,cnn,mastered,474,30,35,1
+summary,160M + A,32,cnn,mastered,474,35,40,1
+summary,160M + A,32,cnn,mastered,474,40,45,14
+summary,160M + A,32,cnn,mastered,474,45,50,24
+summary,160M + A,32,cnn,mastered,474,50,55,24
+summary,160M + A,32,cnn,mastered,474,55,60,44
+summary,160M + A,32,cnn,mastered,474,60,65,59
+summary,160M + A,32,cnn,mastered,474,65,70,68
+summary,160M + A,32,cnn,mastered,474,70,75,59
+summary,160M + A,32,cnn,mastered,474,75,80,56
+summary,160M + A,32,cnn,mastered,474,80,85,45
+summary,160M + A,32,cnn,mastered,474,85,90,44
+summary,160M + A,32,cnn,mastered,474,90,95,28
+summary,160M + A,32,cnn,mastered,474,95,100,7
+summary,160M + A,32,cnn,lost,456,0,5,0
+summary,160M + A,32,cnn,lost,456,5,10,0
+summary,160M + A,32,cnn,lost,456,10,15,0
+summary,160M + A,32,cnn,lost,456,15,20,0
+summary,160M + A,32,cnn,lost,456,20,25,0
+summary,160M + A,32,cnn,lost,456,25,30,0
+summary,160M + A,32,cnn,lost,456,30,35,1
+summary,160M + A,32,cnn,lost,456,35,40,1
+summary,160M + A,32,cnn,lost,456,40,45,14
+summary,160M + A,32,cnn,lost,456,45,50,23
+summary,160M + A,32,cnn,lost,456,50,55,23
+summary,160M + A,32,cnn,lost,456,55,60,42
+summary,160M + A,32,cnn,lost,456,60,65,56
+summary,160M + A,32,cnn,lost,456,65,70,67
+summary,160M + A,32,cnn,lost,456,70,75,57
+summary,160M + A,32,cnn,lost,456,75,80,55
+summary,160M + A,32,cnn,lost,456,80,85,40
+summary,160M + A,32,cnn,lost,456,85,90,42
+summary,160M + A,32,cnn,lost,456,90,95,28
+summary,160M + A,32,cnn,lost,456,95,100,7
+summary,160M + A,32,xsum,all,512,0,5,0
+summary,160M + A,32,xsum,all,512,5,10,0
+summary,160M + A,32,xsum,all,512,10,15,0
+summary,160M + A,32,xsum,all,512,15,20,0
+summary,160M + A,32,xsum,all,512,20,25,0
+summary,160M + A,32,xsum,all,512,25,30,0
+summary,160M + A,32,xsum,all,512,30,35,0
+summary,160M + A,32,xsum,all,512,35,40,6
+summary,160M + A,32,xsum,all,512,40,45,17
+summary,160M + A,32,xsum,all,512,45,50,27
+summary,160M + A,32,xsum,all,512,50,55,56
+summary,160M + A,32,xsum,all,512,55,60,65
+summary,160M + A,32,xsum,all,512,60,65,75
+summary,160M + A,32,xsum,all,512,65,70,81
+summary,160M + A,32,xsum,all,512,70,75,65
+summary,160M + A,32,xsum,all,512,75,80,43
+summary,160M + A,32,xsum,all,512,80,85,36
+summary,160M + A,32,xsum,all,512,85,90,23
+summary,160M + A,32,xsum,all,512,90,95,15
+summary,160M + A,32,xsum,all,512,95,100,3
+summary,160M + A,32,xsum,mastered,479,0,5,0
+summary,160M + A,32,xsum,mastered,479,5,10,0
+summary,160M + A,32,xsum,mastered,479,10,15,0
+summary,160M + A,32,xsum,mastered,479,15,20,0
+summary,160M + A,32,xsum,mastered,479,20,25,0
+summary,160M + A,32,xsum,mastered,479,25,30,0
+summary,160M + A,32,xsum,mastered,479,30,35,0
+summary,160M + A,32,xsum,mastered,479,35,40,4
+summary,160M + A,32,xsum,mastered,479,40,45,16
+summary,160M + A,32,xsum,mastered,479,45,50,24
+summary,160M + A,32,xsum,mastered,479,50,55,53
+summary,160M + A,32,xsum,mastered,479,55,60,61
+summary,160M + A,32,xsum,mastered,479,60,65,71
+summary,160M + A,32,xsum,mastered,479,65,70,75
+summary,160M + A,32,xsum,mastered,479,70,75,60
+summary,160M + A,32,xsum,mastered,479,75,80,42
+summary,160M + A,32,xsum,mastered,479,80,85,34
+summary,160M + A,32,xsum,mastered,479,85,90,21
+summary,160M + A,32,xsum,mastered,479,90,95,15
+summary,160M + A,32,xsum,mastered,479,95,100,3
+summary,160M + A,32,xsum,lost,462,0,5,0
+summary,160M + A,32,xsum,lost,462,5,10,0
+summary,160M + A,32,xsum,lost,462,10,15,0
+summary,160M + A,32,xsum,lost,462,15,20,0
+summary,160M + A,32,xsum,lost,462,20,25,0
+summary,160M + A,32,xsum,lost,462,25,30,0
+summary,160M + A,32,xsum,lost,462,30,35,0
+summary,160M + A,32,xsum,lost,462,35,40,4
+summary,160M + A,32,xsum,lost,462,40,45,15
+summary,160M + A,32,xsum,lost,462,45,50,23
+summary,160M + A,32,xsum,lost,462,50,55,51
+summary,160M + A,32,xsum,lost,462,55,60,61
+summary,160M + A,32,xsum,lost,462,60,65,64
+summary,160M + A,32,xsum,lost,462,65,70,75
+summary,160M + A,32,xsum,lost,462,70,75,59
+summary,160M + A,32,xsum,lost,462,75,80,40
+summary,160M + A,32,xsum,lost,462,80,85,33
+summary,160M + A,32,xsum,lost,462,85,90,20
+summary,160M + A,32,xsum,lost,462,90,95,14
+summary,160M + A,32,xsum,lost,462,95,100,3
+summary,160M + A,32,dialog,all,512,0,5,0
+summary,160M + A,32,dialog,all,512,5,10,0
+summary,160M + A,32,dialog,all,512,10,15,0
+summary,160M + A,32,dialog,all,512,15,20,0
+summary,160M + A,32,dialog,all,512,20,25,0
+summary,160M + A,32,dialog,all,512,25,30,0
+summary,160M + A,32,dialog,all,512,30,35,0
+summary,160M + A,32,dialog,all,512,35,40,2
+summary,160M + A,32,dialog,all,512,40,45,4
+summary,160M + A,32,dialog,all,512,45,50,11
+summary,160M + A,32,dialog,all,512,50,55,10
+summary,160M + A,32,dialog,all,512,55,60,28
+summary,160M + A,32,dialog,all,512,60,65,33
+summary,160M + A,32,dialog,all,512,65,70,44
+summary,160M + A,32,dialog,all,512,70,75,69
+summary,160M + A,32,dialog,all,512,75,80,74
+summary,160M + A,32,dialog,all,512,80,85,86
+summary,160M + A,32,dialog,all,512,85,90,74
+summary,160M + A,32,dialog,all,512,90,95,52
+summary,160M + A,32,dialog,all,512,95,100,25
+summary,160M + A,32,dialog,mastered,423,0,5,0
+summary,160M + A,32,dialog,mastered,423,5,10,0
+summary,160M + A,32,dialog,mastered,423,10,15,0
+summary,160M + A,32,dialog,mastered,423,15,20,0
+summary,160M + A,32,dialog,mastered,423,20,25,0
+summary,160M + A,32,dialog,mastered,423,25,30,0
+summary,160M + A,32,dialog,mastered,423,30,35,0
+summary,160M + A,32,dialog,mastered,423,35,40,1
+summary,160M + A,32,dialog,mastered,423,40,45,0
+summary,160M + A,32,dialog,mastered,423,45,50,3
+summary,160M + A,32,dialog,mastered,423,50,55,5
+summary,160M + A,32,dialog,mastered,423,55,60,15
+summary,160M + A,32,dialog,mastered,423,60,65,21
+summary,160M + A,32,dialog,mastered,423,65,70,35
+summary,160M + A,32,dialog,mastered,423,70,75,63
+summary,160M + A,32,dialog,mastered,423,75,80,63
+summary,160M + A,32,dialog,mastered,423,80,85,78
+summary,160M + A,32,dialog,mastered,423,85,90,69
+summary,160M + A,32,dialog,mastered,423,90,95,46
+summary,160M + A,32,dialog,mastered,423,95,100,24
+summary,160M + A,32,dialog,lost,405,0,5,0
+summary,160M + A,32,dialog,lost,405,5,10,0
+summary,160M + A,32,dialog,lost,405,10,15,0
+summary,160M + A,32,dialog,lost,405,15,20,0
+summary,160M + A,32,dialog,lost,405,20,25,0
+summary,160M + A,32,dialog,lost,405,25,30,0
+summary,160M + A,32,dialog,lost,405,30,35,0
+summary,160M + A,32,dialog,lost,405,35,40,1
+summary,160M + A,32,dialog,lost,405,40,45,0
+summary,160M + A,32,dialog,lost,405,45,50,3
+summary,160M + A,32,dialog,lost,405,50,55,5
+summary,160M + A,32,dialog,lost,405,55,60,12
+summary,160M + A,32,dialog,lost,405,60,65,20
+summary,160M + A,32,dialog,lost,405,65,70,32
+summary,160M + A,32,dialog,lost,405,70,75,58
+summary,160M + A,32,dialog,lost,405,75,80,61
+summary,160M + A,32,dialog,lost,405,80,85,74
+summary,160M + A,32,dialog,lost,405,85,90,69
+summary,160M + A,32,dialog,lost,405,90,95,46
+summary,160M + A,32,dialog,lost,405,95,100,24
+summary,160M + A,32,arxiv,all,512,0,5,0
+summary,160M + A,32,arxiv,all,512,5,10,0
+summary,160M + A,32,arxiv,all,512,10,15,0
+summary,160M + A,32,arxiv,all,512,15,20,0
+summary,160M + A,32,arxiv,all,512,20,25,0
+summary,160M + A,32,arxiv,all,512,25,30,0
+summary,160M + A,32,arxiv,all,512,30,35,0
+summary,160M + A,32,arxiv,all,512,35,40,12
+summary,160M + A,32,arxiv,all,512,40,45,27
+summary,160M + A,32,arxiv,all,512,45,50,57
+summary,160M + A,32,arxiv,all,512,50,55,72
+summary,160M + A,32,arxiv,all,512,55,60,61
+summary,160M + A,32,arxiv,all,512,60,65,93
+summary,160M + A,32,arxiv,all,512,65,70,66
+summary,160M + A,32,arxiv,all,512,70,75,52
+summary,160M + A,32,arxiv,all,512,75,80,39
+summary,160M + A,32,arxiv,all,512,80,85,15
+summary,160M + A,32,arxiv,all,512,85,90,13
+summary,160M + A,32,arxiv,all,512,90,95,4
+summary,160M + A,32,arxiv,all,512,95,100,1
+summary,160M + A,32,arxiv,mastered,479,0,5,0
+summary,160M + A,32,arxiv,mastered,479,5,10,0
+summary,160M + A,32,arxiv,mastered,479,10,15,0
+summary,160M + A,32,arxiv,mastered,479,15,20,0
+summary,160M + A,32,arxiv,mastered,479,20,25,0
+summary,160M + A,32,arxiv,mastered,479,25,30,0
+summary,160M + A,32,arxiv,mastered,479,30,35,0
+summary,160M + A,32,arxiv,mastered,479,35,40,12
+summary,160M + A,32,arxiv,mastered,479,40,45,21
+summary,160M + A,32,arxiv,mastered,479,45,50,51
+summary,160M + A,32,arxiv,mastered,479,50,55,72
+summary,160M + A,32,arxiv,mastered,479,55,60,57
+summary,160M + A,32,arxiv,mastered,479,60,65,87
+summary,160M + A,32,arxiv,mastered,479,65,70,62
+summary,160M + A,32,arxiv,mastered,479,70,75,49
+summary,160M + A,32,arxiv,mastered,479,75,80,38
+summary,160M + A,32,arxiv,mastered,479,80,85,14
+summary,160M + A,32,arxiv,mastered,479,85,90,13
+summary,160M + A,32,arxiv,mastered,479,90,95,3
+summary,160M + A,32,arxiv,mastered,479,95,100,0
+summary,160M + A,32,arxiv,lost,473,0,5,0
+summary,160M + A,32,arxiv,lost,473,5,10,0
+summary,160M + A,32,arxiv,lost,473,10,15,0
+summary,160M + A,32,arxiv,lost,473,15,20,0
+summary,160M + A,32,arxiv,lost,473,20,25,0
+summary,160M + A,32,arxiv,lost,473,25,30,0
+summary,160M + A,32,arxiv,lost,473,30,35,0
+summary,160M + A,32,arxiv,lost,473,35,40,12
+summary,160M + A,32,arxiv,lost,473,40,45,20
+summary,160M + A,32,arxiv,lost,473,45,50,50
+summary,160M + A,32,arxiv,lost,473,50,55,72
+summary,160M + A,32,arxiv,lost,473,55,60,56
+summary,160M + A,32,arxiv,lost,473,60,65,86
+summary,160M + A,32,arxiv,lost,473,65,70,61
+summary,160M + A,32,arxiv,lost,473,70,75,48
+summary,160M + A,32,arxiv,lost,473,75,80,38
+summary,160M + A,32,arxiv,lost,473,80,85,14
+summary,160M + A,32,arxiv,lost,473,85,90,13
+summary,160M + A,32,arxiv,lost,473,90,95,3
+summary,160M + A,32,arxiv,lost,473,95,100,0
+summary,160M + A,80,all,all,2048,0,5,0
+summary,160M + A,80,all,all,2048,5,10,0
+summary,160M + A,80,all,all,2048,10,15,0
+summary,160M + A,80,all,all,2048,15,20,0
+summary,160M + A,80,all,all,2048,20,25,0
+summary,160M + A,80,all,all,2048,25,30,0
+summary,160M + A,80,all,all,2048,30,35,0
+summary,160M + A,80,all,all,2048,35,40,11
+summary,160M + A,80,all,all,2048,40,45,34
+summary,160M + A,80,all,all,2048,45,50,61
+summary,160M + A,80,all,all,2048,50,55,134
+summary,160M + A,80,all,all,2048,55,60,164
+summary,160M + A,80,all,all,2048,60,65,224
+summary,160M + A,80,all,all,2048,65,70,230
+summary,160M + A,80,all,all,2048,70,75,257
+summary,160M + A,80,all,all,2048,75,80,237
+summary,160M + A,80,all,all,2048,80,85,217
+summary,160M + A,80,all,all,2048,85,90,186
+summary,160M + A,80,all,all,2048,90,95,185
+summary,160M + A,80,all,all,2048,95,100,108
+summary,160M + A,80,all,mastered,1855,0,5,0
+summary,160M + A,80,all,mastered,1855,5,10,0
+summary,160M + A,80,all,mastered,1855,10,15,0
+summary,160M + A,80,all,mastered,1855,15,20,0
+summary,160M + A,80,all,mastered,1855,20,25,0
+summary,160M + A,80,all,mastered,1855,25,30,0
+summary,160M + A,80,all,mastered,1855,30,35,0
+summary,160M + A,80,all,mastered,1855,35,40,8
+summary,160M + A,80,all,mastered,1855,40,45,22
+summary,160M + A,80,all,mastered,1855,45,50,47
+summary,160M + A,80,all,mastered,1855,50,55,114
+summary,160M + A,80,all,mastered,1855,55,60,143
+summary,160M + A,80,all,mastered,1855,60,65,204
+summary,160M + A,80,all,mastered,1855,65,70,202
+summary,160M + A,80,all,mastered,1855,70,75,236
+summary,160M + A,80,all,mastered,1855,75,80,223
+summary,160M + A,80,all,mastered,1855,80,85,205
+summary,160M + A,80,all,mastered,1855,85,90,179
+summary,160M + A,80,all,mastered,1855,90,95,169
+summary,160M + A,80,all,mastered,1855,95,100,103
+summary,160M + A,80,all,lost,1825,0,5,0
+summary,160M + A,80,all,lost,1825,5,10,0
+summary,160M + A,80,all,lost,1825,10,15,0
+summary,160M + A,80,all,lost,1825,15,20,0
+summary,160M + A,80,all,lost,1825,20,25,0
+summary,160M + A,80,all,lost,1825,25,30,0
+summary,160M + A,80,all,lost,1825,30,35,0
+summary,160M + A,80,all,lost,1825,35,40,8
+summary,160M + A,80,all,lost,1825,40,45,22
+summary,160M + A,80,all,lost,1825,45,50,47
+summary,160M + A,80,all,lost,1825,50,55,114
+summary,160M + A,80,all,lost,1825,55,60,142
+summary,160M + A,80,all,lost,1825,60,65,202
+summary,160M + A,80,all,lost,1825,65,70,197
+summary,160M + A,80,all,lost,1825,70,75,235
+summary,160M + A,80,all,lost,1825,75,80,219
+summary,160M + A,80,all,lost,1825,80,85,201
+summary,160M + A,80,all,lost,1825,85,90,173
+summary,160M + A,80,all,lost,1825,90,95,164
+summary,160M + A,80,all,lost,1825,95,100,101
+summary,160M + A,80,cnn,all,512,0,5,0
+summary,160M + A,80,cnn,all,512,5,10,0
+summary,160M + A,80,cnn,all,512,10,15,0
+summary,160M + A,80,cnn,all,512,15,20,0
+summary,160M + A,80,cnn,all,512,20,25,0
+summary,160M + A,80,cnn,all,512,25,30,0
+summary,160M + A,80,cnn,all,512,30,35,0
+summary,160M + A,80,cnn,all,512,35,40,3
+summary,160M + A,80,cnn,all,512,40,45,8
+summary,160M + A,80,cnn,all,512,45,50,11
+summary,160M + A,80,cnn,all,512,50,55,25
+summary,160M + A,80,cnn,all,512,55,60,26
+summary,160M + A,80,cnn,all,512,60,65,46
+summary,160M + A,80,cnn,all,512,65,70,51
+summary,160M + A,80,cnn,all,512,70,75,60
+summary,160M + A,80,cnn,all,512,75,80,65
+summary,160M + A,80,cnn,all,512,80,85,64
+summary,160M + A,80,cnn,all,512,85,90,62
+summary,160M + A,80,cnn,all,512,90,95,58
+summary,160M + A,80,cnn,all,512,95,100,33
+summary,160M + A,80,cnn,mastered,474,0,5,0
+summary,160M + A,80,cnn,mastered,474,5,10,0
+summary,160M + A,80,cnn,mastered,474,10,15,0
+summary,160M + A,80,cnn,mastered,474,15,20,0
+summary,160M + A,80,cnn,mastered,474,20,25,0
+summary,160M + A,80,cnn,mastered,474,25,30,0
+summary,160M + A,80,cnn,mastered,474,30,35,0
+summary,160M + A,80,cnn,mastered,474,35,40,3
+summary,160M + A,80,cnn,mastered,474,40,45,6
+summary,160M + A,80,cnn,mastered,474,45,50,8
+summary,160M + A,80,cnn,mastered,474,50,55,23
+summary,160M + A,80,cnn,mastered,474,55,60,22
+summary,160M + A,80,cnn,mastered,474,60,65,43
+summary,160M + A,80,cnn,mastered,474,65,70,45
+summary,160M + A,80,cnn,mastered,474,70,75,56
+summary,160M + A,80,cnn,mastered,474,75,80,62
+summary,160M + A,80,cnn,mastered,474,80,85,61
+summary,160M + A,80,cnn,mastered,474,85,90,59
+summary,160M + A,80,cnn,mastered,474,90,95,55
+summary,160M + A,80,cnn,mastered,474,95,100,31
+summary,160M + A,80,cnn,lost,464,0,5,0
+summary,160M + A,80,cnn,lost,464,5,10,0
+summary,160M + A,80,cnn,lost,464,10,15,0
+summary,160M + A,80,cnn,lost,464,15,20,0
+summary,160M + A,80,cnn,lost,464,20,25,0
+summary,160M + A,80,cnn,lost,464,25,30,0
+summary,160M + A,80,cnn,lost,464,30,35,0
+summary,160M + A,80,cnn,lost,464,35,40,3
+summary,160M + A,80,cnn,lost,464,40,45,6
+summary,160M + A,80,cnn,lost,464,45,50,8
+summary,160M + A,80,cnn,lost,464,50,55,23
+summary,160M + A,80,cnn,lost,464,55,60,22
+summary,160M + A,80,cnn,lost,464,60,65,42
+summary,160M + A,80,cnn,lost,464,65,70,44
+summary,160M + A,80,cnn,lost,464,70,75,56
+summary,160M + A,80,cnn,lost,464,75,80,60
+summary,160M + A,80,cnn,lost,464,80,85,60
+summary,160M + A,80,cnn,lost,464,85,90,58
+summary,160M + A,80,cnn,lost,464,90,95,53
+summary,160M + A,80,cnn,lost,464,95,100,29
+summary,160M + A,80,xsum,all,512,0,5,0
+summary,160M + A,80,xsum,all,512,5,10,0
+summary,160M + A,80,xsum,all,512,10,15,0
+summary,160M + A,80,xsum,all,512,15,20,0
+summary,160M + A,80,xsum,all,512,20,25,0
+summary,160M + A,80,xsum,all,512,25,30,0
+summary,160M + A,80,xsum,all,512,30,35,0
+summary,160M + A,80,xsum,all,512,35,40,0
+summary,160M + A,80,xsum,all,512,40,45,10
+summary,160M + A,80,xsum,all,512,45,50,11
+summary,160M + A,80,xsum,all,512,50,55,37
+summary,160M + A,80,xsum,all,512,55,60,50
+summary,160M + A,80,xsum,all,512,60,65,72
+summary,160M + A,80,xsum,all,512,65,70,68
+summary,160M + A,80,xsum,all,512,70,75,71
+summary,160M + A,80,xsum,all,512,75,80,65
+summary,160M + A,80,xsum,all,512,80,85,57
+summary,160M + A,80,xsum,all,512,85,90,36
+summary,160M + A,80,xsum,all,512,90,95,23
+summary,160M + A,80,xsum,all,512,95,100,12
+summary,160M + A,80,xsum,mastered,479,0,5,0
+summary,160M + A,80,xsum,mastered,479,5,10,0
+summary,160M + A,80,xsum,mastered,479,10,15,0
+summary,160M + A,80,xsum,mastered,479,15,20,0
+summary,160M + A,80,xsum,mastered,479,20,25,0
+summary,160M + A,80,xsum,mastered,479,25,30,0
+summary,160M + A,80,xsum,mastered,479,30,35,0
+summary,160M + A,80,xsum,mastered,479,35,40,0
+summary,160M + A,80,xsum,mastered,479,40,45,8
+summary,160M + A,80,xsum,mastered,479,45,50,10
+summary,160M + A,80,xsum,mastered,479,50,55,34
+summary,160M + A,80,xsum,mastered,479,55,60,47
+summary,160M + A,80,xsum,mastered,479,60,65,67
+summary,160M + A,80,xsum,mastered,479,65,70,64
+summary,160M + A,80,xsum,mastered,479,70,75,65
+summary,160M + A,80,xsum,mastered,479,75,80,63
+summary,160M + A,80,xsum,mastered,479,80,85,55
+summary,160M + A,80,xsum,mastered,479,85,90,35
+summary,160M + A,80,xsum,mastered,479,90,95,19
+summary,160M + A,80,xsum,mastered,479,95,100,12
+summary,160M + A,80,xsum,lost,476,0,5,0
+summary,160M + A,80,xsum,lost,476,5,10,0
+summary,160M + A,80,xsum,lost,476,10,15,0
+summary,160M + A,80,xsum,lost,476,15,20,0
+summary,160M + A,80,xsum,lost,476,20,25,0
+summary,160M + A,80,xsum,lost,476,25,30,0
+summary,160M + A,80,xsum,lost,476,30,35,0
+summary,160M + A,80,xsum,lost,476,35,40,0
+summary,160M + A,80,xsum,lost,476,40,45,8
+summary,160M + A,80,xsum,lost,476,45,50,10
+summary,160M + A,80,xsum,lost,476,50,55,34
+summary,160M + A,80,xsum,lost,476,55,60,47
+summary,160M + A,80,xsum,lost,476,60,65,67
+summary,160M + A,80,xsum,lost,476,65,70,62
+summary,160M + A,80,xsum,lost,476,70,75,65
+summary,160M + A,80,xsum,lost,476,75,80,63
+summary,160M + A,80,xsum,lost,476,80,85,54
+summary,160M + A,80,xsum,lost,476,85,90,35
+summary,160M + A,80,xsum,lost,476,90,95,19
+summary,160M + A,80,xsum,lost,476,95,100,12
+summary,160M + A,80,dialog,all,512,0,5,0
+summary,160M + A,80,dialog,all,512,5,10,0
+summary,160M + A,80,dialog,all,512,10,15,0
+summary,160M + A,80,dialog,all,512,15,20,0
+summary,160M + A,80,dialog,all,512,20,25,0
+summary,160M + A,80,dialog,all,512,25,30,0
+summary,160M + A,80,dialog,all,512,30,35,0
+summary,160M + A,80,dialog,all,512,35,40,3
+summary,160M + A,80,dialog,all,512,40,45,8
+summary,160M + A,80,dialog,all,512,45,50,14
+summary,160M + A,80,dialog,all,512,50,55,19
+summary,160M + A,80,dialog,all,512,55,60,17
+summary,160M + A,80,dialog,all,512,60,65,24
+summary,160M + A,80,dialog,all,512,65,70,43
+summary,160M + A,80,dialog,all,512,70,75,49
+summary,160M + A,80,dialog,all,512,75,80,59
+summary,160M + A,80,dialog,all,512,80,85,66
+summary,160M + A,80,dialog,all,512,85,90,68
+summary,160M + A,80,dialog,all,512,90,95,82
+summary,160M + A,80,dialog,all,512,95,100,60
+summary,160M + A,80,dialog,mastered,423,0,5,0
+summary,160M + A,80,dialog,mastered,423,5,10,0
+summary,160M + A,80,dialog,mastered,423,10,15,0
+summary,160M + A,80,dialog,mastered,423,15,20,0
+summary,160M + A,80,dialog,mastered,423,20,25,0
+summary,160M + A,80,dialog,mastered,423,25,30,0
+summary,160M + A,80,dialog,mastered,423,30,35,0
+summary,160M + A,80,dialog,mastered,423,35,40,1
+summary,160M + A,80,dialog,mastered,423,40,45,1
+summary,160M + A,80,dialog,mastered,423,45,50,4
+summary,160M + A,80,dialog,mastered,423,50,55,10
+summary,160M + A,80,dialog,mastered,423,55,60,8
+summary,160M + A,80,dialog,mastered,423,60,65,17
+summary,160M + A,80,dialog,mastered,423,65,70,31
+summary,160M + A,80,dialog,mastered,423,70,75,40
+summary,160M + A,80,dialog,mastered,423,75,80,53
+summary,160M + A,80,dialog,mastered,423,80,85,61
+summary,160M + A,80,dialog,mastered,423,85,90,66
+summary,160M + A,80,dialog,mastered,423,90,95,74
+summary,160M + A,80,dialog,mastered,423,95,100,57
+summary,160M + A,80,dialog,lost,411,0,5,0
+summary,160M + A,80,dialog,lost,411,5,10,0
+summary,160M + A,80,dialog,lost,411,10,15,0
+summary,160M + A,80,dialog,lost,411,15,20,0
+summary,160M + A,80,dialog,lost,411,20,25,0
+summary,160M + A,80,dialog,lost,411,25,30,0
+summary,160M + A,80,dialog,lost,411,30,35,0
+summary,160M + A,80,dialog,lost,411,35,40,1
+summary,160M + A,80,dialog,lost,411,40,45,1
+summary,160M + A,80,dialog,lost,411,45,50,4
+summary,160M + A,80,dialog,lost,411,50,55,10
+summary,160M + A,80,dialog,lost,411,55,60,8
+summary,160M + A,80,dialog,lost,411,60,65,17
+summary,160M + A,80,dialog,lost,411,65,70,29
+summary,160M + A,80,dialog,lost,411,70,75,40
+summary,160M + A,80,dialog,lost,411,75,80,51
+summary,160M + A,80,dialog,lost,411,80,85,61
+summary,160M + A,80,dialog,lost,411,85,90,61
+summary,160M + A,80,dialog,lost,411,90,95,71
+summary,160M + A,80,dialog,lost,411,95,100,57
+summary,160M + A,80,arxiv,all,512,0,5,0
+summary,160M + A,80,arxiv,all,512,5,10,0
+summary,160M + A,80,arxiv,all,512,10,15,0
+summary,160M + A,80,arxiv,all,512,15,20,0
+summary,160M + A,80,arxiv,all,512,20,25,0
+summary,160M + A,80,arxiv,all,512,25,30,0
+summary,160M + A,80,arxiv,all,512,30,35,0
+summary,160M + A,80,arxiv,all,512,35,40,5
+summary,160M + A,80,arxiv,all,512,40,45,8
+summary,160M + A,80,arxiv,all,512,45,50,25
+summary,160M + A,80,arxiv,all,512,50,55,53
+summary,160M + A,80,arxiv,all,512,55,60,71
+summary,160M + A,80,arxiv,all,512,60,65,82
+summary,160M + A,80,arxiv,all,512,65,70,68
+summary,160M + A,80,arxiv,all,512,70,75,77
+summary,160M + A,80,arxiv,all,512,75,80,48
+summary,160M + A,80,arxiv,all,512,80,85,30
+summary,160M + A,80,arxiv,all,512,85,90,20
+summary,160M + A,80,arxiv,all,512,90,95,22
+summary,160M + A,80,arxiv,all,512,95,100,3
+summary,160M + A,80,arxiv,mastered,479,0,5,0
+summary,160M + A,80,arxiv,mastered,479,5,10,0
+summary,160M + A,80,arxiv,mastered,479,10,15,0
+summary,160M + A,80,arxiv,mastered,479,15,20,0
+summary,160M + A,80,arxiv,mastered,479,20,25,0
+summary,160M + A,80,arxiv,mastered,479,25,30,0
+summary,160M + A,80,arxiv,mastered,479,30,35,0
+summary,160M + A,80,arxiv,mastered,479,35,40,4
+summary,160M + A,80,arxiv,mastered,479,40,45,7
+summary,160M + A,80,arxiv,mastered,479,45,50,25
+summary,160M + A,80,arxiv,mastered,479,50,55,47
+summary,160M + A,80,arxiv,mastered,479,55,60,66
+summary,160M + A,80,arxiv,mastered,479,60,65,77
+summary,160M + A,80,arxiv,mastered,479,65,70,62
+summary,160M + A,80,arxiv,mastered,479,70,75,75
+summary,160M + A,80,arxiv,mastered,479,75,80,45
+summary,160M + A,80,arxiv,mastered,479,80,85,28
+summary,160M + A,80,arxiv,mastered,479,85,90,19
+summary,160M + A,80,arxiv,mastered,479,90,95,21
+summary,160M + A,80,arxiv,mastered,479,95,100,3
+summary,160M + A,80,arxiv,lost,474,0,5,0
+summary,160M + A,80,arxiv,lost,474,5,10,0
+summary,160M + A,80,arxiv,lost,474,10,15,0
+summary,160M + A,80,arxiv,lost,474,15,20,0
+summary,160M + A,80,arxiv,lost,474,20,25,0
+summary,160M + A,80,arxiv,lost,474,25,30,0
+summary,160M + A,80,arxiv,lost,474,30,35,0
+summary,160M + A,80,arxiv,lost,474,35,40,4
+summary,160M + A,80,arxiv,lost,474,40,45,7
+summary,160M + A,80,arxiv,lost,474,45,50,25
+summary,160M + A,80,arxiv,lost,474,50,55,47
+summary,160M + A,80,arxiv,lost,474,55,60,65
+summary,160M + A,80,arxiv,lost,474,60,65,76
+summary,160M + A,80,arxiv,lost,474,65,70,62
+summary,160M + A,80,arxiv,lost,474,70,75,74
+summary,160M + A,80,arxiv,lost,474,75,80,45
+summary,160M + A,80,arxiv,lost,474,80,85,26
+summary,160M + A,80,arxiv,lost,474,85,90,19
+summary,160M + A,80,arxiv,lost,474,90,95,21
+summary,160M + A,80,arxiv,lost,474,95,100,3

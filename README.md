@@ -2,7 +2,13 @@
 
 Where does a language model lose an old answer when it learns something new? Can we locate that position **before training** and recover the answer with fewer labels?
 
-**[Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report6/results.csv) · [Latest PDF](report/report6/Shallow-Forget-22-Ideas.pdf) · [Excel](report/report6/Shallow-Forget-22-Ideas.xlsx) · [Data and scripts](report/report6/)**
+**[Report 7](report/report7/) · [Report 6](report/report6/) · [Report 5](report/report5/) · [Report 4](report/report4/) · [Report 3](report/report3/) · [Report 2](report/report2/) · [Report 1](report/report1/) · [Latest progress](PROGRESS.md) · [All 22 results in order](report/report6/results.csv) · [Latest PDF](report/report7/Shallow-Forget-KL-Top3.pdf) · [All 22 ideas PDF](report/report6/Shallow-Forget-22-Ideas.pdf) · [Excel](report/report6/Shallow-Forget-22-Ideas.xlsx) · [Data and scripts](report/report6/)**
+
+## Report 7 · Share of KL at the three largest positions
+
+[Figures and definitions](report/report7/) · [PDF with the full idea table](report/report7/Shallow-Forget-KL-Top3.pdf) · [All ranks](report/report7/ranks.csv)
+
+The top three positions account for 66.69% of KL on average across 384 CNN/DailyMail observations and 59.34% across 2,048 summaries in the separate four-source study. For previously exact answers that became incorrect, the corresponding shares are 80.67% and 65.33%. These descriptive shares do not measure recovery from repair.
 
 ## Report 6 · All 22 results in requested order
 

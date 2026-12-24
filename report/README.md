@@ -2,6 +2,7 @@
 
 | Date | Scope | Findings | Full notebook |
 | --- | --- | --- | --- |
+| 2026-12-24 | KL shares for ranks 1, 2, 3 and cumulative totals | [Report 7](report7/) | [PDF](report7/Shallow-Forget-KL-Top3.pdf) |
 | 2026-12-24 | All 22 results and position breakdown | [Report 6](report6/) | [PDF](report6/Shallow-Forget-22-Ideas.pdf) |
 | 2026-12-24 | KL peaks by position, source and first error | [Report 5](report5/) | [PDF](report5/Shallow-Forget-KL-Positions.pdf) |
 | 2026-12-24 | Four-source transfer, first errors and matched-budget repair | [Report 4](report4/) | [PDF](report4/Shallow-Forget-Report-4.pdf) |

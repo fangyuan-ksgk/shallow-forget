@@ -1,5 +1,11 @@
 # Shallow Forget · Current review brief
 
+## Report 7 · Share of KL at the three largest positions
+
+[Figures and definitions](report/report7/) · [PDF with the full idea table](report/report7/Shallow-Forget-KL-Top3.pdf) · [All ranks](report/report7/ranks.csv)
+
+The top three positions account for 66.69% of KL on average across 384 CNN/DailyMail observations and 59.34% across 2,048 summaries in the separate four-source study. For previously exact answers that became incorrect, the corresponding shares are 80.67% and 65.33%. These descriptive shares do not measure recovery from repair.
+
 ## Report 6 · All 22 rows and a position check
 
 [Full results](report/report6/) · [PDF](report/report6/Shallow-Forget-22-Ideas.pdf) · [Workbook](report/report6/Shallow-Forget-22-Ideas.xlsx)
